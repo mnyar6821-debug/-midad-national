@@ -5,16 +5,60 @@ const $ = (id) => document.getElementById(id);
 let token = localStorage.getItem('midad_token') || '';
 let currentUser = null;
 let dialogMode = null;
+let selectedLoginRole = 'ministry';
 
 const ROLE_LABELS = {
-  ministry: 'الوزارة',
+  ministry: 'المدير العام',
   directorate: 'مديرية',
   complex: 'مجمع تربوي',
   principal: 'مدير مدرسة',
-  guidance: 'إرشاد',
-  teacher: 'معلم',
+  guidance: 'مسؤول التوجيه',
+  teacher: 'معلم / معلمة',
   parent: 'ولي أمر',
   student: 'طالب'
+};
+
+const SPECIALTY_META = {
+  ministry: {
+    eyebrow: 'بوابة المدير العام والوزارة',
+    desc: 'إدارة المدارس والكوادر والطلاب والمستخدمين وإعدادات العرض والنظام.',
+    focus: 'أنت داخل بوابة الإدارة العامة: يمكنك إضافة المدارس والمستخدمين والطلاب، والتحكم بإظهار أو إخفاء أوقات الصلاة وتعديل الطقس.'
+  },
+  directorate: {
+    eyebrow: 'بوابة مديرية التربية',
+    desc: 'متابعة المدارس والطلاب ضمن نطاق المديرية.',
+    focus: 'متابعة المؤشرات العامة للمدارس والطلاب في المديرية.'
+  },
+  complex: {
+    eyebrow: 'بوابة المجمع التربوي',
+    desc: 'متابعة المدارس التابعة للمجمع التربوي والطلاب.',
+    focus: 'متابعة المدارس والطلاب ضمن المجمع التربوي.'
+  },
+  principal: {
+    eyebrow: 'بوابة مدير المدرسة',
+    desc: 'إدارة شؤون المدرسة والطلاب والكوادر.',
+    focus: 'متابعة بيانات المدرسة والطلاب وسجلات الدوام.'
+  },
+  guidance: {
+    eyebrow: 'بوابة مسؤول التوجيه',
+    desc: 'متابعة الطلاب والحضور والغياب وتصنيف الحالات والملاحظات.',
+    focus: 'اختصاص مسؤول التوجيه: راجع قسم الطلاب والحضور والغياب وتصنيف الأعذار.'
+  },
+  teacher: {
+    eyebrow: 'بوابة المعلم / المعلمة',
+    desc: 'متابعة طلاب الصف والنتائج والدروس.',
+    focus: 'اختصاص المعلم: راجع قائمة الطلاب والصف والشعبة والدروس.'
+  },
+  parent: {
+    eyebrow: 'بوابة ولي أمر الطالب',
+    desc: 'متابعة بيانات الطالب وحالته الدراسية ونتائجه.',
+    focus: 'اختصاص ولي الأمر: اطلع على حالة الطالب والمدرسة والمستجدات.'
+  },
+  student: {
+    eyebrow: 'بوابة الطالب',
+    desc: 'متابعة البيانات الدراسية والصف.',
+    focus: 'اختصاص الطالب: استعراض بيانات الصف والمدرسة.'
+  }
 };
 
 async function api(endpoint, options = {}) {
@@ -101,7 +145,7 @@ async function loadTopbarInfo() {
   }
 }
 
-function applyRolePermissions(user) {
+function applySpecialtyView(user) {
   const isMinistry = user.role === 'ministry';
   document.querySelectorAll('.admin-only').forEach((el) => {
     el.classList.toggle('hidden', !isMinistry);
@@ -110,6 +154,31 @@ function applyRolePermissions(user) {
   const activeTab = document.querySelector('.tab.active');
   if (!isMinistry && activeTab && (activeTab.dataset.page === 'users' || activeTab.dataset.page === 'settings')) {
     switchPage('dashboard');
+  }
+
+  const meta = SPECIALTY_META[user.role] || {
+    eyebrow: 'بوابة الاختصاص',
+    desc: 'أهلاً بك في نظام مداد الوطني.',
+    focus: 'اختر القسم المناسب لمتابعة اختصاصك.'
+  };
+
+  if ($('specialtyEyebrow')) $('specialtyEyebrow').textContent = meta.eyebrow;
+  if ($('specialtyDesc')) $('specialtyDesc').textContent = meta.desc;
+  if ($('specialtyFocusBox')) {
+    $('specialtyFocusBox').replaceChildren();
+    const p = document.createElement('p');
+    p.textContent = meta.focus;
+    $('specialtyFocusBox').appendChild(p);
+  }
+
+  const scopeEl = $('userScopeBadge');
+  if (scopeEl) {
+    if (user.school_id) {
+      scopeEl.textContent = `مدرسة رقم #${user.school_id}`;
+      scopeEl.classList.remove('hidden');
+    } else {
+      scopeEl.classList.add('hidden');
+    }
   }
 }
 
@@ -120,7 +189,7 @@ function setLoggedIn(user) {
   $('logoutBtn').classList.remove('hidden');
   $('userName').textContent = user.full_name;
   $('userRole').textContent = ROLE_LABELS[user.role] || user.role;
-  applyRolePermissions(user);
+  applySpecialtyView(user);
   showAppMessage('');
 }
 
@@ -197,7 +266,24 @@ async function loadSchools() {
 }
 
 async function loadStudents() {
-  renderEmptyRow('studentsRows', 4, 'لا توجد بيانات طلاب مسجلة حالياً.');
+  const rows = await api('/students');
+  const tbody = $('studentsRows');
+  tbody.replaceChildren();
+
+  if (!Array.isArray(rows) || rows.length === 0) {
+    renderEmptyRow('studentsRows', 4, 'لا توجد بيانات طلاب مسجلة حالياً.');
+    return;
+  }
+
+  rows.forEach((st) => {
+    const tr = document.createElement('tr');
+    [st.full_name, st.school_name, st.grade, st.section].forEach((val) => {
+      const td = document.createElement('td');
+      td.textContent = val || '—';
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
 }
 
 async function loadUsers() {
@@ -304,6 +390,34 @@ function openDataDialog(mode) {
       buildField('العنوان', addrInput),
       buildField('رقم الهاتف', phoneInput)
     );
+  } else if (mode === 'student') {
+    $('dialogTitle').textContent = 'إضافة طالب جديد';
+
+    const fullNameInput = document.createElement('input');
+    fullNameInput.name = 'full_name';
+    fullNameInput.required = true;
+    fullNameInput.placeholder = 'مثال: طالب تجريبي ١';
+
+    const gradeInput = document.createElement('input');
+    gradeInput.name = 'grade';
+    gradeInput.placeholder = 'مثال: الصف السابع';
+
+    const sectionInput = document.createElement('input');
+    sectionInput.name = 'section';
+    sectionInput.placeholder = 'مثال: أ';
+
+    const schoolIdInput = document.createElement('input');
+    schoolIdInput.name = 'school_id';
+    schoolIdInput.type = 'number';
+    schoolIdInput.min = '1';
+    schoolIdInput.placeholder = currentUser?.school_id ? `افتراضي: ${currentUser.school_id}` : 'رقم المدرسة (اختياري)';
+
+    fieldsBox.append(
+      buildField('اسم الطالب', fullNameInput),
+      buildField('الصف', gradeInput),
+      buildField('الشعبة', sectionInput),
+      buildField('رقم المدرسة', schoolIdInput)
+    );
   } else if (mode === 'user') {
     $('dialogTitle').textContent = 'إضافة مستخدم جديد';
 
@@ -331,8 +445,8 @@ function openDataDialog(mode) {
       ['directorate', 'مديرية'],
       ['complex', 'مجمع تربوي'],
       ['principal', 'مدير مدرسة'],
-      ['guidance', 'إرشاد'],
-      ['teacher', 'معلم'],
+      ['guidance', 'مسؤول التوجيه'],
+      ['teacher', 'معلم / معلمة'],
       ['parent', 'ولي أمر'],
       ['student', 'طالب']
     ].forEach(([val, text]) => {
@@ -376,6 +490,15 @@ function closeDataDialog() {
   }
 }
 
+document.querySelectorAll('.role-pill').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.role-pill').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedLoginRole = btn.dataset.role || 'ministry';
+    if ($('loginMessage')) $('loginMessage').textContent = '';
+  });
+});
+
 $('loginForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   $('loginMessage').textContent = '';
@@ -386,7 +509,7 @@ $('loginForm').addEventListener('submit', async (e) => {
   try {
     const res = await api('/auth/login', {
       method: 'POST',
-      body: JSON.stringify({ username, password })
+      body: JSON.stringify({ username, password, role: selectedLoginRole })
     });
     token = res.token;
     localStorage.setItem('midad_token', token);
@@ -405,8 +528,9 @@ document.querySelectorAll('.tab').forEach((btn) => {
   });
 });
 
-$('addSchoolBtn').addEventListener('click', () => openDataDialog('school'));
-$('addUserBtn').addEventListener('click', () => openDataDialog('user'));
+$('addSchoolBtn')?.addEventListener('click', () => openDataDialog('school'));
+$('addStudentBtn')?.addEventListener('click', () => openDataDialog('student'));
+$('addUserBtn')?.addEventListener('click', () => openDataDialog('user'));
 $('closeDialog').addEventListener('click', closeDataDialog);
 $('cancelDialog').addEventListener('click', closeDataDialog);
 
@@ -457,6 +581,18 @@ $('dataForm').addEventListener('submit', async (e) => {
       closeDataDialog();
       await refreshAllData();
       showAppMessage('تمت إضافة المدرسة بنجاح.');
+    } else if (dialogMode === 'student') {
+      if (payload.school_id === '') {
+        if (currentUser?.school_id) payload.school_id = currentUser.school_id;
+        else delete payload.school_id;
+      }
+      await api('/students', {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      });
+      closeDataDialog();
+      await refreshAllData();
+      showAppMessage('تمت إضافة الطالب بنجاح.');
     } else if (dialogMode === 'user') {
       if (payload.school_id === '') delete payload.school_id;
       await api('/users', {
