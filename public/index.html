@@ -2,12 +2,211 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مداد الوطني</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102a43">
+  <title>مداد الوطني | الإدارة التعليمية</title>
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <h1>مرحباً بكم في نظام مداد الوطني</h1>
-    <p>نظام مداد الوطني للإدارة التعليمية</p>
+
+<header class="topbar">
+  <div class="brand-mark">م</div>
+  <div>
+    <strong>مداد الوطني</strong>
+    <small>نظام الإدارة التعليمية</small>
+  </div>
+  <div class="top-actions">
+    <span id="connection">جارٍ الاتصال...</span>
+    <button id="logoutBtn" class="ghost hidden">تسجيل الخروج</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- صفحة تسجيل الدخول -->
+  <section id="loginView">
+    <div class="login-wrap">
+      <div class="intro">
+        <span class="eyebrow">منظومة الإدارة التعليمية الوطنية</span>
+        <h1>مداد الوطني</h1>
+        <p>
+          منصة إدارية لتنظيم ومتابعة المؤسسات التعليمية
+          وإدارة المدارس والكوادر والطلاب ضمن منظومة موحدة.
+        </p>
+      </div>
+
+      <div class="panel login-card">
+        <h2>تسجيل الدخول</h2>
+        <p>يرجى إدخال بيانات الحساب للدخول إلى النظام.</p>
+
+        <form id="loginForm">
+          <label>
+            اسم المستخدم
+            <input id="username" type="text" required autocomplete="username">
+          </label>
+
+          <label>
+            كلمة المرور
+            <input id="password" type="password" required autocomplete="current-password">
+          </label>
+
+          <button type="submit" class="primary">دخول إلى النظام</button>
+        </form>
+
+        <p id="loginMessage" class="message"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- لوحة التحكم -->
+  <section id="appView" class="hidden">
+
+    <div class="welcome">
+      <div>
+        <span class="eyebrow">لوحة الإدارة</span>
+        <h1>مرحباً، <span id="userName"></span></h1>
+        <p>أهلاً بك في نظام مداد الوطني.</p>
+      </div>
+      <span id="userRole" class="role-chip"></span>
+    </div>
+
+    <p id="appMessage" class="message"></p>
+
+    <div class="stats">
+      <div class="stat">
+        <span>عدد المدارس</span>
+        <strong id="schoolCount">0</strong>
+      </div>
+      <div class="stat">
+        <span>عدد الطلاب</span>
+        <strong id="studentCount">0</strong>
+      </div>
+      <div class="stat">
+        <span>عدد المستخدمين</span>
+        <strong id="userCount">0</strong>
+      </div>
+    </div>
+
+    <nav class="tabs">
+      <button class="tab active" data-page="dashboard">الرئيسية</button>
+      <button class="tab" data-page="schools">المدارس</button>
+      <button class="tab" data-page="students">الطلاب</button>
+      <button class="tab admin-only" data-page="users">المستخدمون</button>
+    </nav>
+
+    <!-- الرئيسية -->
+    <section id="dashboardPage" class="page panel">
+      <div class="section-head">
+        <div>
+          <h2>لوحة المعلومات</h2>
+          <p>ملخص بيانات منظومة مداد الوطني.</p>
+        </div>
+      </div>
+      <p>اختر أحد الأقسام من القائمة لإدارة بيانات النظام.</p>
+    </section>
+
+    <!-- المدارس -->
+    <section id="schoolsPage" class="page panel hidden">
+      <div class="section-head">
+        <div>
+          <h2>إدارة المدارس</h2>
+          <p>عرض المدارس المسجلة في النظام.</p>
+        </div>
+        <button id="addSchoolBtn" class="primary">إضافة مدرسة</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>اسم المدرسة</th>
+              <th>المديرية</th>
+              <th>المجمع التربوي</th>
+              <th>العنوان</th>
+            </tr>
+          </thead>
+          <tbody id="schoolsRows">
+            <tr><td colspan="4" class="empty">لا توجد بيانات بعد.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- الطلاب -->
+    <section id="studentsPage" class="page panel hidden">
+      <div class="section-head">
+        <div>
+          <h2>إدارة الطلاب</h2>
+          <p>قسم متابعة شؤون الطلاب.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>اسم الطالب</th>
+              <th>المدرسة</th>
+              <th>الصف</th>
+              <th>الحالة</th>
+            </tr>
+          </thead>
+          <tbody id="studentsRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- المستخدمون -->
+    <section id="usersPage" class="page panel hidden">
+      <div class="section-head">
+        <div>
+          <h2>إدارة المستخدمين</h2>
+          <p>إدارة حسابات وصلاحيات مستخدمي النظام.</p>
+        </div>
+        <button id="addUserBtn" class="primary">إضافة مستخدم</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الاسم الكامل</th>
+              <th>اسم المستخدم</th>
+              <th>الدور الوظيفي</th>
+              <th>الحالة</th>
+            </tr>
+          </thead>
+          <tbody id="usersRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </section>
+</main>
+
+<!-- نافذة إضافة البيانات -->
+<dialog id="dataDialog">
+  <form id="dataForm">
+    <div class="section-head">
+      <h2 id="dialogTitle">إضافة بيانات</h2>
+      <button type="button" id="closeDialog" class="icon-btn">×</button>
+    </div>
+
+    <div id="dialogFields"></div>
+    <p id="dialogMessage" class="message"></p>
+
+    <div class="dialog-actions">
+      <button type="submit" class="primary">حفظ</button>
+      <button type="button" id="cancelDialog" class="ghost">إلغاء</button>
+    </div>
+  </form>
+</dialog>
+
+<footer>
+  مداد الوطني — نظام الإدارة التعليمية
+</footer>
+
+<script src="/app.js" defer></script>
 </body>
 </html>
