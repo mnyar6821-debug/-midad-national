@@ -42,6 +42,65 @@ function showAppMessage(message, isError = false) {
   el.style.color = isError ? '#b42318' : '#1f6f43';
 }
 
+function showSettingsMessage(message, isError = false) {
+  const el = $('settingsMessage');
+  if (!el) return;
+  el.textContent = message || '';
+  el.style.color = isError ? '#b42318' : '#1f6f43';
+}
+
+function renderTopbar(data) {
+  if (!data) return;
+
+  if (data.date) {
+    if ($('stripDayName')) $('stripDayName').textContent = data.date.day_name || 'اليوم';
+    if ($('stripGregorianDate')) $('stripGregorianDate').textContent = data.date.gregorian_date || '';
+    if ($('stripHijriDate')) $('stripHijriDate').textContent = data.date.hijri_date || '';
+  }
+
+  if (data.weather) {
+    if ($('stripWeatherLoc')) $('stripWeatherLoc').textContent = data.weather.location || 'حمص';
+    if ($('stripWeatherVal')) {
+      const desc = data.weather.description ? ` — ${data.weather.description}` : '';
+      $('stripWeatherVal').textContent = `${data.weather.temp || '--'}${desc}`;
+    }
+  }
+
+  const prayerBox = $('prayerStripBox');
+  const prayerTimesEl = $('stripPrayerTimes');
+  if (prayerBox && prayerTimesEl && data.prayer) {
+    prayerBox.classList.toggle('hidden', !data.prayer.visible);
+    if ($('stripPrayerCity')) {
+      $('stripPrayerCity').textContent = data.prayer.city || '';
+    }
+    if (data.prayer.visible && data.prayer.times) {
+      const t = data.prayer.times;
+      const items = [
+        `الفجر: ${t.fajr || '--:--'}`,
+        `الظهر: ${t.dhuhr || '--:--'}`,
+        `العصر: ${t.asr || '--:--'}`,
+        `المغرب: ${t.maghrib || '--:--'}`,
+        `العشاء: ${t.isha || '--:--'}`
+      ];
+      prayerTimesEl.replaceChildren();
+      items.forEach((txt) => {
+        const span = document.createElement('span');
+        span.textContent = txt;
+        prayerTimesEl.appendChild(span);
+      });
+    }
+  }
+}
+
+async function loadTopbarInfo() {
+  try {
+    const data = await api('/public/topbar');
+    renderTopbar(data);
+  } catch {
+    if ($('stripWeatherVal')) $('stripWeatherVal').textContent = 'غير متاح حالياً';
+  }
+}
+
 function applyRolePermissions(user) {
   const isMinistry = user.role === 'ministry';
   document.querySelectorAll('.admin-only').forEach((el) => {
@@ -49,7 +108,7 @@ function applyRolePermissions(user) {
   });
 
   const activeTab = document.querySelector('.tab.active');
-  if (!isMinistry && activeTab && activeTab.dataset.page === 'users') {
+  if (!isMinistry && activeTab && (activeTab.dataset.page === 'users' || activeTab.dataset.page === 'settings')) {
     switchPage('dashboard');
   }
 }
@@ -75,6 +134,7 @@ function showLogin() {
   $('userName').textContent = '';
   $('userRole').textContent = '';
   showAppMessage('');
+  switchPage('dashboard');
 }
 
 function switchPage(pageName) {
@@ -86,7 +146,8 @@ function switchPage(pageName) {
     dashboard: 'dashboardPage',
     schools: 'schoolsPage',
     students: 'studentsPage',
-    users: 'usersPage'
+    users: 'usersPage',
+    settings: 'settingsPage'
   };
 
   Object.entries(pageMap).forEach(([key, id]) => {
@@ -167,11 +228,31 @@ async function loadUsers() {
   });
 }
 
+async function loadDisplaySettings() {
+  if (!currentUser || currentUser.role !== 'ministry') return;
+  const s = await api('/settings');
+  if ($('showPrayerTimesInput')) $('showPrayerTimesInput').checked = Boolean(s.show_prayer_times);
+  if ($('prayerCityInput')) $('prayerCityInput').value = s.prayer_city || '';
+  if (s.prayer_times) {
+    if ($('fajrInput')) $('fajrInput').value = s.prayer_times.fajr || '';
+    if ($('dhuhrInput')) $('dhuhrInput').value = s.prayer_times.dhuhr || '';
+    if ($('asrInput')) $('asrInput').value = s.prayer_times.asr || '';
+    if ($('maghribInput')) $('maghribInput').value = s.prayer_times.maghrib || '';
+    if ($('ishaInput')) $('ishaInput').value = s.prayer_times.isha || '';
+  }
+  if ($('weatherModeInput')) $('weatherModeInput').value = s.weather_mode || 'auto';
+  if ($('weatherLocationInput')) $('weatherLocationInput').value = s.weather_location || '';
+  if ($('manualWeatherTempInput')) $('manualWeatherTempInput').value = s.manual_weather_temp || '';
+  if ($('manualWeatherDescInput')) $('manualWeatherDescInput').value = s.manual_weather_desc || '';
+}
+
 async function refreshAllData() {
+  await loadTopbarInfo();
   await loadDashboardStats();
   await loadSchools();
   await loadStudents();
   await loadUsers();
+  await loadDisplaySettings();
 }
 
 function buildField(labelText, inputEl) {
@@ -329,6 +410,38 @@ $('addUserBtn').addEventListener('click', () => openDataDialog('user'));
 $('closeDialog').addEventListener('click', closeDataDialog);
 $('cancelDialog').addEventListener('click', closeDataDialog);
 
+$('displaySettingsForm')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  showSettingsMessage('');
+
+  const payload = {
+    show_prayer_times: Boolean($('showPrayerTimesInput')?.checked),
+    prayer_city: $('prayerCityInput')?.value.trim() || '',
+    prayer_times: {
+      fajr: $('fajrInput')?.value.trim() || '',
+      dhuhr: $('dhuhrInput')?.value.trim() || '',
+      asr: $('asrInput')?.value.trim() || '',
+      maghrib: $('maghribInput')?.value.trim() || '',
+      isha: $('ishaInput')?.value.trim() || ''
+    },
+    weather_mode: $('weatherModeInput')?.value || 'auto',
+    weather_location: $('weatherLocationInput')?.value.trim() || '',
+    manual_weather_temp: $('manualWeatherTempInput')?.value.trim() || '',
+    manual_weather_desc: $('manualWeatherDescInput')?.value.trim() || ''
+  };
+
+  try {
+    await api('/settings/prayer-weather', {
+      method: 'PUT',
+      body: JSON.stringify(payload)
+    });
+    await loadTopbarInfo();
+    showSettingsMessage('تم حفظ الإعدادات وتحديث الشريط بنجاح.');
+  } catch (err) {
+    showSettingsMessage(err.message, true);
+  }
+});
+
 $('dataForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   $('dialogMessage').textContent = '';
@@ -360,6 +473,8 @@ $('dataForm').addEventListener('submit', async (e) => {
 });
 
 async function init() {
+  loadTopbarInfo();
+
   try {
     await api('/status');
     setConnectionStatus(true);
