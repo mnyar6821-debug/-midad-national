@@ -1,369 +1,381 @@
-
-
 'use strict';
-
-const API = '/api';
-const TOKEN_KEY = 'midad_token';
-
-let token = localStorage.getItem(TOKEN_KEY);
-let currentUser = null;
-let currentType = '';
 
 const $ = (id) => document.getElementById(id);
 
-const roleNames = {
-  ministry: 'وزارة التربية',
-  directorate: 'مديرية التربية',
-  complex: 'المجمع التربوي',
+let token = localStorage.getItem('midad_token') || '';
+let currentUser = null;
+let dialogMode = null;
+
+const ROLE_LABELS = {
+  ministry: 'الوزارة',
+  directorate: 'مديرية',
+  complex: 'مجمع تربوي',
   principal: 'مدير مدرسة',
-  guidance: 'الإرشاد',
+  guidance: 'إرشاد',
   teacher: 'معلم',
   parent: 'ولي أمر',
   student: 'طالب'
 };
 
-async function api(url, options = {}) {
-  const headers = {
-    'Content-Type': 'application/json',
-    ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    ...options.headers
-  };
+async function api(endpoint, options = {}) {
+  const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
+  if (token) headers.Authorization = `Bearer ${token}`;
 
-  const response = await fetch(API + url, {
-    ...options,
-    headers
-  });
-
+  const response = await fetch(`/api${endpoint}`, { ...options, headers });
   const data = await response.json().catch(() => ({}));
-
   if (!response.ok) {
-    if (response.status === 401) logout();
-    throw new Error(data.error || 'حدث خطأ أثناء تنفيذ الطلب.');
+    throw new Error(data.error || 'حدث خطأ أثناء الاتصال بالخادم.');
   }
-
   return data;
 }
 
-function showMessage(id, message, error = true) {
-  const element = $(id);
-  if (!element) return;
-  element.textContent = message;
-  element.style.color = error ? '#a33' : '#18794e';
+function setConnectionStatus(ok) {
+  const el = $('connection');
+  if (!el) return;
+  el.textContent = ok ? 'متصل بالخادم' : 'غير متصل';
 }
 
-function showLogin() {
-  $('loginView').classList.remove('hidden');
-  $('appView').classList.add('hidden');
-  $('logoutBtn').classList.add('hidden');
+function showAppMessage(message, isError = false) {
+  const el = $('appMessage');
+  if (!el) return;
+  el.textContent = message || '';
+  el.style.color = isError ? '#b42318' : '#1f6f43';
 }
 
-function showApp() {
+function applyRolePermissions(user) {
+  const isMinistry = user.role === 'ministry';
+  document.querySelectorAll('.admin-only').forEach((el) => {
+    el.classList.toggle('hidden', !isMinistry);
+  });
+
+  const activeTab = document.querySelector('.tab.active');
+  if (!isMinistry && activeTab && activeTab.dataset.page === 'users') {
+    switchPage('dashboard');
+  }
+}
+
+function setLoggedIn(user) {
+  currentUser = user;
   $('loginView').classList.add('hidden');
   $('appView').classList.remove('hidden');
   $('logoutBtn').classList.remove('hidden');
+  $('userName').textContent = user.full_name;
+  $('userRole').textContent = ROLE_LABELS[user.role] || user.role;
+  applyRolePermissions(user);
+  showAppMessage('');
+}
 
-  $('userName').textContent = currentUser.full_name;
-  $('userRole').textContent =
-    roleNames[currentUser.role] || currentUser.role;
+function showLogin() {
+  token = '';
+  currentUser = null;
+  localStorage.removeItem('midad_token');
+  $('appView').classList.add('hidden');
+  $('loginView').classList.remove('hidden');
+  $('logoutBtn').classList.add('hidden');
+  $('userName').textContent = '';
+  $('userRole').textContent = '';
+  showAppMessage('');
+}
 
-  document.querySelectorAll('.admin-only').forEach(element => {
-    element.classList.toggle(
-      'hidden',
-      currentUser.role !== 'ministry'
-    );
+function switchPage(pageName) {
+  document.querySelectorAll('.tab').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.page === pageName);
+  });
+
+  const pageMap = {
+    dashboard: 'dashboardPage',
+    schools: 'schoolsPage',
+    students: 'studentsPage',
+    users: 'usersPage'
+  };
+
+  Object.entries(pageMap).forEach(([key, id]) => {
+    const section = $(id);
+    if (section) section.classList.toggle('hidden', key !== pageName);
   });
 }
 
-async function checkConnection() {
-  try {
-    const result = await fetch(API + '/status');
-    if (!result.ok) throw new Error();
-    $('connection').textContent = 'النظام متصل';
-  } catch {
-    $('connection').textContent = 'الخادم غير متصل';
-  }
+function renderEmptyRow(tbodyId, colSpan, text) {
+  const tbody = $(tbodyId);
+  tbody.replaceChildren();
+  const tr = document.createElement('tr');
+  const td = document.createElement('td');
+  td.colSpan = colSpan;
+  td.className = 'empty';
+  td.textContent = text;
+  tr.appendChild(td);
+  tbody.appendChild(tr);
 }
 
-async function login(event) {
-  event.preventDefault();
-
-  showMessage('loginMessage', 'جارٍ التحقق من البيانات...', false);
-
-  try {
-    const result = await api('/auth/login', {
-      method: 'POST',
-      body: JSON.stringify({
-        username: $('username').value.trim(),
-        password: $('password').value
-      })
-    });
-
-    token = result.token;
-    localStorage.setItem(TOKEN_KEY, token);
-    currentUser = result.user;
-
-    showApp();
-    await loadDashboard();
-    await loadSchools();
-
-    showMessage('appMessage', 'تم تسجيل الدخول بنجاح.', false);
-    $('password').value = '';
-  } catch (error) {
-    showMessage('loginMessage', error.message);
-  }
-}
-
-function logout() {
-  token = null;
-  currentUser = null;
-  localStorage.removeItem(TOKEN_KEY);
-  showLogin();
-}
-
-async function loadDashboard() {
-  try {
-    const data = await api('/dashboard');
-
-    $('schoolCount').textContent = data.schools ?? 0;
-    $('studentCount').textContent = data.students ?? 0;
-    $('userCount').textContent = data.users ?? 0;
-  } catch (error) {
-    showMessage('appMessage', error.message);
-  }
-}
-
-function addCell(row, value) {
-  const cell = document.createElement('td');
-  cell.textContent = value ?? '—';
-  row.appendChild(cell);
+async function loadDashboardStats() {
+  const stats = await api('/dashboard');
+  $('schoolCount').textContent = stats.schools ?? 0;
+  $('studentCount').textContent = stats.students ?? 0;
+  $('userCount').textContent = stats.users ?? 0;
 }
 
 async function loadSchools() {
-  try {
-    const schools = await api('/schools');
-    const body = $('schoolsRows');
-    body.replaceChildren();
+  const rows = await api('/schools');
+  const tbody = $('schoolsRows');
+  tbody.replaceChildren();
 
-    if (!schools.length) {
-      const row = document.createElement('tr');
-      const cell = document.createElement('td');
-      cell.colSpan = 4;
-      cell.className = 'empty';
-      cell.textContent = 'لا توجد مدارس مسجلة حتى الآن.';
-      row.appendChild(cell);
-      body.appendChild(row);
-      return;
-    }
-
-    schools.forEach(school => {
-      const row = document.createElement('tr');
-      addCell(row, school.name);
-      addCell(row, school.directorate);
-      addCell(row, school.complex_name);
-      addCell(row, school.address);
-      body.appendChild(row);
-    });
-  } catch (error) {
-    showMessage('appMessage', error.message);
+  if (!Array.isArray(rows) || rows.length === 0) {
+    renderEmptyRow('schoolsRows', 4, 'لا توجد مدارس مسجلة حتى الآن.');
+    return;
   }
+
+  rows.forEach((school) => {
+    const tr = document.createElement('tr');
+    [school.name, school.directorate, school.complex_name, school.address].forEach((val) => {
+      const td = document.createElement('td');
+      td.textContent = val || '—';
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+}
+
+async function loadStudents() {
+  renderEmptyRow('studentsRows', 4, 'لا توجد بيانات طلاب مسجلة حالياً.');
 }
 
 async function loadUsers() {
-  try {
-    const users = await api('/users');
-    const body = $('usersRows');
-    body.replaceChildren();
+  if (!currentUser || currentUser.role !== 'ministry') return;
+  const rows = await api('/users');
+  const tbody = $('usersRows');
+  tbody.replaceChildren();
 
-    users.forEach(user => {
-      const row = document.createElement('tr');
-      addCell(row, user.full_name);
-      addCell(row, user.username);
-      addCell(row, roleNames[user.role] || user.role);
-      addCell(row, user.active ? 'نشط' : 'غير نشط');
-      body.appendChild(row);
+  if (!Array.isArray(rows) || rows.length === 0) {
+    renderEmptyRow('usersRows', 4, 'لا يوجد مستخدمون.');
+    return;
+  }
+
+  rows.forEach((u) => {
+    const tr = document.createElement('tr');
+    const cells = [
+      u.full_name,
+      u.username,
+      ROLE_LABELS[u.role] || u.role,
+      u.active ? 'نشط' : 'موقوف'
+    ];
+    cells.forEach((val) => {
+      const td = document.createElement('td');
+      td.textContent = val || '—';
+      tr.appendChild(td);
     });
-  } catch (error) {
-    showMessage('appMessage', error.message);
-  }
+    tbody.appendChild(tr);
+  });
 }
 
-function switchPage(page) {
-  document.querySelectorAll('.page').forEach(element => {
-    element.classList.add('hidden');
-  });
-
-  document.querySelectorAll('.tab').forEach(element => {
-    element.classList.remove('active');
-  });
-
-  const target = $(page + 'Page');
-  if (target) target.classList.remove('hidden');
-
-  const button = document.querySelector(
-    `.tab[data-page="${page}"]`
-  );
-  if (button) button.classList.add('active');
-
-  if (page === 'users') loadUsers();
-
-  if (page === 'students') {
-    const body = $('studentsRows');
-    body.replaceChildren();
-    const row = document.createElement('tr');
-    const cell = document.createElement('td');
-    cell.colSpan = 4;
-    cell.className = 'empty';
-    cell.textContent = 'إدارة الطلاب قيد التجهيز.';
-    row.appendChild(cell);
-    body.appendChild(row);
-  }
+async function refreshAllData() {
+  await loadDashboardStats();
+  await loadSchools();
+  await loadStudents();
+  await loadUsers();
 }
 
-function openDialog(type) {
-  currentType = type;
+function buildField(labelText, inputEl) {
+  const label = document.createElement('label');
+  label.textContent = labelText;
+  label.appendChild(inputEl);
+  return label;
+}
 
-  const fields = $('dialogFields');
-  fields.replaceChildren();
-
+function openDataDialog(mode) {
+  dialogMode = mode;
+  const fieldsBox = $('dialogFields');
+  fieldsBox.replaceChildren();
   $('dialogMessage').textContent = '';
 
-  const definitions = {
-    school: {
-      title: 'إضافة مدرسة',
-      fields: [
-        ['name', 'اسم المدرسة', 'text', true],
-        ['code', 'رمز المدرسة', 'text', false],
-        ['directorate', 'المديرية', 'text', false],
-        ['complex_name', 'المجمع التربوي', 'text', false],
-        ['address', 'العنوان', 'text', false],
-        ['phone', 'رقم الهاتف', 'tel', false]
-      ]
-    },
-    user: {
-      title: 'إضافة مستخدم',
-      fields: [
-        ['full_name', 'الاسم الكامل', 'text', true],
-        ['username', 'اسم المستخدم', 'text', true],
-        ['password', 'كلمة المرور (12 محرفاً على الأقل)', 'password', true]
-      ]
-    }
-  };
+  if (mode === 'school') {
+    $('dialogTitle').textContent = 'إضافة مدرسة جديدة';
 
-  const definition = definitions[type];
-  if (!definition) return;
+    const nameInput = document.createElement('input');
+    nameInput.name = 'name';
+    nameInput.required = true;
+    nameInput.placeholder = 'مثال: مدرسة البطمة الأساسية';
 
-  $('dialogTitle').textContent = definition.title;
+    const codeInput = document.createElement('input');
+    codeInput.name = 'code';
+    codeInput.placeholder = 'مثال: SCH-101';
 
-  definition.fields.forEach(([name, labelText, type, required]) => {
-    const label = document.createElement('label');
-    label.textContent = labelText;
+    const dirInput = document.createElement('input');
+    dirInput.name = 'directorate';
+    dirInput.placeholder = 'مثال: مديرية تربية حمص';
 
-    const input = document.createElement('input');
-    input.name = name;
-    input.type = type;
-    input.required = required;
+    const complexInput = document.createElement('input');
+    complexInput.name = 'complex_name';
+    complexInput.placeholder = 'مثال: مجمع المخرم';
 
-    label.appendChild(input);
-    fields.appendChild(label);
-  });
+    const addrInput = document.createElement('input');
+    addrInput.name = 'address';
+    addrInput.placeholder = 'العنوان';
 
-  if (type === 'user') {
-    const label = document.createElement('label');
-    label.textContent = 'الدور الوظيفي';
+    const phoneInput = document.createElement('input');
+    phoneInput.name = 'phone';
+    phoneInput.placeholder = 'رقم الهاتف';
 
-    const select = document.createElement('select');
-    select.name = 'role';
-    select.required = true;
+    fieldsBox.append(
+      buildField('اسم المدرسة', nameInput),
+      buildField('رمز المدرسة', codeInput),
+      buildField('المديرية', dirInput),
+      buildField('المجمع التربوي', complexInput),
+      buildField('العنوان', addrInput),
+      buildField('رقم الهاتف', phoneInput)
+    );
+  } else if (mode === 'user') {
+    $('dialogTitle').textContent = 'إضافة مستخدم جديد';
 
-    Object.entries(roleNames).forEach(([value, name]) => {
-      const option = document.createElement('option');
-      option.value = value;
-      option.textContent = name;
-      select.appendChild(option);
+    const fullNameInput = document.createElement('input');
+    fullNameInput.name = 'full_name';
+    fullNameInput.required = true;
+    fullNameInput.placeholder = 'الاسم الثلاثي أو الكامل';
+
+    const usernameInput = document.createElement('input');
+    usernameInput.name = 'username';
+    usernameInput.required = true;
+    usernameInput.placeholder = 'اسم المستخدم للدخول';
+
+    const passwordInput = document.createElement('input');
+    passwordInput.name = 'password';
+    passwordInput.type = 'password';
+    passwordInput.required = true;
+    passwordInput.minLength = 12;
+    passwordInput.placeholder = '12 محرفاً على الأقل';
+
+    const roleSelect = document.createElement('select');
+    roleSelect.name = 'role';
+    roleSelect.required = true;
+    [
+      ['directorate', 'مديرية'],
+      ['complex', 'مجمع تربوي'],
+      ['principal', 'مدير مدرسة'],
+      ['guidance', 'إرشاد'],
+      ['teacher', 'معلم'],
+      ['parent', 'ولي أمر'],
+      ['student', 'طالب']
+    ].forEach(([val, text]) => {
+      const opt = document.createElement('option');
+      opt.value = val;
+      opt.textContent = text;
+      roleSelect.appendChild(opt);
     });
 
-    label.appendChild(select);
-    fields.appendChild(label);
+    const schoolIdInput = document.createElement('input');
+    schoolIdInput.name = 'school_id';
+    schoolIdInput.type = 'number';
+    schoolIdInput.min = '1';
+    schoolIdInput.placeholder = 'رقم المدرسة (اختياري)';
+
+    fieldsBox.append(
+      buildField('الاسم الكامل', fullNameInput),
+      buildField('اسم المستخدم', usernameInput),
+      buildField('كلمة المرور', passwordInput),
+      buildField('الدور الوظيفي', roleSelect),
+      buildField('رقم المدرسة', schoolIdInput)
+    );
   }
 
-  $('dataDialog').showModal();
+  const dlg = $('dataDialog');
+  if (typeof dlg.showModal === 'function') {
+    dlg.showModal();
+  } else {
+    dlg.setAttribute('open', '');
+  }
 }
 
-async function saveData(event) {
-  event.preventDefault();
+function closeDataDialog() {
+  dialogMode = null;
+  const dlg = $('dataDialog');
+  if (!dlg) return;
+  if (typeof dlg.close === 'function' && dlg.open) {
+    dlg.close();
+  } else {
+    dlg.removeAttribute('open');
+  }
+}
 
-  const formData = new FormData($('dataForm'));
-  const data = Object.fromEntries(formData.entries());
+$('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('loginMessage').textContent = '';
+
+  const username = $('username').value.trim();
+  const password = $('password').value;
 
   try {
-    const endpoint = currentType === 'school'
-      ? '/schools'
-      : '/users';
-
-    await api(endpoint, {
+    const res = await api('/auth/login', {
       method: 'POST',
-      body: JSON.stringify(data)
+      body: JSON.stringify({ username, password })
     });
-
-    $('dataDialog').close();
-    $('dataForm').reset();
-
-    showMessage('appMessage', 'تم الحفظ بنجاح.', false);
-
-    await loadDashboard();
-
-    if (currentType === 'school') {
-      await loadSchools();
-    } else {
-      await loadUsers();
-    }
-  } catch (error) {
-    showMessage('dialogMessage', error.message);
+    token = res.token;
+    localStorage.setItem('midad_token', token);
+    setLoggedIn(res.user);
+    await refreshAllData();
+  } catch (err) {
+    $('loginMessage').textContent = err.message;
   }
-}
+});
 
-async function start() {
-  $('loginForm').addEventListener('submit', login);
-  $('logoutBtn').addEventListener('click', logout);
-  $('dataForm').addEventListener('submit', saveData);
+$('logoutBtn').addEventListener('click', showLogin);
 
-  $('addSchoolBtn').addEventListener('click', () => {
-    openDialog('school');
+document.querySelectorAll('.tab').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    switchPage(btn.dataset.page);
   });
+});
 
-  $('addUserBtn').addEventListener('click', () => {
-    openDialog('user');
-  });
+$('addSchoolBtn').addEventListener('click', () => openDataDialog('school'));
+$('addUserBtn').addEventListener('click', () => openDataDialog('user'));
+$('closeDialog').addEventListener('click', closeDataDialog);
+$('cancelDialog').addEventListener('click', closeDataDialog);
 
-  $('closeDialog').addEventListener('click', () => {
-    $('dataDialog').close();
-  });
+$('dataForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('dialogMessage').textContent = '';
+  const formData = new FormData(e.currentTarget);
+  const payload = Object.fromEntries(formData.entries());
 
-  $('cancelDialog').addEventListener('click', () => {
-    $('dataDialog').close();
-  });
-
-  document.querySelectorAll('.tab').forEach(button => {
-    button.addEventListener('click', () => {
-      switchPage(button.dataset.page);
-    });
-  });
-
-  await checkConnection();
-
-  if (token) {
-    try {
-      const result = await api('/auth/me');
-      currentUser = result.user;
-      showApp();
-      await loadDashboard();
-      await loadSchools();
-    } catch {
-      logout();
+  try {
+    if (dialogMode === 'school') {
+      await api('/schools', {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      });
+      closeDataDialog();
+      await refreshAllData();
+      showAppMessage('تمت إضافة المدرسة بنجاح.');
+    } else if (dialogMode === 'user') {
+      if (payload.school_id === '') delete payload.school_id;
+      await api('/users', {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      });
+      closeDataDialog();
+      await refreshAllData();
+      showAppMessage('تم إنشاء المستخدم بنجاح.');
     }
-  } else {
+  } catch (err) {
+    $('dialogMessage').textContent = err.message;
+  }
+});
+
+async function init() {
+  try {
+    await api('/status');
+    setConnectionStatus(true);
+  } catch {
+    setConnectionStatus(false);
+  }
+
+  if (!token) return;
+
+  try {
+    const me = await api('/auth/me');
+    setLoggedIn(me.user);
+    await refreshAllData();
+  } catch {
     showLogin();
   }
 }
 
-document.addEventListener('DOMContentLoaded', start);
+init();
