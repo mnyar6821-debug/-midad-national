@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -21,6 +20,31 @@
     <button id="logoutBtn" class="ghost hidden">تسجيل الخروج</button>
   </div>
 </header>
+
+<!-- شريط التاريخ والطقس وأوقات الصلاة -->
+<div id="infoStrip" class="info-strip">
+  <div class="info-box">
+    <strong id="stripDayName">اليوم</strong>
+    <span id="stripGregorianDate">التاريخ الميلادي</span>
+    <small id="stripHijriDate"></small>
+  </div>
+
+  <div class="info-box">
+    <strong>الطقس — <span id="stripWeatherLoc">حمص</span></strong>
+    <span id="stripWeatherVal">جارٍ التحميل...</span>
+  </div>
+
+  <div id="prayerStripBox" class="info-box">
+    <strong>أوقات الصلاة — <span id="stripPrayerCity">حمص - المخرم</span></strong>
+    <div id="stripPrayerTimes" class="prayer-times-list">
+      <span>الفجر: --:--</span>
+      <span>الظهر: --:--</span>
+      <span>العصر: --:--</span>
+      <span>المغرب: --:--</span>
+      <span>العشاء: --:--</span>
+    </div>
+  </div>
+</div>
 
 <main>
 
@@ -93,6 +117,7 @@
       <button class="tab" data-page="schools">المدارس</button>
       <button class="tab" data-page="students">الطلاب</button>
       <button class="tab admin-only" data-page="users">المستخدمون</button>
+      <button class="tab admin-only" data-page="settings">إعدادات العرض</button>
     </nav>
 
     <!-- الرئيسية -->
@@ -180,6 +205,82 @@
           <tbody id="usersRows"></tbody>
         </table>
       </div>
+    </section>
+
+    <!-- إعدادات العرض (أوقات الصلاة والطقس) -->
+    <section id="settingsPage" class="page panel hidden">
+      <div class="section-head">
+        <div>
+          <h2>إعدادات العرض والطقس وأوقات الصلاة</h2>
+          <p>تحكم بإظهار أو إخفاء أوقات الصلاة وتعديل بياناتها وحالة الطقس.</p>
+        </div>
+      </div>
+
+      <form id="displaySettingsForm" class="settings-form">
+        <label class="checkbox-row">
+          <input type="checkbox" id="showPrayerTimesInput" checked>
+          <span>إظهار أوقات الصلاة في شريط الصفحة</span>
+        </label>
+
+        <label>
+          اسم المدينة أو المنطقة لأوقات الصلاة
+          <input id="prayerCityInput" type="text" placeholder="مثال: حمص - المخرم">
+        </label>
+
+        <div class="grid-2">
+          <label>
+            الفجر
+            <input id="fajrInput" type="text" placeholder="05:10">
+          </label>
+          <label>
+            الظهر
+            <input id="dhuhrInput" type="text" placeholder="11:35">
+          </label>
+          <label>
+            العصر
+            <input id="asrInput" type="text" placeholder="14:15">
+          </label>
+          <label>
+            المغرب
+            <input id="maghribInput" type="text" placeholder="16:40">
+          </label>
+          <label>
+            العشاء
+            <input id="ishaInput" type="text" placeholder="18:00">
+          </label>
+        </div>
+
+        <hr>
+
+        <label>
+          مصدر الطقس
+          <select id="weatherModeInput">
+            <option value="auto">تلقائي عبر الإنترنت</option>
+            <option value="manual">يدوي (إدخال مباشر)</option>
+          </select>
+        </label>
+
+        <div class="grid-2">
+          <label>
+            اسم المنطقة للطقس
+            <input id="weatherLocationInput" type="text" placeholder="حمص">
+          </label>
+          <label>
+            درجة الحرارة اليدوية
+            <input id="manualWeatherTempInput" type="text" placeholder="14°C">
+          </label>
+          <label>
+            حالة الطقس اليدوية
+            <input id="manualWeatherDescInput" type="text" placeholder="غائم جزئياً">
+          </label>
+        </div>
+
+        <div class="dialog-actions">
+          <button type="submit" class="primary">حفظ الإعدادات</button>
+        </div>
+
+        <p id="settingsMessage" class="message"></p>
+      </form>
     </section>
 
   </section>
