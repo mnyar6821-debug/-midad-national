@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#102a43">
+  <meta name="theme-color" content="#0b4f3a">
   <title>مداد الوطني | الإدارة التعليمية</title>
   <link rel="stylesheet" href="/style.css">
 </head>
@@ -13,7 +13,7 @@
   <div class="brand-mark">م</div>
   <div>
     <strong>مداد الوطني</strong>
-    <small>نظام الإدارة التعليمية</small>
+    <small>المنظومة الوطنية للإدارة التعليمية</small>
   </div>
   <div class="top-actions">
     <span id="connection">جارٍ الاتصال...</span>
@@ -48,34 +48,60 @@
 
 <main>
 
-  <!-- صفحة تسجيل الدخول -->
+  <!-- صفحة تسجيل الدخول حسب الاختصاص -->
   <section id="loginView">
     <div class="login-wrap">
       <div class="intro">
         <span class="eyebrow">منظومة الإدارة التعليمية الوطنية</span>
         <h1>مداد الوطني</h1>
         <p>
-          منصة إدارية لتنظيم ومتابعة المؤسسات التعليمية
-          وإدارة المدارس والكوادر والطلاب ضمن منظومة موحدة.
+          منصة إدارية متكاملة؛ يدخل كل اختصاص إلى واجهته المخصصة:
+          المدير العام، مسؤول التوجيه، المعلم أو المعلمة، وولي الأمر، ضمن صلاحيات واضحة ومنظمة.
         </p>
+
+        <div class="specialty-preview">
+          <div class="spec-item">
+            <strong>المدير العام</strong>
+            <span>إدارة المدرسة والكوادر والطلاب والإعدادات</span>
+          </div>
+          <div class="spec-item">
+            <strong>مسؤول التوجيه</strong>
+            <span>متابعة الحضور والغياب وتصنيف الأعذار</span>
+          </div>
+          <div class="spec-item">
+            <strong>المعلم / المعلمة</strong>
+            <span>متابعة الصف والطلاب والدروس والنتائج</span>
+          </div>
+          <div class="spec-item">
+            <strong>ولي أمر</strong>
+            <span>متابعة حالة الطالب ونتائجه وتفاصيله</span>
+          </div>
+        </div>
       </div>
 
       <div class="panel login-card">
-        <h2>تسجيل الدخول</h2>
-        <p>يرجى إدخال بيانات الحساب للدخول إلى النظام.</p>
+        <h2>تسجيل الدخول حسب الاختصاص</h2>
+        <p>اختر اختصاصك ثم أدخل رمز الدخول أو بيانات الحساب.</p>
+
+        <div class="role-selector" id="roleSelector" role="group" aria-label="اختيار الاختصاص">
+          <button type="button" class="role-pill active" data-role="ministry">المدير العام</button>
+          <button type="button" class="role-pill" data-role="guidance">مسؤول التوجيه</button>
+          <button type="button" class="role-pill" data-role="teacher">معلم / معلمة</button>
+          <button type="button" class="role-pill" data-role="parent">ولي أمر</button>
+        </div>
 
         <form id="loginForm">
           <label>
-            اسم المستخدم
-            <input id="username" type="text" required autocomplete="username">
+            اسم المستخدم أو الرمز
+            <input id="username" type="text" required autocomplete="username" placeholder="أدخل اسم المستخدم أو الرمز">
           </label>
 
           <label>
-            كلمة المرور
-            <input id="password" type="password" required autocomplete="current-password">
+            كلمة المرور أو الرمز السري
+            <input id="password" type="password" required autocomplete="current-password" placeholder="أدخل كلمة المرور أو الرمز السري">
           </label>
 
-          <button type="submit" class="primary">دخول إلى النظام</button>
+          <button type="submit" class="primary">دخول آمن إلى البوابة</button>
         </form>
 
         <p id="loginMessage" class="message"></p>
@@ -83,16 +109,19 @@
     </div>
   </section>
 
-  <!-- لوحة التحكم -->
+  <!-- لوحة التحكم المخصصة حسب الاختصاص -->
   <section id="appView" class="hidden">
 
     <div class="welcome">
       <div>
-        <span class="eyebrow">لوحة الإدارة</span>
+        <span class="eyebrow" id="specialtyEyebrow">بوابة الاختصاص</span>
         <h1>مرحباً، <span id="userName"></span></h1>
-        <p>أهلاً بك في نظام مداد الوطني.</p>
+        <p id="specialtyDesc">أهلاً بك في نظام مداد الوطني.</p>
       </div>
-      <span id="userRole" class="role-chip"></span>
+      <div class="identity-badges">
+        <span id="userRole" class="role-chip"></span>
+        <span id="userScopeBadge" class="scope-chip hidden"></span>
+      </div>
     </div>
 
     <p id="appMessage" class="message"></p>
@@ -112,7 +141,7 @@
       </div>
     </div>
 
-    <nav class="tabs">
+    <nav class="tabs" id="mainTabs">
       <button class="tab active" data-page="dashboard">الرئيسية</button>
       <button class="tab" data-page="schools">المدارس</button>
       <button class="tab" data-page="students">الطلاب</button>
@@ -124,11 +153,13 @@
     <section id="dashboardPage" class="page panel">
       <div class="section-head">
         <div>
-          <h2>لوحة المعلومات</h2>
-          <p>ملخص بيانات منظومة مداد الوطني.</p>
+          <h2 id="dashboardTitle">لوحة المعلومات</h2>
+          <p id="dashboardSubtitle">ملخص بيانات منظومة مداد الوطني والاختصاص الحالي.</p>
         </div>
       </div>
-      <p>اختر أحد الأقسام من القائمة لإدارة بيانات النظام.</p>
+      <div id="specialtyFocusBox" class="specialty-focus">
+        <p>اختر أحد الأقسام من القائمة لإدارة بيانات اختصاصك في النظام.</p>
+      </div>
     </section>
 
     <!-- المدارس -->
@@ -138,7 +169,7 @@
           <h2>إدارة المدارس</h2>
           <p>عرض المدارس المسجلة في النظام.</p>
         </div>
-        <button id="addSchoolBtn" class="primary">إضافة مدرسة</button>
+        <button id="addSchoolBtn" class="primary admin-only">إضافة مدرسة</button>
       </div>
 
       <div class="table-wrap">
@@ -162,9 +193,10 @@
     <section id="studentsPage" class="page panel hidden">
       <div class="section-head">
         <div>
-          <h2>إدارة الطلاب</h2>
-          <p>قسم متابعة شؤون الطلاب.</p>
+          <h2 id="studentsPageTitle">إدارة الطلاب</h2>
+          <p id="studentsPageSubtitle">قسم متابعة شؤون الطلاب وحالاتهم.</p>
         </div>
+        <button id="addStudentBtn" class="primary">إضافة طالب</button>
       </div>
 
       <div class="table-wrap">
@@ -174,7 +206,7 @@
               <th>اسم الطالب</th>
               <th>المدرسة</th>
               <th>الصف</th>
-              <th>الحالة</th>
+              <th>الشعبة</th>
             </tr>
           </thead>
           <tbody id="studentsRows"></tbody>
@@ -187,7 +219,7 @@
       <div class="section-head">
         <div>
           <h2>إدارة المستخدمين</h2>
-          <p>إدارة حسابات وصلاحيات مستخدمي النظام.</p>
+          <p>إدارة حسابات وصلاحيات مستخدمي النظام حسب الاختصاص.</p>
         </div>
         <button id="addUserBtn" class="primary">إضافة مستخدم</button>
       </div>
