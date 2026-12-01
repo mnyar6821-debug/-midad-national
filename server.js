@@ -216,7 +216,7 @@ app.post('/api/users', auth, ministryOnly, (req, res) => {
 app.use('/api', (_req, res) => res.status(404).json({ error: 'المسار غير موجود.' }));
 
 app.use(express.static(path.join(__dirname, 'public')));
-app.get('*', (_req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
+app.get(/.*/, (_req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
 
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`Midad server listening on ${PORT}`);
