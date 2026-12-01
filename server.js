@@ -321,11 +321,16 @@ app.put('/api/settings/prayer-weather', auth, ministryOnly, (req, res) => {
 app.post('/api/auth/login', loginLimiter, (req, res) => {
   const username = String(req.body?.username || '').trim();
   const password = String(req.body?.password || '');
+  const requestedRole = String(req.body?.role || '').trim();
   if (!username || !password) return res.status(400).json({ error: 'أدخل اسم المستخدم وكلمة المرور.' });
 
   const user = db.prepare('SELECT * FROM users WHERE username = ?').get(username);
   if (!user || !user.active || !bcrypt.compareSync(password, user.password_hash)) {
     return res.status(401).json({ error: 'اسم المستخدم أو كلمة المرور غير صحيحة.' });
+  }
+
+  if (requestedRole && roles.includes(requestedRole) && user.role !== requestedRole) {
+    return res.status(403).json({ error: 'هذا الحساب غير مسجل تحت الاختصاص المحدد. اختر اختصاص الحساب الصحيح.' });
   }
 
   const token = jwt.sign({ id: user.id }, JWT_SECRET, { expiresIn: '8h' });
@@ -347,7 +352,7 @@ app.get('/api/dashboard', auth, (_req, res) => {
   });
 });
 
-app.get('/api/schools', auth, (req, res) => {
+app.get('/api/schools', auth, (_req, res) => {
   const rows = db.prepare(`
     SELECT s.*,
       (SELECT COUNT(*) FROM students st WHERE st.school_id = s.id) AS students_count,
@@ -377,6 +382,38 @@ app.post('/api/schools', auth, ministryOnly, (req, res) => {
   } catch (error) {
     if (String(error.code || '').includes('CONSTRAINT')) return res.status(409).json({ error: 'رمز المدرسة مستخدم مسبقاً.' });
     res.status(500).json({ error: 'تعذر حفظ المدرسة.' });
+  }
+});
+
+app.get('/api/students', auth, (_req, res) => {
+  const rows = db.prepare(`
+    SELECT st.id, st.full_name, st.school_id, st.grade, st.section, st.active, st.created_at,
+      s.name AS school_name
+    FROM students st
+    LEFT JOIN schools s ON s.id = st.school_id
+    ORDER BY st.id DESC LIMIT 1000
+  `).all();
+  res.json(rows);
+});
+
+app.post('/api/students', auth, (req, res) => {
+  const body = req.body || {};
+  const fullName = String(body.full_name || '').trim();
+  if (!fullName) return res.status(400).json({ error: 'اسم الطالب مطلوب.' });
+  try {
+    const schoolId = body.school_id ? Number(body.school_id) : null;
+    const result = db.prepare(`
+      INSERT INTO students (full_name, school_id, grade, section)
+      VALUES (?, ?, ?, ?)
+    `).run(
+      fullName,
+      Number.isInteger(schoolId) && schoolId > 0 ? schoolId : null,
+      body.grade ? String(body.grade).trim() : null,
+      body.section ? String(body.section).trim() : null
+    );
+    res.status(201).json({ id: result.lastInsertRowid, message: 'تمت إضافة الطالب.' });
+  } catch {
+    res.status(500).json({ error: 'تعذر حفظ بيانات الطالب.' });
   }
 });
 
