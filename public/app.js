@@ -8,56 +8,50 @@ let dialogMode = null;
 let selectedLoginRole = 'ministry';
 
 const ROLE_LABELS = {
-  ministry: 'المدير العام',
-  directorate: 'مديرية',
-  complex: 'مجمع تربوي',
-  principal: 'مدير مدرسة',
+  ministry: 'وزارة التربية',
+  directorate: 'مديرية التربية',
+  complex: 'المجمع التربوي',
+  principal: 'المدرسة',
+  teacher: 'الصف',
+  parent: 'ولي الأمر',
   guidance: 'مسؤول التوجيه',
-  teacher: 'معلم / معلمة',
-  parent: 'ولي أمر',
   student: 'طالب'
 };
 
+const HIERARCHY_ROLES = ['ministry', 'directorate', 'complex'];
+const SCHOOL_MANAGERS = ['ministry', 'directorate', 'complex', 'principal'];
+const CLASS_MANAGERS = ['ministry', 'directorate', 'complex', 'principal', 'teacher'];
+
 const SPECIALTY_META = {
   ministry: {
-    eyebrow: 'بوابة المدير العام والوزارة',
-    desc: 'إدارة المدارس والكوادر والطلاب والمستخدمين وإعدادات العرض والنظام.',
-    focus: 'أنت داخل بوابة الإدارة العامة: يمكنك إضافة المدارس والمستخدمين والطلاب، والتحكم بإظهار أو إخفاء أوقات الصلاة وتعديل الطقس.'
+    eyebrow: 'قيادة وزارة التربية',
+    desc: 'إدارة المنظومة التعليمية وإضافة المديريات والمجمعات والمدارس والصفوف والرموز.',
+    focus: 'أنت تمثل وزارة التربية: يمكنك إدارة المدارس، وإضافة المسؤولين وتوليد رموزهم، وإضافة الطلاب ورموز أولياء الأمور، وتعديل إعدادات العرض.'
   },
   directorate: {
-    eyebrow: 'بوابة مديرية التربية',
-    desc: 'متابعة المدارس والطلاب ضمن نطاق المديرية.',
-    focus: 'متابعة المؤشرات العامة للمدارس والطلاب في المديرية.'
+    eyebrow: 'قيادة مديرية التربية',
+    desc: 'إدارة نطاق المديرية وإضافة المجمعات والمدارس والصفوف وتوليد الرموز.',
+    focus: 'أنت تمثل مديرية التربية: يمكنك متابعة المدارس، وإضافة المسؤولين والصفوف والطلاب ضمن نطاق المديرية.'
   },
   complex: {
-    eyebrow: 'بوابة المجمع التربوي',
-    desc: 'متابعة المدارس التابعة للمجمع التربوي والطلاب.',
-    focus: 'متابعة المدارس والطلاب ضمن المجمع التربوي.'
+    eyebrow: 'قيادة المجمع التربوي',
+    desc: 'متابعة المدارس التابعة وإضافة المدارس والصفوف والشعب والطلاب.',
+    focus: 'أنت تمثل المجمع التربوي: يمكنك إضافة المدارس والصفوف والطلاب وتوليد رموزهم.'
   },
   principal: {
-    eyebrow: 'بوابة مدير المدرسة',
-    desc: 'إدارة شؤون المدرسة والطلاب والكوادر.',
-    focus: 'متابعة بيانات المدرسة والطلاب وسجلات الدوام.'
-  },
-  guidance: {
-    eyebrow: 'بوابة مسؤول التوجيه',
-    desc: 'متابعة الطلاب والحضور والغياب وتصنيف الحالات والملاحظات.',
-    focus: 'اختصاص مسؤول التوجيه: راجع قسم الطلاب والحضور والغياب وتصنيف الأعذار.'
+    eyebrow: 'قيادة المدرسة',
+    desc: 'إدارة شؤون المدرسة والصفوف والطلاب ورموز أولياء الأمور.',
+    focus: 'أنت تمثل المدرسة: يمكنك إضافة المدارس أو الصفوف والطلاب وتوليد رمز ولي الأمر لكل طالب.'
   },
   teacher: {
-    eyebrow: 'بوابة المعلم / المعلمة',
-    desc: 'متابعة طلاب الصف والنتائج والدروس.',
-    focus: 'اختصاص المعلم: راجع قائمة الطلاب والصف والشعبة والدروس.'
+    eyebrow: 'مسؤول الصف والشعبة',
+    desc: 'متابعة طلاب الصف والشعبة وإضافة الطلاب وتوليد رموز أولياء الأمور.',
+    focus: 'أنت تمثل الصف: يمكنك إضافة الطلاب للصف أو الشعبة وتوليد رمز دخول لكل ولي أمر.'
   },
   parent: {
-    eyebrow: 'بوابة ولي أمر الطالب',
-    desc: 'متابعة بيانات الطالب وحالته الدراسية ونتائجه.',
-    focus: 'اختصاص ولي الأمر: اطلع على حالة الطالب والمدرسة والمستجدات.'
-  },
-  student: {
-    eyebrow: 'بوابة الطالب',
-    desc: 'متابعة البيانات الدراسية والصف.',
-    focus: 'اختصاص الطالب: استعراض بيانات الصف والمدرسة.'
+    eyebrow: 'بوابة ولي الأمر',
+    desc: 'متابعة بيانات الطالب وحالته الدراسية عبر الرمز الخاص بولي الأمر.',
+    focus: 'أنت داخل بوابة ولي الأمر: يعرض النظام بيانات الطالب المرتبط برمزك فقط.'
   }
 };
 
@@ -146,13 +140,24 @@ async function loadTopbarInfo() {
 }
 
 function applySpecialtyView(user) {
-  const isMinistry = user.role === 'ministry';
-  document.querySelectorAll('.admin-only').forEach((el) => {
-    el.classList.toggle('hidden', !isMinistry);
+  const canHierarchy = HIERARCHY_ROLES.includes(user.role);
+  const canSchool = SCHOOL_MANAGERS.includes(user.role);
+  const canClass = CLASS_MANAGERS.includes(user.role);
+
+  document.querySelectorAll('.hierarchy-only').forEach((el) => {
+    el.classList.toggle('hidden', !canHierarchy);
+  });
+
+  document.querySelectorAll('.school-manager-only').forEach((el) => {
+    el.classList.toggle('hidden', !canSchool);
+  });
+
+  document.querySelectorAll('.class-manager-only').forEach((el) => {
+    el.classList.toggle('hidden', !canClass);
   });
 
   const activeTab = document.querySelector('.tab.active');
-  if (!isMinistry && activeTab && (activeTab.dataset.page === 'users' || activeTab.dataset.page === 'settings')) {
+  if (!canHierarchy && activeTab && (activeTab.dataset.page === 'users' || activeTab.dataset.page === 'settings')) {
     switchPage('dashboard');
   }
 
@@ -171,10 +176,21 @@ function applySpecialtyView(user) {
     $('specialtyFocusBox').appendChild(p);
   }
 
+  const codeBadge = $('userCodeBadge');
+  if (codeBadge) {
+    const codeVal = user.access_code || user.username || '';
+    if (codeVal) {
+      codeBadge.textContent = `الرمز: ${codeVal}`;
+      codeBadge.classList.remove('hidden');
+    } else {
+      codeBadge.classList.add('hidden');
+    }
+  }
+
   const scopeEl = $('userScopeBadge');
   if (scopeEl) {
     if (user.school_id) {
-      scopeEl.textContent = `مدرسة رقم #${user.school_id}`;
+      scopeEl.textContent = `مدرسة #${user.school_id}`;
       scopeEl.classList.remove('hidden');
     } else {
       scopeEl.classList.add('hidden');
@@ -202,6 +218,7 @@ function showLogin() {
   $('logoutBtn').classList.add('hidden');
   $('userName').textContent = '';
   $('userRole').textContent = '';
+  if ($('accessCode')) $('accessCode').value = '';
   showAppMessage('');
   switchPage('dashboard');
 }
@@ -256,7 +273,8 @@ async function loadSchools() {
 
   rows.forEach((school) => {
     const tr = document.createElement('tr');
-    [school.name, school.directorate, school.complex_name, school.address].forEach((val) => {
+    const scopeText = [school.directorate, school.complex_name].filter(Boolean).join(' — ');
+    [school.name, school.code, scopeText, school.address].forEach((val) => {
       const td = document.createElement('td');
       td.textContent = val || '—';
       tr.appendChild(td);
@@ -277,7 +295,8 @@ async function loadStudents() {
 
   rows.forEach((st) => {
     const tr = document.createElement('tr');
-    [st.full_name, st.school_name, st.grade, st.section].forEach((val) => {
+    const gradeSection = [st.grade, st.section].filter(Boolean).join(' - ');
+    [st.full_name, st.school_name, gradeSection, st.parent_code].forEach((val) => {
       const td = document.createElement('td');
       td.textContent = val || '—';
       tr.appendChild(td);
@@ -287,13 +306,13 @@ async function loadStudents() {
 }
 
 async function loadUsers() {
-  if (!currentUser || currentUser.role !== 'ministry') return;
+  if (!currentUser || !HIERARCHY_ROLES.includes(currentUser.role)) return;
   const rows = await api('/users');
   const tbody = $('usersRows');
   tbody.replaceChildren();
 
   if (!Array.isArray(rows) || rows.length === 0) {
-    renderEmptyRow('usersRows', 4, 'لا يوجد مستخدمون.');
+    renderEmptyRow('usersRows', 4, 'لا يوجد مسؤولون أو رموز مسجلة.');
     return;
   }
 
@@ -301,7 +320,7 @@ async function loadUsers() {
     const tr = document.createElement('tr');
     const cells = [
       u.full_name,
-      u.username,
+      u.access_code || u.username,
       ROLE_LABELS[u.role] || u.role,
       u.active ? 'نشط' : 'موقوف'
     ];
@@ -315,7 +334,7 @@ async function loadUsers() {
 }
 
 async function loadDisplaySettings() {
-  if (!currentUser || currentUser.role !== 'ministry') return;
+  if (!currentUser || !HIERARCHY_ROLES.includes(currentUser.role)) return;
   const s = await api('/settings');
   if ($('showPrayerTimesInput')) $('showPrayerTimesInput').checked = Boolean(s.show_prayer_times);
   if ($('prayerCityInput')) $('prayerCityInput').value = s.prayer_city || '';
@@ -355,7 +374,7 @@ function openDataDialog(mode) {
   $('dialogMessage').textContent = '';
 
   if (mode === 'school') {
-    $('dialogTitle').textContent = 'إضافة مدرسة جديدة';
+    $('dialogTitle').textContent = 'إضافة مدرسة وتوليد رمز';
 
     const nameInput = document.createElement('input');
     nameInput.name = 'name';
@@ -364,7 +383,7 @@ function openDataDialog(mode) {
 
     const codeInput = document.createElement('input');
     codeInput.name = 'code';
-    codeInput.placeholder = 'مثال: SCH-101';
+    codeInput.placeholder = 'يُولد تلقائياً إذا تُرك فارغاً (مثال: SCH-502)';
 
     const dirInput = document.createElement('input');
     dirInput.name = 'directorate';
@@ -378,25 +397,20 @@ function openDataDialog(mode) {
     addrInput.name = 'address';
     addrInput.placeholder = 'العنوان';
 
-    const phoneInput = document.createElement('input');
-    phoneInput.name = 'phone';
-    phoneInput.placeholder = 'رقم الهاتف';
-
     fieldsBox.append(
       buildField('اسم المدرسة', nameInput),
-      buildField('رمز المدرسة', codeInput),
+      buildField('رمز المدرسة (اختياري)', codeInput),
       buildField('المديرية', dirInput),
       buildField('المجمع التربوي', complexInput),
-      buildField('العنوان', addrInput),
-      buildField('رقم الهاتف', phoneInput)
+      buildField('العنوان', addrInput)
     );
   } else if (mode === 'student') {
-    $('dialogTitle').textContent = 'إضافة طالب جديد';
+    $('dialogTitle').textContent = 'إضافة طالب وتوليد رمز ولي الأمر';
 
     const fullNameInput = document.createElement('input');
     fullNameInput.name = 'full_name';
     fullNameInput.required = true;
-    fullNameInput.placeholder = 'مثال: طالب تجريبي ١';
+    fullNameInput.placeholder = 'الاسم الثلاثي للطالب';
 
     const gradeInput = document.createElement('input');
     gradeInput.name = 'grade';
@@ -404,7 +418,7 @@ function openDataDialog(mode) {
 
     const sectionInput = document.createElement('input');
     sectionInput.name = 'section';
-    sectionInput.placeholder = 'مثال: أ';
+    sectionInput.placeholder = 'مثال: الشعبة أ';
 
     const schoolIdInput = document.createElement('input');
     schoolIdInput.name = 'school_id';
@@ -419,42 +433,32 @@ function openDataDialog(mode) {
       buildField('رقم المدرسة', schoolIdInput)
     );
   } else if (mode === 'user') {
-    $('dialogTitle').textContent = 'إضافة مستخدم جديد';
+    $('dialogTitle').textContent = 'إضافة مسؤول وتوليد رمز';
 
     const fullNameInput = document.createElement('input');
     fullNameInput.name = 'full_name';
     fullNameInput.required = true;
-    fullNameInput.placeholder = 'الاسم الثلاثي أو الكامل';
-
-    const usernameInput = document.createElement('input');
-    usernameInput.name = 'username';
-    usernameInput.required = true;
-    usernameInput.placeholder = 'اسم المستخدم للدخول';
-
-    const passwordInput = document.createElement('input');
-    passwordInput.name = 'password';
-    passwordInput.type = 'password';
-    passwordInput.required = true;
-    passwordInput.minLength = 12;
-    passwordInput.placeholder = '12 محرفاً على الأقل';
+    fullNameInput.placeholder = 'الاسم الكامل أو اسم الجهة / الصف';
 
     const roleSelect = document.createElement('select');
     roleSelect.name = 'role';
     roleSelect.required = true;
     [
-      ['directorate', 'مديرية'],
-      ['complex', 'مجمع تربوي'],
-      ['principal', 'مدير مدرسة'],
-      ['guidance', 'مسؤول التوجيه'],
-      ['teacher', 'معلم / معلمة'],
-      ['parent', 'ولي أمر'],
-      ['student', 'طالب']
+      ['directorate', 'مديرية التربية'],
+      ['complex', 'المجمع التربوي'],
+      ['principal', 'المدرسة'],
+      ['teacher', 'الصف'],
+      ['parent', 'ولي الأمر']
     ].forEach(([val, text]) => {
       const opt = document.createElement('option');
       opt.value = val;
       opt.textContent = text;
       roleSelect.appendChild(opt);
     });
+
+    const codeInput = document.createElement('input');
+    codeInput.name = 'code';
+    codeInput.placeholder = 'يُولد تلقائياً إذا تُرك فارغاً (مثال: KOL-358)';
 
     const schoolIdInput = document.createElement('input');
     schoolIdInput.name = 'school_id';
@@ -464,9 +468,8 @@ function openDataDialog(mode) {
 
     fieldsBox.append(
       buildField('الاسم الكامل', fullNameInput),
-      buildField('اسم المستخدم', usernameInput),
-      buildField('كلمة المرور', passwordInput),
-      buildField('الدور الوظيفي', roleSelect),
+      buildField('الاختصاص / المرتبة', roleSelect),
+      buildField('رمز مخصص (اختياري)', codeInput),
       buildField('رقم المدرسة', schoolIdInput)
     );
   }
@@ -503,13 +506,12 @@ $('loginForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   $('loginMessage').textContent = '';
 
-  const username = $('username').value.trim();
-  const password = $('password').value;
+  const code = $('accessCode')?.value.trim() || '';
 
   try {
     const res = await api('/auth/login', {
       method: 'POST',
-      body: JSON.stringify({ username, password, role: selectedLoginRole })
+      body: JSON.stringify({ code, role: selectedLoginRole })
     });
     token = res.token;
     localStorage.setItem('midad_token', token);
@@ -574,34 +576,34 @@ $('dataForm').addEventListener('submit', async (e) => {
 
   try {
     if (dialogMode === 'school') {
-      await api('/schools', {
+      const res = await api('/schools', {
         method: 'POST',
         body: JSON.stringify(payload)
       });
       closeDataDialog();
       await refreshAllData();
-      showAppMessage('تمت إضافة المدرسة بنجاح.');
+      showAppMessage(res.message || 'تمت إضافة المدرسة وتوليد الرمز.');
     } else if (dialogMode === 'student') {
       if (payload.school_id === '') {
         if (currentUser?.school_id) payload.school_id = currentUser.school_id;
         else delete payload.school_id;
       }
-      await api('/students', {
+      const res = await api('/students', {
         method: 'POST',
         body: JSON.stringify(payload)
       });
       closeDataDialog();
       await refreshAllData();
-      showAppMessage('تمت إضافة الطالب بنجاح.');
+      showAppMessage(res.message || 'تمت إضافة الطالب وتوليد رمز ولي الأمر.');
     } else if (dialogMode === 'user') {
       if (payload.school_id === '') delete payload.school_id;
-      await api('/users', {
+      const res = await api('/users', {
         method: 'POST',
         body: JSON.stringify(payload)
       });
       closeDataDialog();
       await refreshAllData();
-      showAppMessage('تم إنشاء المستخدم بنجاح.');
+      showAppMessage(res.message || 'تم إنشاء المسؤول وتوليد الرمز.');
     }
   } catch (err) {
     $('dialogMessage').textContent = err.message;
