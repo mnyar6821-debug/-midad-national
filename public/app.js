@@ -1,29 +1,27 @@
 'use strict';
 
-function safeGetToken() {
-  try {
-    if (typeof window !== 'undefined' && window.localStorage) {
-      return window.localStorage.getItem('midad_token') || '';
+const safeStorage = {
+  get(key) {
+    try {
+      return typeof localStorage !== 'undefined' ? localStorage.getItem(key) : '';
+    } catch {
+      return '';
     }
-  } catch {
-    // تجاهل في البيئات التي تمنع الوصول للتخزين المحلي
+  },
+  set(key, val) {
+    try {
+      if (typeof localStorage !== 'undefined') localStorage.setItem(key, val);
+    } catch {}
+  },
+  remove(key) {
+    try {
+      if (typeof localStorage !== 'undefined') localStorage.removeItem(key);
+    } catch {}
   }
-  return '';
-}
-
-function safeSetToken(value) {
-  try {
-    if (typeof window !== 'undefined' && window.localStorage) {
-      if (value) window.localStorage.setItem('midad_token', value);
-      else window.localStorage.removeItem('midad_token');
-    }
-  } catch {
-    // تجاهل في البيئات التي تمنع الوصول للتخزين المحلي
-  }
-}
+};
 
 const state = {
-  token: safeGetToken(),
+  token: safeStorage.get('midad_token') || '',
   user: null,
   selectedRole: 'ministry',
   directorates: [],
@@ -176,9 +174,7 @@ async function loadTopbar() {
     } else {
       document.getElementById('topPrayer').textContent = '';
     }
-  } catch {
-    // تجاهل بصمت إذا لم يتوفر الشريط
-  }
+  } catch {}
 }
 
 function renderRoleForm() {
@@ -540,6 +536,7 @@ async function refreshAll() {
 
 function enterApp(user) {
   state.user = user;
+  safeStorage.set('midad_token', state.token);
   document.getElementById('loginSection').classList.add('hidden');
   document.getElementById('appSection').classList.remove('hidden');
   const badge = document.getElementById('currentUserBadge');
@@ -552,56 +549,54 @@ function enterApp(user) {
 function logout() {
   state.token = '';
   state.user = null;
-  safeSetToken('');
+  safeStorage.remove('midad_token');
   document.getElementById('appSection').classList.add('hidden');
   document.getElementById('sessionBar').classList.add('hidden');
   document.getElementById('loginSection').classList.remove('hidden');
   hideNotice();
 }
 
-if (typeof document !== 'undefined') {
-  document.addEventListener('DOMContentLoaded', async () => {
-    await loadTopbar();
+document.addEventListener('DOMContentLoaded', async () => {
+  await loadTopbar();
 
-    document.querySelectorAll('.role-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.role-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        state.selectedRole = btn.dataset.role;
+  document.querySelectorAll('.role-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.role-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.selectedRole = btn.dataset.role;
+    });
+  });
+
+  document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    hideNotice();
+    const code = document.getElementById('accessCodeInput').value.trim();
+    try {
+      const res = await api('/api/auth/login', {
+        method: 'POST',
+        body: JSON.stringify({ code, role: state.selectedRole })
       });
-    });
-
-    document.getElementById('loginForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      hideNotice();
-      const code = document.getElementById('accessCodeInput').value.trim();
-      try {
-        const res = await api('/api/auth/login', {
-          method: 'POST',
-          body: JSON.stringify({ code, role: state.selectedRole })
-        });
-        state.token = res.token;
-        safeSetToken(res.token);
-        document.getElementById('accessCodeInput').value = '';
-        enterApp(res.user);
-      } catch (err) {
-        showNotice(err.message, true);
-      }
-    });
-
-    document.getElementById('logoutBtn').addEventListener('click', logout);
-    document.getElementById('refreshTreeBtn').addEventListener('click', () => refreshAll());
-    document.getElementById('printTreeBtn').addEventListener('click', () => window.print());
-    document.getElementById('exportCsvBtn').addEventListener('click', exportCsvFile);
-    document.getElementById('exportFileBtn').addEventListener('click', exportSystemFile);
-
-    if (state.token) {
-      try {
-        const me = await api('/api/auth/me');
-        enterApp(me.user);
-      } catch {
-        logout();
-      }
+      state.token = res.token;
+      safeStorage.set('midad_token', res.token);
+      document.getElementById('accessCodeInput').value = '';
+      enterApp(res.user);
+    } catch (err) {
+      showNotice(err.message, true);
     }
   });
-}
+
+  document.getElementById('logoutBtn').addEventListener('click', logout);
+  document.getElementById('refreshTreeBtn').addEventListener('click', () => refreshAll());
+  document.getElementById('printTreeBtn').addEventListener('click', () => window.print());
+  document.getElementById('exportCsvBtn').addEventListener('click', exportCsvFile);
+  document.getElementById('exportFileBtn').addEventListener('click', exportSystemFile);
+
+  if (state.token) {
+    try {
+      const me = await api('/api/auth/me');
+      enterApp(me.user);
+    } catch {
+      logout();
+    }
+  }
+});
