@@ -48,60 +48,57 @@
 
 <main>
 
-  <!-- صفحة تسجيل الدخول حسب الاختصاص -->
+  <!-- صفحة تسجيل الدخول بالرمز حسب الاختصاص -->
   <section id="loginView">
     <div class="login-wrap">
       <div class="intro">
         <span class="eyebrow">منظومة الإدارة التعليمية الوطنية</span>
         <h1>مداد الوطني</h1>
         <p>
-          منصة إدارية متكاملة؛ يدخل كل اختصاص إلى واجهته المخصصة:
-          المدير العام، مسؤول التوجيه، المعلم أو المعلمة، وولي الأمر، ضمن صلاحيات واضحة ومنظمة.
+          دخول مباشر بالرمز لكل مستوى واختصاص: وزارة التربية، مديرية التربية،
+          المجمع التربوي، المدرسة، الصف، وولي الأمر — وكل إضافة تولّد رمزها تلقائياً.
         </p>
 
         <div class="specialty-preview">
           <div class="spec-item">
-            <strong>المدير العام</strong>
-            <span>إدارة المدرسة والكوادر والطلاب والإعدادات</span>
+            <strong>وزارة التربية</strong>
+            <span>قيادة المنظومة وإضافة المديريات والمجمعات والمدارس والصفوف</span>
           </div>
           <div class="spec-item">
-            <strong>مسؤول التوجيه</strong>
-            <span>متابعة الحضور والغياب وتصنيف الأعذار</span>
+            <strong>مديرية التربية</strong>
+            <span>إدارة نطاق المديرية وإضافة المجمعات والمدارس والصفوف</span>
           </div>
           <div class="spec-item">
-            <strong>المعلم / المعلمة</strong>
-            <span>متابعة الصف والطلاب والدروس والنتائج</span>
+            <strong>المجمع التربوي</strong>
+            <span>متابعة المدارس التابعة وإضافة المدارس والصفوف والشعب</span>
           </div>
           <div class="spec-item">
-            <strong>ولي أمر</strong>
-            <span>متابعة حالة الطالب ونتائجه وتفاصيله</span>
+            <strong>المدرسة والصف وولي الأمر</strong>
+            <span>إدارة المدرسة والصف والشعبة ومتابعة الطالب برمز ولي الأمر</span>
           </div>
         </div>
       </div>
 
       <div class="panel login-card">
-        <h2>تسجيل الدخول حسب الاختصاص</h2>
-        <p>اختر اختصاصك ثم أدخل رمز الدخول أو بيانات الحساب.</p>
+        <h2>الدخول بالرمز حسب الاختصاص</h2>
+        <p>اختر اختصاصك ثم أدخل الرمز السري الخاص بك.</p>
 
         <div class="role-selector" id="roleSelector" role="group" aria-label="اختيار الاختصاص">
-          <button type="button" class="role-pill active" data-role="ministry">المدير العام</button>
-          <button type="button" class="role-pill" data-role="guidance">مسؤول التوجيه</button>
-          <button type="button" class="role-pill" data-role="teacher">معلم / معلمة</button>
-          <button type="button" class="role-pill" data-role="parent">ولي أمر</button>
+          <button type="button" class="role-pill active" data-role="ministry">وزارة التربية</button>
+          <button type="button" class="role-pill" data-role="directorate">مديرية التربية</button>
+          <button type="button" class="role-pill" data-role="complex">المجمع التربوي</button>
+          <button type="button" class="role-pill" data-role="principal">المدرسة</button>
+          <button type="button" class="role-pill" data-role="teacher">الصف</button>
+          <button type="button" class="role-pill" data-role="parent">ولي الأمر</button>
         </div>
 
         <form id="loginForm">
           <label>
-            اسم المستخدم أو الرمز
-            <input id="username" type="text" required autocomplete="username" placeholder="أدخل اسم المستخدم أو الرمز">
+            الرمز السري
+            <input id="accessCode" type="text" required autocomplete="off" placeholder="مثال: CVH-123 أو KOL-358">
           </label>
 
-          <label>
-            كلمة المرور أو الرمز السري
-            <input id="password" type="password" required autocomplete="current-password" placeholder="أدخل كلمة المرور أو الرمز السري">
-          </label>
-
-          <button type="submit" class="primary">دخول آمن إلى البوابة</button>
+          <button type="submit" class="primary">دخول بالرمز</button>
         </form>
 
         <p id="loginMessage" class="message"></p>
@@ -120,6 +117,7 @@
       </div>
       <div class="identity-badges">
         <span id="userRole" class="role-chip"></span>
+        <span id="userCodeBadge" class="scope-chip hidden"></span>
         <span id="userScopeBadge" class="scope-chip hidden"></span>
       </div>
     </div>
@@ -136,7 +134,7 @@
         <strong id="studentCount">0</strong>
       </div>
       <div class="stat">
-        <span>عدد المستخدمين</span>
+        <span>عدد المسؤولين والرموز</span>
         <strong id="userCount">0</strong>
       </div>
     </div>
@@ -144,17 +142,17 @@
     <nav class="tabs" id="mainTabs">
       <button class="tab active" data-page="dashboard">الرئيسية</button>
       <button class="tab" data-page="schools">المدارس</button>
-      <button class="tab" data-page="students">الطلاب</button>
-      <button class="tab admin-only" data-page="users">المستخدمون</button>
-      <button class="tab admin-only" data-page="settings">إعدادات العرض</button>
+      <button class="tab" data-page="students">الطلاب وأولياء الأمور</button>
+      <button class="tab hierarchy-only" data-page="users">المسؤولون والرموز</button>
+      <button class="tab hierarchy-only" data-page="settings">إعدادات العرض</button>
     </nav>
 
     <!-- الرئيسية -->
     <section id="dashboardPage" class="page panel">
       <div class="section-head">
         <div>
-          <h2 id="dashboardTitle">لوحة المعلومات</h2>
-          <p id="dashboardSubtitle">ملخص بيانات منظومة مداد الوطني والاختصاص الحالي.</p>
+          <h2 id="dashboardTitle">لوحة القيادة والاختصاص</h2>
+          <p id="dashboardSubtitle">ملخص الصلاحيات والبيانات حسب مرتبتك في المنظومة.</p>
         </div>
       </div>
       <div id="specialtyFocusBox" class="specialty-focus">
@@ -166,10 +164,10 @@
     <section id="schoolsPage" class="page panel hidden">
       <div class="section-head">
         <div>
-          <h2>إدارة المدارس</h2>
-          <p>عرض المدارس المسجلة في النظام.</p>
+          <h2>المدارس والمجمعات والمديريات</h2>
+          <p>عرض المدارس المسجلة ورموزها.</p>
         </div>
-        <button id="addSchoolBtn" class="primary admin-only">إضافة مدرسة</button>
+        <button id="addSchoolBtn" class="primary school-manager-only">إضافة مدرسة</button>
       </div>
 
       <div class="table-wrap">
@@ -177,8 +175,8 @@
           <thead>
             <tr>
               <th>اسم المدرسة</th>
-              <th>المديرية</th>
-              <th>المجمع التربوي</th>
+              <th>الرمز</th>
+              <th>المديرية / المجمع</th>
               <th>العنوان</th>
             </tr>
           </thead>
@@ -189,14 +187,14 @@
       </div>
     </section>
 
-    <!-- الطلاب -->
+    <!-- الطلاب وأولياء الأمور -->
     <section id="studentsPage" class="page panel hidden">
       <div class="section-head">
         <div>
-          <h2 id="studentsPageTitle">إدارة الطلاب</h2>
-          <p id="studentsPageSubtitle">قسم متابعة شؤون الطلاب وحالاتهم.</p>
+          <h2 id="studentsPageTitle">الطلاب ورموز أولياء الأمور</h2>
+          <p id="studentsPageSubtitle">عند إضافة طالب يتولد رمز ولي الأمر تلقائياً للدخول به.</p>
         </div>
-        <button id="addStudentBtn" class="primary">إضافة طالب</button>
+        <button id="addStudentBtn" class="primary class-manager-only">إضافة طالب وتوليد رمز</button>
       </div>
 
       <div class="table-wrap">
@@ -205,8 +203,8 @@
             <tr>
               <th>اسم الطالب</th>
               <th>المدرسة</th>
-              <th>الصف</th>
-              <th>الشعبة</th>
+              <th>الصف والشعبة</th>
+              <th>رمز ولي الأمر</th>
             </tr>
           </thead>
           <tbody id="studentsRows"></tbody>
@@ -214,14 +212,14 @@
       </div>
     </section>
 
-    <!-- المستخدمون -->
+    <!-- المسؤولون والرموز -->
     <section id="usersPage" class="page panel hidden">
       <div class="section-head">
         <div>
-          <h2>إدارة المستخدمين</h2>
-          <p>إدارة حسابات وصلاحيات مستخدمي النظام حسب الاختصاص.</p>
+          <h2>المسؤولون والرموز</h2>
+          <p>إضافة مسؤول (مديرية، مجمع، مدرسة، صف، ولي أمر) وتوليد رمزه تلقائياً.</p>
         </div>
-        <button id="addUserBtn" class="primary">إضافة مستخدم</button>
+        <button id="addUserBtn" class="primary hierarchy-only">إضافة مسؤول وتوليد رمز</button>
       </div>
 
       <div class="table-wrap">
@@ -229,8 +227,8 @@
           <thead>
             <tr>
               <th>الاسم الكامل</th>
-              <th>اسم المستخدم</th>
-              <th>الدور الوظيفي</th>
+              <th>الرمز السري</th>
+              <th>الاختصاص</th>
               <th>الحالة</th>
             </tr>
           </thead>
@@ -330,7 +328,7 @@
     <p id="dialogMessage" class="message"></p>
 
     <div class="dialog-actions">
-      <button type="submit" class="primary">حفظ</button>
+      <button type="submit" class="primary">حفظ وتوليد الرمز</button>
       <button type="button" id="cancelDialog" class="ghost">إلغاء</button>
     </div>
   </form>
