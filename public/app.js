@@ -1,27 +1,8 @@
 'use strict';
 
-const safeStorage = {
-  get(key) {
-    try {
-      return typeof localStorage !== 'undefined' ? localStorage.getItem(key) : '';
-    } catch {
-      return '';
-    }
-  },
-  set(key, val) {
-    try {
-      if (typeof localStorage !== 'undefined') localStorage.setItem(key, val);
-    } catch {}
-  },
-  remove(key) {
-    try {
-      if (typeof localStorage !== 'undefined') localStorage.removeItem(key);
-    } catch {}
-  }
-};
+let sessionToken = '';
 
 const state = {
-  token: safeStorage.get('midad_token') || '',
   user: null,
   selectedRole: 'ministry',
   directorates: [],
@@ -141,7 +122,7 @@ function exportCsvFile() {
 
 async function api(path, options = {}) {
   const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
-  if (state.token) headers.Authorization = `Bearer ${state.token}`;
+  if (sessionToken) headers.Authorization = `Bearer ${sessionToken}`;
   const res = await fetch(path, { ...options, headers });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || 'حدث خطأ في الطلب.');
@@ -536,7 +517,6 @@ async function refreshAll() {
 
 function enterApp(user) {
   state.user = user;
-  safeStorage.set('midad_token', state.token);
   document.getElementById('loginSection').classList.add('hidden');
   document.getElementById('appSection').classList.remove('hidden');
   const badge = document.getElementById('currentUserBadge');
@@ -547,9 +527,8 @@ function enterApp(user) {
 }
 
 function logout() {
-  state.token = '';
+  sessionToken = '';
   state.user = null;
-  safeStorage.remove('midad_token');
   document.getElementById('appSection').classList.add('hidden');
   document.getElementById('sessionBar').classList.add('hidden');
   document.getElementById('loginSection').classList.remove('hidden');
@@ -576,8 +555,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         method: 'POST',
         body: JSON.stringify({ code, role: state.selectedRole })
       });
-      state.token = res.token;
-      safeStorage.set('midad_token', res.token);
+      sessionToken = res.token;
       document.getElementById('accessCodeInput').value = '';
       enterApp(res.user);
     } catch (err) {
@@ -590,13 +568,4 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('printTreeBtn').addEventListener('click', () => window.print());
   document.getElementById('exportCsvBtn').addEventListener('click', exportCsvFile);
   document.getElementById('exportFileBtn').addEventListener('click', exportSystemFile);
-
-  if (state.token) {
-    try {
-      const me = await api('/api/auth/me');
-      enterApp(me.user);
-    } catch {
-      logout();
-    }
-  }
 });
