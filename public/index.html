@@ -1,343 +1,472 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b4f3a">
-  <title>مداد الوطني | الإدارة التعليمية</title>
-  <link rel="stylesheet" href="/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مِداد الوطنية — نظام الإدارة التعليمية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f6f4;
+      --surface: #ffffff;
+      --surface-soft: #eef3f0;
+      --ink: #17241e;
+      --muted: #5b6d64;
+      --primary: #14532d;
+      --primary-light: #1f7a43;
+      --accent: #b45309;
+      --border: #d5dfd9;
+      --danger: #b91c1c;
+      --success: #15803d;
+      --shadow: 0 8px 24px rgba(20, 83, 45, 0.06);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #0f3d21, #14532d 60%, #1b693b);
+      color: #fff;
+      padding: 10px 18px;
+      font-size: 0.86rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .topbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .chip {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .header-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .brand-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .brand-sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .author-tag {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: #fef3c7;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .btn {
+      font-family: inherit;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: var(--primary-light); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-outline:hover { background: var(--surface-soft); }
+
+    .btn-copy {
+      background: #e6f4ea;
+      color: var(--primary);
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: var(--danger);
+    }
+
+    .login-box {
+      max-width: 540px;
+      margin: 24px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    .role-btn {
+      font-family: inherit;
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .role-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .field input, .field select {
+      width: 100%;
+      font-family: inherit;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      background: #fff;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .layout-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tree-node {
+      border-right: 3px solid var(--primary-light);
+      padding-right: 14px;
+      margin: 10px 0;
+    }
+
+    .node-header {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .node-header:hover { border-color: var(--primary); }
+
+    .node-children {
+      margin-top: 8px;
+      padding-right: 8px;
+    }
+
+    .code-badge {
+      background: #fef3c7;
+      color: var(--accent);
+      border: 1px solid #fde68a;
+      padding: 2px 8px;
+      border-radius: 7px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .alert {
+      padding: 11px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .alert-ok {
+      background: #dcfce7;
+      color: var(--success);
+      border: 1px solid #86efac;
+    }
+
+    .alert-err {
+      background: #fee2e2;
+      color: var(--danger);
+      border: 1px solid #fca5a5;
+    }
+
+    .muted-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .footer-sign {
+      margin-top: 28px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .hidden { display: none !important; }
+
+    @media print {
+      .topbar, #sessionBar, #actionPanel, #logoutBtn, .toolbar-actions, .btn-copy {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+      }
+      .panel, .header-card, .stat-card, .footer-sign {
+        box-shadow: none;
+        border-color: #bbb;
+      }
+    }
+  </style>
 </head>
 <body>
-
-<header class="topbar">
-  <div class="brand-mark">م</div>
-  <div>
-    <strong>مداد الوطني</strong>
-    <small>المنظومة الوطنية للإدارة التعليمية</small>
-  </div>
-  <div class="top-actions">
-    <span id="connection">جارٍ الاتصال...</span>
-    <button id="logoutBtn" class="ghost hidden">تسجيل الخروج</button>
-  </div>
-</header>
-
-<!-- شريط التاريخ والطقس وأوقات الصلاة -->
-<div id="infoStrip" class="info-strip">
-  <div class="info-box">
-    <strong id="stripDayName">اليوم</strong>
-    <span id="stripGregorianDate">التاريخ الميلادي</span>
-    <small id="stripHijriDate"></small>
-  </div>
-
-  <div class="info-box">
-    <strong>الطقس — <span id="stripWeatherLoc">حمص</span></strong>
-    <span id="stripWeatherVal">جارٍ التحميل...</span>
-  </div>
-
-  <div id="prayerStripBox" class="info-box">
-    <strong>أوقات الصلاة — <span id="stripPrayerCity">حمص - المخرم</span></strong>
-    <div id="stripPrayerTimes" class="prayer-times-list">
-      <span>الفجر: --:--</span>
-      <span>الظهر: --:--</span>
-      <span>العصر: --:--</span>
-      <span>المغرب: --:--</span>
-      <span>العشاء: --:--</span>
+  <div class="topbar">
+    <div class="topbar-group">
+      <span id="topDate">جاري تحميل التاريخ...</span>
+      <span id="topWeather" class="chip">الطقس: --</span>
+    </div>
+    <div class="topbar-group">
+      <span id="topPrayer">أوقات الصلاة: --</span>
+      <span id="connStatus" class="chip">جارٍ التحقق...</span>
     </div>
   </div>
-</div>
 
-<main>
-
-  <!-- صفحة تسجيل الدخول بالرمز حسب الاختصاص -->
-  <section id="loginView">
-    <div class="login-wrap">
-      <div class="intro">
-        <span class="eyebrow">منظومة الإدارة التعليمية الوطنية</span>
-        <h1>مداد الوطني</h1>
-        <p>
-          دخول مباشر بالرمز لكل مستوى واختصاص: وزارة التربية، مديرية التربية،
-          المجمع التربوي، المدرسة، الصف، وولي الأمر — وكل إضافة تولّد رمزها تلقائياً.
-        </p>
-
-        <div class="specialty-preview">
-          <div class="spec-item">
-            <strong>وزارة التربية</strong>
-            <span>قيادة المنظومة وإضافة المديريات والمجمعات والمدارس والصفوف</span>
-          </div>
-          <div class="spec-item">
-            <strong>مديرية التربية</strong>
-            <span>إدارة نطاق المديرية وإضافة المجمعات والمدارس والصفوف</span>
-          </div>
-          <div class="spec-item">
-            <strong>المجمع التربوي</strong>
-            <span>متابعة المدارس التابعة وإضافة المدارس والصفوف والشعب</span>
-          </div>
-          <div class="spec-item">
-            <strong>المدرسة والصف وولي الأمر</strong>
-            <span>إدارة المدرسة والصف والشعبة ومتابعة الطالب برمز ولي الأمر</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel login-card">
-        <h2>الدخول بالرمز حسب الاختصاص</h2>
-        <p>اختر اختصاصك ثم أدخل الرمز السري الخاص بك.</p>
-
-        <div class="role-selector" id="roleSelector" role="group" aria-label="اختيار الاختصاص">
-          <button type="button" class="role-pill active" data-role="ministry">وزارة التربية</button>
-          <button type="button" class="role-pill" data-role="directorate">مديرية التربية</button>
-          <button type="button" class="role-pill" data-role="complex">المجمع التربوي</button>
-          <button type="button" class="role-pill" data-role="principal">المدرسة</button>
-          <button type="button" class="role-pill" data-role="teacher">الصف</button>
-          <button type="button" class="role-pill" data-role="parent">ولي الأمر</button>
-        </div>
-
-        <form id="loginForm">
-          <label>
-            الرمز السري
-            <input id="accessCode" type="text" required autocomplete="off" placeholder="مثال: CVH-123 أو KOL-358">
-          </label>
-
-          <button type="submit" class="primary">دخول بالرمز</button>
-        </form>
-
-        <p id="loginMessage" class="message"></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- لوحة التحكم المخصصة حسب الاختصاص -->
-  <section id="appView" class="hidden">
-
-    <div class="welcome">
+  <div class="container">
+    <div class="header-card">
       <div>
-        <span class="eyebrow" id="specialtyEyebrow">بوابة الاختصاص</span>
-        <h1>مرحباً، <span id="userName"></span></h1>
-        <p id="specialtyDesc">أهلاً بك في نظام مداد الوطني.</p>
+        <div class="brand-title">مِداد الوطنية</div>
+        <div class="brand-sub">نظام الإدارة التعليمية — الشجرة الهرمية والدخول بالرمز</div>
+        <div class="author-tag">تصميم وتنفيذ وتوقيع: أبو منيار</div>
       </div>
-      <div class="identity-badges">
-        <span id="userRole" class="role-chip"></span>
-        <span id="userCodeBadge" class="scope-chip hidden"></span>
-        <span id="userScopeBadge" class="scope-chip hidden"></span>
-      </div>
-    </div>
-
-    <p id="appMessage" class="message"></p>
-
-    <div class="stats">
-      <div class="stat">
-        <span>عدد المدارس</span>
-        <strong id="schoolCount">0</strong>
-      </div>
-      <div class="stat">
-        <span>عدد الطلاب</span>
-        <strong id="studentCount">0</strong>
-      </div>
-      <div class="stat">
-        <span>عدد المسؤولين والرموز</span>
-        <strong id="userCount">0</strong>
+      <div id="sessionBar" class="hidden" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <span id="currentUserBadge" class="chip" style="background:var(--surface-soft); color:var(--ink); border:1px solid var(--border);"></span>
+        <button id="logoutBtn" class="btn btn-danger" type="button">خروج</button>
       </div>
     </div>
 
-    <nav class="tabs" id="mainTabs">
-      <button class="tab active" data-page="dashboard">الرئيسية</button>
-      <button class="tab" data-page="schools">المدارس</button>
-      <button class="tab" data-page="students">الطلاب وأولياء الأمور</button>
-      <button class="tab hierarchy-only" data-page="users">المسؤولون والرموز</button>
-      <button class="tab hierarchy-only" data-page="settings">إعدادات العرض</button>
-    </nav>
+    <div id="globalNotice" class="alert hidden"></div>
 
-    <!-- الرئيسية -->
-    <section id="dashboardPage" class="page panel">
-      <div class="section-head">
-        <div>
-          <h2 id="dashboardTitle">لوحة القيادة والاختصاص</h2>
-          <p id="dashboardSubtitle">ملخص الصلاحيات والبيانات حسب مرتبتك في المنظومة.</p>
+    <section id="loginSection" class="login-box">
+      <h2 style="color:var(--primary); margin-bottom:6px;">تسجيل الدخول بالرمز</h2>
+      <p class="brand-sub">اختر اختصاصك ثم أدخل الرمز الخاص بك فقط دون اسم مستخدم.</p>
+
+      <div class="role-grid" id="roleSelector">
+        <button type="button" class="role-btn active" data-role="ministry">وزارة التربية</button>
+        <button type="button" class="role-btn" data-role="directorate">مديرية التربية</button>
+        <button type="button" class="role-btn" data-role="complex">المجمع التربوي</button>
+        <button type="button" class="role-btn" data-role="principal">المدرسة</button>
+        <button type="button" class="role-btn" data-role="teacher">المعلم</button>
+        <button type="button" class="role-btn" data-role="parent">ولي الأمر</button>
+      </div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="accessCodeInput">الرمز السري للاختصاص</label>
+          <input id="accessCodeInput" type="text" placeholder="مثال: CVH-123" autocomplete="off" required />
         </div>
-      </div>
-      <div id="specialtyFocusBox" class="specialty-focus">
-        <p>اختر أحد الأقسام من القائمة لإدارة بيانات اختصاصك في النظام.</p>
-      </div>
-    </section>
-
-    <!-- المدارس -->
-    <section id="schoolsPage" class="page panel hidden">
-      <div class="section-head">
-        <div>
-          <h2>المدارس والمجمعات والمديريات</h2>
-          <p>عرض المدارس المسجلة ورموزها.</p>
-        </div>
-        <button id="addSchoolBtn" class="primary school-manager-only">إضافة مدرسة</button>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>اسم المدرسة</th>
-              <th>الرمز</th>
-              <th>المديرية / المجمع</th>
-              <th>العنوان</th>
-            </tr>
-          </thead>
-          <tbody id="schoolsRows">
-            <tr><td colspan="4" class="empty">لا توجد بيانات بعد.</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- الطلاب وأولياء الأمور -->
-    <section id="studentsPage" class="page panel hidden">
-      <div class="section-head">
-        <div>
-          <h2 id="studentsPageTitle">الطلاب ورموز أولياء الأمور</h2>
-          <p id="studentsPageSubtitle">عند إضافة طالب يتولد رمز ولي الأمر تلقائياً للدخول به.</p>
-        </div>
-        <button id="addStudentBtn" class="primary class-manager-only">إضافة طالب وتوليد رمز</button>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>اسم الطالب</th>
-              <th>المدرسة</th>
-              <th>الصف والشعبة</th>
-              <th>رمز ولي الأمر</th>
-            </tr>
-          </thead>
-          <tbody id="studentsRows"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- المسؤولون والرموز -->
-    <section id="usersPage" class="page panel hidden">
-      <div class="section-head">
-        <div>
-          <h2>المسؤولون والرموز</h2>
-          <p>إضافة مسؤول (مديرية، مجمع، مدرسة، صف، ولي أمر) وتوليد رمزه تلقائياً.</p>
-        </div>
-        <button id="addUserBtn" class="primary hierarchy-only">إضافة مسؤول وتوليد رمز</button>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>الاسم الكامل</th>
-              <th>الرمز السري</th>
-              <th>الاختصاص</th>
-              <th>الحالة</th>
-            </tr>
-          </thead>
-          <tbody id="usersRows"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- إعدادات العرض (أوقات الصلاة والطقس) -->
-    <section id="settingsPage" class="page panel hidden">
-      <div class="section-head">
-        <div>
-          <h2>إعدادات العرض والطقس وأوقات الصلاة</h2>
-          <p>تحكم بإظهار أو إخفاء أوقات الصلاة وتعديل بياناتها وحالة الطقس.</p>
-        </div>
-      </div>
-
-      <form id="displaySettingsForm" class="settings-form">
-        <label class="checkbox-row">
-          <input type="checkbox" id="showPrayerTimesInput" checked>
-          <span>إظهار أوقات الصلاة في شريط الصفحة</span>
-        </label>
-
-        <label>
-          اسم المدينة أو المنطقة لأوقات الصلاة
-          <input id="prayerCityInput" type="text" placeholder="مثال: حمص - المخرم">
-        </label>
-
-        <div class="grid-2">
-          <label>
-            الفجر
-            <input id="fajrInput" type="text" placeholder="05:10">
-          </label>
-          <label>
-            الظهر
-            <input id="dhuhrInput" type="text" placeholder="11:35">
-          </label>
-          <label>
-            العصر
-            <input id="asrInput" type="text" placeholder="14:15">
-          </label>
-          <label>
-            المغرب
-            <input id="maghribInput" type="text" placeholder="16:40">
-          </label>
-          <label>
-            العشاء
-            <input id="ishaInput" type="text" placeholder="18:00">
-          </label>
-        </div>
-
-        <hr>
-
-        <label>
-          مصدر الطقس
-          <select id="weatherModeInput">
-            <option value="auto">تلقائي عبر الإنترنت</option>
-            <option value="manual">يدوي (إدخال مباشر)</option>
-          </select>
-        </label>
-
-        <div class="grid-2">
-          <label>
-            اسم المنطقة للطقس
-            <input id="weatherLocationInput" type="text" placeholder="حمص">
-          </label>
-          <label>
-            درجة الحرارة اليدوية
-            <input id="manualWeatherTempInput" type="text" placeholder="14°C">
-          </label>
-          <label>
-            حالة الطقس اليدوية
-            <input id="manualWeatherDescInput" type="text" placeholder="غائم جزئياً">
-          </label>
-        </div>
-
-        <div class="dialog-actions">
-          <button type="submit" class="primary">حفظ الإعدادات</button>
-        </div>
-
-        <p id="settingsMessage" class="message"></p>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">دخول بالرمز</button>
       </form>
+
+      <p class="muted-note">
+        رموز تجريبية: الوزارة <code>CVH-123</code> | المديرية <code>KOL-358</code> | المجمع <code>MKM-410</code> | المدرسة <code>SCH-502</code> | المعلم <code>CLS-609</code> | ولي الأمر <code>PRT-774</code>
+      </p>
     </section>
 
-  </section>
-</main>
+    <section id="appSection" class="hidden">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num" id="stDirectorates">0</div>
+          <div class="stat-label">المديريات</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stComplexes">0</div>
+          <div class="stat-label">المجمعات</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stSchools">0</div>
+          <div class="stat-label">المدارس</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stTeachers">0</div>
+          <div class="stat-label">المعلمون</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stStudents">0</div>
+          <div class="stat-label">الطلاب وأولياء الأمور</div>
+        </div>
+      </div>
 
-<!-- نافذة إضافة البيانات -->
-<dialog id="dataDialog">
-  <form id="dataForm">
-    <div class="section-head">
-      <h2 id="dialogTitle">إضافة بيانات</h2>
-      <button type="button" id="closeDialog" class="icon-btn">×</button>
-    </div>
+      <div class="layout-grid">
+        <div class="panel">
+          <div class="panel-title">
+            <span>الشجرة التفاعلية للتبعية الإدارية والتعليمية</span>
+            <div class="toolbar-actions">
+              <button id="refreshTreeBtn" class="btn btn-outline" type="button" style="padding:5px 10px; font-size:0.8rem;">تحديث</button>
+              <button id="printTreeBtn" class="btn btn-outline" type="button" style="padding:5px 10px; font-size:0.8rem;">طباعة</button>
+              <button id="exportCsvBtn" class="btn btn-outline" type="button" style="padding:5px 10px; font-size:0.8rem;">ملف CSV</button>
+              <button id="exportFileBtn" class="btn btn-primary" type="button" style="padding:5px 10px; font-size:0.8rem;">ملف JSON</button>
+            </div>
+          </div>
+          <p class="brand-sub" style="margin-bottom:10px;">اضغط على أي جهة لفتح أو طيّ الجهات التابعة لها.</p>
+          <div id="treeContainer">جاري تحميل الشجرة...</div>
+        </div>
 
-    <div id="dialogFields"></div>
-    <p id="dialogMessage" class="message"></p>
+        <div class="panel" id="actionPanel">
+          <div class="panel-title">
+            <span id="formTitle">الإجراء المتاح</span>
+          </div>
+          <div id="formContainer"></div>
+        </div>
+      </div>
+    </section>
 
-    <div class="dialog-actions">
-      <button type="submit" class="primary">حفظ وتوليد الرمز</button>
-      <button type="button" id="cancelDialog" class="ghost">إلغاء</button>
-    </div>
-  </form>
-</dialog>
+    <footer class="footer-sign">
+      <span><strong>مِداد الوطنية</strong> — نظام الإدارة التعليمية</span>
+      <span>تصميم وتنفيذ وتوقيع: <strong>أبو منيار</strong></span>
+    </footer>
+  </div>
 
-<footer>
-  مداد الوطني — نظام الإدارة التعليمية
-</footer>
-
-<script src="/app.js" defer></script>
+  <script src="/app.js"></script>
 </body>
 </html>
