@@ -239,7 +239,6 @@ function upsertCodeAccount({ code, fullName, role, schoolId = null }) {
   }
 }
 
-// تفعيل الرموز الأساسية تلقائياً دون الحاجة لمتغيرات بيئة
 const defaultAccounts = [
   { code: 'CVH-123', full_name: 'مسؤول وزارة التربية', role: 'ministry' },
   { code: 'KOL-358', full_name: 'مسؤول مديرية التربية', role: 'directorate' },
@@ -375,3 +374,220 @@ app.put('/api/settings/prayer-weather', auth, (req, res) => {
   }
 
   if (body.weather_mode === 'auto' || body.weather_mode === 'manual') {
+    setSetting('weather_mode', body.weather_mode);
+  }
+  if (typeof body.weather_location === 'string' && body.weather_location.trim()) {
+    setSetting('weather_location', body.weather_location.trim());
+  }
+  if (typeof body.manual_weather_temp === 'string' && body.manual_weather_temp.trim()) {
+    setSetting('manual_weather_temp', body.manual_weather_temp.trim());
+  }
+  if (typeof body.manual_weather_desc === 'string' && body.manual_weather_desc.trim()) {
+    setSetting('manual_weather_desc', body.manual_weather_desc.trim());
+  }
+
+  res.json({ message: 'تم حفظ الإعدادات بنجاح.', settings: getAllSettings() });
+});
+
+app.post('/api/auth/login', loginLimiter, (req, res) => {
+  const rawCode = String(req.body?.code || req.body?.password || req.body?.username || '').trim();
+  const requestedRole = String(req.body?.role || '').trim();
+
+  if (!rawCode) {
+    return res.status(400).json({ error: 'أدخل الرمز الخاص باختصاصك.' });
+  }
+
+  const upperCode = rawCode.toUpperCase();
+  const user = db.prepare('SELECT * FROM users WHERE UPPER(access_code) = ? OR UPPER(username) = ?').get(upperCode, upperCode);
+
+  if (!user || !user.active || (!bcrypt.compareSync(rawCode, user.password_hash) && !bcrypt.compareSync(upperCode, user.password_hash))) {
+    return res.status(401).json({ error: 'الرمز غير صحيح.' });
+  }
+
+  if (requestedRole && roles.includes(requestedRole) && user.role !== requestedRole) {
+    return res.status(403).json({ error: 'هذا الرمز تابع لاختصاص آخر. اختر الاختصاص الصحيح ثم أدخل الرمز.' });
+  }
+
+  const token = jwt.sign({ id: user.id }, JWT_SECRET, { expiresIn: '8h' });
+  res.json({
+    token,
+    user: {
+      id: user.id,
+      username: user.username,
+      access_code: user.access_code || user.username,
+      full_name: user.full_name,
+      role: user.role,
+      school_id: user.school_id
+    }
+  });
+});
+
+app.get('/api/auth/me', auth, (req, res) => res.json({ user: req.user }));
+
+app.get('/api/dashboard', auth, (_req, res) => {
+  const count = (table) => db.prepare(`SELECT COUNT(*) AS total FROM ${table}`).get().total;
+  res.json({
+    schools: count('schools'),
+    students: count('students'),
+    teachers: count('teachers'),
+    users: count('users')
+  });
+});
+
+app.get('/api/schools', auth, (_req, res) => {
+  const rows = db.prepare(`
+    SELECT s.*,
+      (SELECT COUNT(*) FROM students st WHERE st.school_id = s.id) AS students_count,
+      (SELECT COUNT(*) FROM teachers t WHERE t.school_id = s.id) AS teachers_count
+    FROM schools s ORDER BY s.id DESC LIMIT 1000
+  `).all();
+  res.json(rows);
+});
+
+app.post('/api/schools', auth, requireSchoolOrAbove, (req, res) => {
+  const body = req.body || {};
+  const name = String(body.name || '').trim();
+  if (!name) return res.status(400).json({ error: 'اسم المدرسة مطلوب.' });
+
+  let code = body.code ? String(body.code).trim().toUpperCase() : generateCode('SCH');
+  try {
+    while (db.prepare('SELECT id FROM schools WHERE code = ?').get(code)) {
+      code = generateCode('SCH');
+    }
+    const result = db.prepare(`
+      INSERT INTO schools (name, code, directorate, complex_name, address, phone)
+      VALUES (?, ?, ?, ?, ?, ?)
+    `).run(
+      name,
+      code,
+      body.directorate ? String(body.directorate).trim() : null,
+      body.complex_name ? String(body.complex_name).trim() : null,
+      body.address ? String(body.address).trim() : null,
+      body.phone ? String(body.phone).trim() : null
+    );
+    res.status(201).json({ id: result.lastInsertRowid, code, message: `تمت إضافة المدرسة برمز ${code}.` });
+  } catch (error) {
+    if (String(error.code || '').includes('CONSTRAINT')) return res.status(409).json({ error: 'رمز المدرسة مستخدم مسبقاً.' });
+    res.status(500).json({ error: 'تعذر حفظ المدرسة.' });
+  }
+});
+
+app.get('/api/students', auth, (req, res) => {
+  if (req.user.role === 'parent') {
+    const rows = db.prepare(`
+      SELECT st.id, st.full_name, st.school_id, st.grade, st.section, st.parent_code, st.active, st.created_at,
+        s.name AS school_name
+      FROM students st
+      LEFT JOIN schools s ON s.id = st.school_id
+      WHERE UPPER(st.parent_code) = UPPER(?)
+      ORDER BY st.id DESC LIMIT 50
+    `).all(req.user.access_code || req.user.username);
+    return res.json(rows);
+  }
+
+  const rows = db.prepare(`
+    SELECT st.id, st.full_name, st.school_id, st.grade, st.section, st.parent_code, st.active, st.created_at,
+      s.name AS school_name
+    FROM students st
+    LEFT JOIN schools s ON s.id = st.school_id
+    ORDER BY st.id DESC LIMIT 1000
+  `).all();
+  res.json(rows);
+});
+
+app.post('/api/students', auth, requireClassOrAbove, (req, res) => {
+  const body = req.body || {};
+  const fullName = String(body.full_name || '').trim();
+  if (!fullName) return res.status(400).json({ error: 'اسم الطالب مطلوب.' });
+
+  try {
+    const schoolId = body.school_id ? Number(body.school_id) : (req.user.school_id || null);
+    let parentCode = body.parent_code ? String(body.parent_code).trim().toUpperCase() : generateCode('PRT');
+    while (db.prepare('SELECT id FROM students WHERE parent_code = ?').get(parentCode) || db.prepare('SELECT id FROM users WHERE access_code = ?').get(parentCode)) {
+      parentCode = generateCode('PRT');
+    }
+
+    const result = db.prepare(`
+      INSERT INTO students (full_name, school_id, grade, section, parent_code)
+      VALUES (?, ?, ?, ?, ?)
+    `).run(
+      fullName,
+      Number.isInteger(schoolId) && schoolId > 0 ? schoolId : null,
+      body.grade ? String(body.grade).trim() : null,
+      body.section ? String(body.section).trim() : null,
+      parentCode
+    );
+
+    upsertCodeAccount({
+      code: parentCode,
+      fullName: `ولي أمر ${fullName}`,
+      role: 'parent',
+      schoolId: Number.isInteger(schoolId) && schoolId > 0 ? schoolId : null
+    });
+
+    res.status(201).json({
+      id: result.lastInsertRowid,
+      parent_code: parentCode,
+      message: `تمت إضافة الطالب وتوليد رمز ولي الأمر: ${parentCode}`
+    });
+  } catch {
+    res.status(500).json({ error: 'تعذر حفظ بيانات الطالب.' });
+  }
+});
+
+app.get('/api/users', auth, requireHierarchyRole, (_req, res) => {
+  const rows = db.prepare(`
+    SELECT id, username, access_code, full_name, role, school_id, active, created_at
+    FROM users ORDER BY id DESC LIMIT 1000
+  `).all();
+  res.json(rows);
+});
+
+app.post('/api/users', auth, requireHierarchyRole, (req, res) => {
+  const body = req.body || {};
+  const fullName = String(body.full_name || '').trim();
+  const role = String(body.role || '');
+  if (!fullName || !roles.includes(role)) {
+    return res.status(400).json({ error: 'أدخل الاسم الكامل والاختصاص الصحيح.' });
+  }
+
+  const prefix = ROLE_PREFIXES[role] || 'USR';
+  let code = String(body.code || body.password || '').trim().toUpperCase();
+  if (!code) {
+    code = generateCode(prefix);
+    while (db.prepare('SELECT id FROM users WHERE access_code = ? OR username = ?').get(code, code)) {
+      code = generateCode(prefix);
+    }
+  }
+
+  try {
+    const result = db.prepare(`
+      INSERT INTO users (username, password_hash, full_name, role, school_id, access_code)
+      VALUES (?, ?, ?, ?, ?, ?)
+    `).run(
+      code,
+      bcrypt.hashSync(code, 12),
+      fullName,
+      role,
+      body.school_id || null,
+      code
+    );
+    res.status(201).json({
+      id: result.lastInsertRowid,
+      code,
+      message: `تم إنشاء المسؤول وتوليد الرمز: ${code}`
+    });
+  } catch (error) {
+    if (String(error.code || '').includes('CONSTRAINT')) return res.status(409).json({ error: 'هذا الرمز مستخدم مسبقاً.' });
+    res.status(500).json({ error: 'تعذر إنشاء الحساب.' });
+  }
+});
+
+app.use('/api', (_req, res) => res.status(404).json({ error: 'المسار غير موجود.' }));
+
+app.use(express.static(path.join(__dirname, 'public')));
+app.get(/.*/, (_req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
+
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Midad server listening on ${PORT}`);
+});
