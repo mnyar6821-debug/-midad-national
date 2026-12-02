@@ -227,25 +227,29 @@ function generateCode(prefix = 'COD') {
   return `${cleanPrefix}-${num}`;
 }
 
-function upsertCodeAccount({ code, fullName, role, schoolId = null }) {
-  const normCode = String(code || '').trim().toUpperCase();
+function upsertCodeAccount(opts) {
+  const normCode = String(opts?.code || '').trim().toUpperCase();
+  const name = String(opts?.fullName || opts?.full_name || normCode).trim();
+  const role = String(opts?.role || 'teacher').trim();
+  const schoolId = opts?.schoolId ?? opts?.school_id ?? null;
+
   if (!normCode) return;
   const existing = db.prepare('SELECT id FROM users WHERE access_code = ? OR username = ?').get(normCode, normCode);
   if (!existing) {
     db.prepare(`
       INSERT INTO users (username, password_hash, full_name, role, school_id, access_code)
       VALUES (?, ?, ?, ?, ?, ?)
-    `).run(normCode, bcrypt.hashSync(normCode, 12), fullName, role, schoolId, normCode);
+    `).run(normCode, bcrypt.hashSync(normCode, 12), name, role, schoolId, normCode);
   }
 }
 
 const defaultAccounts = [
-  { code: 'CVH-123', full_name: 'مسؤول وزارة التربية', role: 'ministry' },
-  { code: 'KOL-358', full_name: 'مسؤول مديرية التربية', role: 'directorate' },
-  { code: 'MKM-410', full_name: 'مسؤول المجمع التربوي', role: 'complex' },
-  { code: 'SCH-502', full_name: 'مسؤول المدرسة', role: 'principal' },
-  { code: 'CLS-609', full_name: 'مسؤول الصف والشعبة', role: 'teacher' },
-  { code: 'PRT-774', full_name: 'ولي أمر', role: 'parent' }
+  { code: 'CVH-123', fullName: 'مسؤول وزارة التربية', role: 'ministry' },
+  { code: 'KOL-358', fullName: 'مسؤول مديرية التربية', role: 'directorate' },
+  { code: 'MKM-410', fullName: 'مسؤول المجمع التربوي', role: 'complex' },
+  { code: 'SCH-502', fullName: 'مسؤول المدرسة', role: 'principal' },
+  { code: 'CLS-609', fullName: 'مسؤول الصف والشعبة', role: 'teacher' },
+  { code: 'PRT-774', fullName: 'ولي أمر', role: 'parent' }
 ];
 
 for (const acc of defaultAccounts) {
