@@ -52,7 +52,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .chip {
@@ -62,11 +62,71 @@
       font-size: 0.8rem;
     }
 
+    .syria-flag {
+      display: inline-flex;
+      flex-direction: column;
+      width: 46px;
+      height: 30px;
+      border-radius: 5px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      flex-shrink: 0;
+    }
+
+    .syria-flag .stripe-green { flex: 1; background: #14532d; }
+    .syria-flag .stripe-white {
+      flex: 1;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .syria-flag .stripe-black { flex: 1; background: #111827; }
+    .syria-flag .star {
+      color: #14532d;
+      font-size: 0.46rem;
+      line-height: 1;
+    }
+
+    .ticker-wrap {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 8px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .ticker-badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .ticker-track {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #78350f;
+    }
+
     .container {
-      max-width: 1180px;
+      max-width: 1220px;
       width: 100%;
       margin: 0 auto;
-      padding: 20px 16px 32px;
+      padding: 18px 16px 32px;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -76,14 +136,20 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px 20px;
+      padding: 16px 20px;
       box-shadow: var(--shadow);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
     .brand-title {
@@ -94,7 +160,7 @@
 
     .brand-sub {
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     .btn {
@@ -102,7 +168,7 @@
       border: none;
       border-radius: 10px;
       padding: 8px 14px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
       transition: 0.18s ease;
@@ -134,7 +200,7 @@
     .login-box {
       max-width: 560px;
       width: 100%;
-      margin: 24px auto;
+      margin: 20px auto;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -167,44 +233,44 @@
       border-color: var(--primary);
     }
 
-    .field { margin-bottom: 12px; }
+    .field { margin-bottom: 11px; }
 
     .field label {
       display: block;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
       color: var(--ink);
     }
 
     .field input, .field select, .field textarea {
       width: 100%;
       font-family: inherit;
-      padding: 9px 12px;
+      padding: 8px 11px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       background: #fff;
     }
 
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .stat-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
+      padding: 12px;
       text-align: center;
       box-shadow: var(--shadow);
     }
 
-    .stat-num { font-size: 1.45rem; font-weight: 800; color: var(--primary); }
-    .stat-label { font-size: 0.84rem; color: var(--muted); }
+    .stat-num { font-size: 1.4rem; font-weight: 800; color: var(--primary); }
+    .stat-label { font-size: 0.82rem; color: var(--muted); }
 
     .tabs-bar {
       display: flex;
@@ -215,13 +281,13 @@
 
     .tab-btn {
       font-family: inherit;
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink);
       font-weight: 700;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       cursor: pointer;
     }
 
@@ -246,13 +312,13 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 16px;
       box-shadow: var(--shadow);
       margin-bottom: 14px;
     }
 
     .panel-title {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 800;
       color: var(--primary);
       margin-bottom: 12px;
@@ -267,7 +333,7 @@
 
     .tree-node {
       border-right: 3px solid var(--primary-light);
-      padding-right: 12px;
+      padding-right: 11px;
       margin: 8px 0;
     }
 
@@ -310,16 +376,16 @@
       padding: 2px 8px;
       border-radius: 7px;
       font-weight: 800;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       direction: ltr;
       display: inline-block;
     }
 
-    .student-card {
+    .card-box {
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
+      padding: 13px;
+      margin-bottom: 11px;
       background: var(--surface-soft);
     }
 
@@ -340,7 +406,7 @@
       justify-content: center;
       background: #fff;
       font-weight: 800;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--primary);
       flex-shrink: 0;
     }
@@ -361,7 +427,7 @@
       color: #92400e;
       padding: 2px 10px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
       display: inline-block;
     }
@@ -369,7 +435,7 @@
     .badge-star {
       color: #d97706;
       font-weight: 800;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     .penalty-box {
@@ -379,30 +445,21 @@
       border-radius: 8px;
       padding: 8px 10px;
       margin-top: 8px;
-      font-size: 0.84rem;
-    }
-
-    .att-item {
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-      font-size: 0.86rem;
+      font-size: 0.82rem;
     }
 
     .alert {
-      padding: 11px 14px;
+      padding: 10px 14px;
       border-radius: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     .alert-ok { background: #dcfce7; color: var(--success); border: 1px solid #86efac; }
     .alert-err { background: #fee2e2; color: var(--danger); border: 1px solid #fca5a5; }
 
-    .muted-note { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
+    .muted-note { font-size: 0.8rem; color: var(--muted); margin-top: 5px; }
 
     .footer-sign {
       margin-top: auto;
@@ -426,7 +483,7 @@
     .hidden { display: none !important; }
 
     @media print {
-      .topbar, #sessionBar, #actionPanel, #logoutBtn, .toolbar-actions, .btn-copy, .tabs-bar {
+      .topbar, #tickerBar, #sessionBar, #actionPanel, #logoutBtn, .toolbar-actions, .btn-copy, .tabs-bar {
         display: none !important;
       }
       body { background: #fff; }
@@ -437,7 +494,17 @@
 <body>
   <div class="topbar">
     <div class="topbar-group">
+      <div class="syria-flag" title="علم الجمهورية العربية السورية">
+        <div class="stripe-green"></div>
+        <div class="stripe-white">
+          <span class="star">★</span>
+          <span class="star">★</span>
+          <span class="star">★</span>
+        </div>
+        <div class="stripe-black"></div>
+      </div>
       <span id="topDate">جاري تحميل التاريخ...</span>
+      <span id="topClock" class="chip">--:--:--</span>
       <span id="topWeather" class="chip">الطقس: --</span>
     </div>
     <div class="topbar-group">
@@ -447,10 +514,26 @@
   </div>
 
   <div class="container">
+    <div id="tickerBar" class="ticker-wrap hidden">
+      <span class="ticker-badge">شريط إعلاني</span>
+      <div id="tickerText" class="ticker-track">مرحباً بكم في منصة مِداد الوطنية التعليمية</div>
+    </div>
+
     <div class="header-card">
-      <div>
-        <div class="brand-title">مِداد الوطنية</div>
-        <div class="brand-sub">نظام الإدارة التعليمية — الوزارة والمديريات والمجمعات والمدارس والمعلمون والطلاب</div>
+      <div class="brand-row">
+        <div class="syria-flag" title="الجمهورية العربية السورية">
+          <div class="stripe-green"></div>
+          <div class="stripe-white">
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+          </div>
+          <div class="stripe-black"></div>
+        </div>
+        <div>
+          <div class="brand-title">مِداد الوطنية</div>
+          <div class="brand-sub">نظام الإدارة التعليمية — الوزارة والمديريات والمجمعات والمدارس والمعلمون والطلاب</div>
+        </div>
       </div>
       <div id="sessionBar" class="hidden" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
         <span id="currentUserBadge" class="chip" style="background:var(--surface-soft); color:var(--ink); border:1px solid var(--border);"></span>
@@ -462,7 +545,7 @@
 
     <section id="loginSection" class="login-box">
       <h2 style="color:var(--primary); margin-bottom:6px;">تسجيل الدخول بالرمز</h2>
-      <p class="brand-sub">اختر اختصاصك ثم أدخل الرمز السري الخاص بك فقط.</p>
+      <p class="brand-sub">اختر اختصاصك ثم أدخل الرمز السري الخاص بك.</p>
 
       <div class="role-grid" id="roleSelector">
         <button type="button" class="role-btn active" data-role="ministry">وزارة التربية</button>
@@ -508,8 +591,10 @@
 
       <div class="tabs-bar" id="mainTabs">
         <button type="button" class="tab-btn active" data-tab="tree">الشجرة والأقسام</button>
-        <button type="button" class="tab-btn" data-tab="students">الطلاب والدرجات والنجمات</button>
-        <button type="button" class="tab-btn" data-tab="attendance">الحضور والغياب والحرم</button>
+        <button type="button" class="tab-btn" data-tab="students">الطلاب والرسائل</button>
+        <button type="button" class="tab-btn" data-tab="attendance">الحضور والخرائط</button>
+        <button type="button" class="tab-btn" data-tab="services">الإعلانات والتبرعات والباركود</button>
+        <button type="button" class="tab-btn" data-tab="settings">الضبط العام</button>
       </div>
 
       <div class="layout-grid">
@@ -530,19 +615,37 @@
 
           <div class="panel hidden" id="viewStudentsPanel">
             <div class="panel-title">
-              <span>ملفات الطلاب — العلامات والنجمات والمسميات والبرواز</span>
+              <span>ملفات الطلاب والدرجات والنجمات ورسائل أولياء الأمور</span>
             </div>
             <p class="muted-note" style="margin-bottom:12px;">
-              تلوّن برواز الصورة حسب النسبة: <strong>80%+ فضي</strong> • <strong>90%+ ذهبي</strong> • <strong>100% أخضر ملكي</strong>.
+              تلوّن برواز الصورة حسب النسبة: <strong>80%+ فضي</strong> • <strong>90%+ ذهبي</strong> • <strong>100% أخضر ملكي</strong>. رسائل ولي الأمر: <strong>60 حرفاً للمعلم</strong> و<strong>40 حرفاً للمدير</strong>.
             </p>
             <div id="studentsContainer"></div>
+            <div id="messagesContainer" style="margin-top:14px;"></div>
           </div>
 
           <div class="panel hidden" id="viewAttendancePanel">
             <div class="panel-title">
-              <span>سجل حضور وانصراف الكادر ضمن الحرم وتبرير الغياب</span>
+              <span>الحضور والانصراف (ساعة:دقيقة:ثانية) وتثبيت الخرائط</span>
             </div>
+            <div id="mapBoxContainer" style="margin-bottom:12px;"></div>
             <div id="attendanceContainer"></div>
+          </div>
+
+          <div class="panel hidden" id="viewServicesPanel">
+            <div class="panel-title">
+              <span>الإعلانات والتبرعات (شام كاش) وتنزيل الباركود</span>
+            </div>
+            <div id="announcementsContainer" style="margin-bottom:14px;"></div>
+            <div id="donationsContainer" style="margin-bottom:14px;"></div>
+            <div id="barcodeContainer"></div>
+          </div>
+
+          <div class="panel hidden" id="viewSettingsPanel">
+            <div class="panel-title">
+              <span>الضبط العام للملف والبيانات والهوية</span>
+            </div>
+            <div id="settingsViewContainer"></div>
           </div>
         </div>
 
