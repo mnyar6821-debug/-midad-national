@@ -6,7 +6,7 @@
   <title>مِداد الوطنية — نظام الإدارة التعليمية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f3f6f4;
@@ -32,6 +32,8 @@
       color: var(--ink);
       line-height: 1.65;
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
     .topbar {
@@ -61,9 +63,13 @@
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1180px;
+      width: 100%;
       margin: 0 auto;
-      padding: 20px 16px 48px;
+      padding: 20px 16px 32px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
     }
 
     .header-card {
@@ -91,23 +97,12 @@
       font-size: 0.92rem;
     }
 
-    .author-tag {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 3px 10px;
-      border-radius: 8px;
-      background: #fef3c7;
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 0.82rem;
-    }
-
     .btn {
       font-family: inherit;
       border: none;
       border-radius: 10px;
-      padding: 9px 15px;
-      font-size: 0.9rem;
+      padding: 8px 14px;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
       transition: 0.18s ease;
@@ -116,11 +111,7 @@
       gap: 6px;
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
+    .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-light); }
 
     .btn-outline {
@@ -128,24 +119,21 @@
       color: var(--primary);
       border: 1px solid var(--primary);
     }
-
     .btn-outline:hover { background: var(--surface-soft); }
 
     .btn-copy {
       background: #e6f4ea;
       color: var(--primary);
-      padding: 4px 10px;
-      font-size: 0.78rem;
+      padding: 3px 9px;
+      font-size: 0.76rem;
       border-radius: 8px;
     }
 
-    .btn-danger {
-      background: #fee2e2;
-      color: var(--danger);
-    }
+    .btn-danger { background: #fee2e2; color: var(--danger); }
 
     .login-box {
-      max-width: 540px;
+      max-width: 560px;
+      width: 100%;
       margin: 24px auto;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -179,31 +167,29 @@
       border-color: var(--primary);
     }
 
-    .field {
-      margin-bottom: 14px;
-    }
+    .field { margin-bottom: 12px; }
 
     .field label {
       display: block;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       color: var(--ink);
     }
 
-    .field input, .field select {
+    .field input, .field select, .field textarea {
       width: 100%;
       font-family: inherit;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       background: #fff;
     }
 
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 12px;
       margin-bottom: 18px;
     }
@@ -217,25 +203,42 @@
       box-shadow: var(--shadow);
     }
 
-    .stat-num {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--primary);
+    .stat-num { font-size: 1.45rem; font-weight: 800; color: var(--primary); }
+    .stat-label { font-size: 0.84rem; color: var(--muted); }
+
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
     }
 
-    .stat-label {
-      font-size: 0.85rem;
-      color: var(--muted);
+    .tab-btn {
+      font-family: inherit;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
     }
 
     .layout-grid {
       display: grid;
-      grid-template-columns: 1.35fr 0.9fr;
+      grid-template-columns: 1.35fr 0.95fr;
       gap: 18px;
       align-items: start;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 900px) {
       .layout-grid { grid-template-columns: 1fr; }
     }
 
@@ -245,6 +248,7 @@
       border-radius: var(--radius);
       padding: 18px;
       box-shadow: var(--shadow);
+      margin-bottom: 14px;
     }
 
     .panel-title {
@@ -259,23 +263,19 @@
       gap: 8px;
     }
 
-    .toolbar-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .toolbar-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 
     .tree-node {
       border-right: 3px solid var(--primary-light);
-      padding-right: 14px;
-      margin: 10px 0;
+      padding-right: 12px;
+      margin: 8px 0;
     }
 
     .node-header {
       background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 9px 12px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -285,10 +285,22 @@
     }
 
     .node-header:hover { border-color: var(--primary); }
+    .node-children { margin-top: 6px; padding-right: 8px; }
 
-    .node-children {
-      margin-top: 8px;
-      padding-right: 8px;
+    .dept-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .dept-pill {
+      background: #e6f4ea;
+      color: var(--primary);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
     }
 
     .code-badge {
@@ -298,9 +310,85 @@
       padding: 2px 8px;
       border-radius: 7px;
       font-weight: 800;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       direction: ltr;
       display: inline-block;
+    }
+
+    .student-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: var(--surface-soft);
+    }
+
+    .student-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .avatar-box {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .frame-normal { border: 3px solid #cbd5e1; }
+    .frame-silver { border: 4px solid #94a3b8; box-shadow: 0 0 0 2px #e2e8f0; }
+    .frame-gold { border: 4px solid #eab308; box-shadow: 0 0 0 2px #fef08a; }
+    .frame-royal-green { border: 4px solid #065f46; box-shadow: 0 0 0 3px #34d399; }
+
+    .badge-honor {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: inline-block;
+    }
+
+    .badge-star {
+      color: #d97706;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .penalty-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-top: 8px;
+      font-size: 0.84rem;
+    }
+
+    .att-item {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 0.86rem;
     }
 
     .alert {
@@ -311,52 +399,38 @@
       font-size: 0.9rem;
     }
 
-    .alert-ok {
-      background: #dcfce7;
-      color: var(--success);
-      border: 1px solid #86efac;
-    }
+    .alert-ok { background: #dcfce7; color: var(--success); border: 1px solid #86efac; }
+    .alert-err { background: #fee2e2; color: var(--danger); border: 1px solid #fca5a5; }
 
-    .alert-err {
-      background: #fee2e2;
-      color: var(--danger);
-      border: 1px solid #fca5a5;
-    }
-
-    .muted-note {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-top: 8px;
-    }
+    .muted-note { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
 
     .footer-sign {
-      margin-top: 28px;
-      padding: 14px 18px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.9rem;
-      color: var(--muted);
+      margin-top: auto;
+      padding-top: 24px;
+      text-align: center;
     }
+
+    .ornate-signature {
+      display: inline-block;
+      font-family: 'Amiri', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.3px;
+      padding: 4px 16px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .ornate-signature span { color: var(--accent); margin: 0 6px; }
 
     .hidden { display: none !important; }
 
     @media print {
-      .topbar, #sessionBar, #actionPanel, #logoutBtn, .toolbar-actions, .btn-copy {
+      .topbar, #sessionBar, #actionPanel, #logoutBtn, .toolbar-actions, .btn-copy, .tabs-bar {
         display: none !important;
       }
-      body {
-        background: #fff;
-      }
-      .panel, .header-card, .stat-card, .footer-sign {
-        box-shadow: none;
-        border-color: #bbb;
-      }
+      body { background: #fff; }
+      .panel, .header-card, .stat-card { box-shadow: none; border-color: #bbb; }
     }
   </style>
 </head>
@@ -376,8 +450,7 @@
     <div class="header-card">
       <div>
         <div class="brand-title">مِداد الوطنية</div>
-        <div class="brand-sub">نظام الإدارة التعليمية — الشجرة الهرمية والدخول بالرمز</div>
-        <div class="author-tag">تصميم وتنفيذ وتوقيع: أبو منيار</div>
+        <div class="brand-sub">نظام الإدارة التعليمية — الوزارة والمديريات والمجمعات والمدارس والمعلمون والطلاب</div>
       </div>
       <div id="sessionBar" class="hidden" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
         <span id="currentUserBadge" class="chip" style="background:var(--surface-soft); color:var(--ink); border:1px solid var(--border);"></span>
@@ -389,27 +462,27 @@
 
     <section id="loginSection" class="login-box">
       <h2 style="color:var(--primary); margin-bottom:6px;">تسجيل الدخول بالرمز</h2>
-      <p class="brand-sub">اختر اختصاصك ثم أدخل الرمز الخاص بك فقط دون اسم مستخدم.</p>
+      <p class="brand-sub">اختر اختصاصك ثم أدخل الرمز السري الخاص بك فقط.</p>
 
       <div class="role-grid" id="roleSelector">
         <button type="button" class="role-btn active" data-role="ministry">وزارة التربية</button>
         <button type="button" class="role-btn" data-role="directorate">مديرية التربية</button>
         <button type="button" class="role-btn" data-role="complex">المجمع التربوي</button>
-        <button type="button" class="role-btn" data-role="principal">المدرسة</button>
+        <button type="button" class="role-btn" data-role="principal">مدير المدرسة</button>
         <button type="button" class="role-btn" data-role="teacher">المعلم</button>
         <button type="button" class="role-btn" data-role="parent">ولي الأمر</button>
       </div>
 
       <form id="loginForm">
         <div class="field">
-          <label for="accessCodeInput">الرمز السري للاختصاص</label>
+          <label for="accessCodeInput">الرمز السري</label>
           <input id="accessCodeInput" type="text" placeholder="مثال: CVH-123" autocomplete="off" required />
         </div>
         <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">دخول بالرمز</button>
       </form>
 
       <p class="muted-note">
-        رموز تجريبية: الوزارة <code>CVH-123</code> | المديرية <code>KOL-358</code> | المجمع <code>MKM-410</code> | المدرسة <code>SCH-502</code> | المعلم <code>CLS-609</code> | ولي الأمر <code>PRT-774</code>
+        رموز تجريبية: الوزارة <code>CVH-123</code> | تربية دمشق <code>KOL-358</code> | تربية حمص <code>DIR-HMS103</code> | مجمع المخرم <code>MKM-410</code> | مدرسة البطمة <code>SCH-502</code> | المعلم <code>CLS-609</code> | ولي الأمر <code>PRT-774</code>
       </p>
     </section>
 
@@ -433,28 +506,53 @@
         </div>
         <div class="stat-card">
           <div class="stat-num" id="stStudents">0</div>
-          <div class="stat-label">الطلاب وأولياء الأمور</div>
+          <div class="stat-label">الطلاب</div>
         </div>
       </div>
 
+      <div class="tabs-bar" id="mainTabs">
+        <button type="button" class="tab-btn active" data-tab="tree">الشجرة والأقسام</button>
+        <button type="button" class="tab-btn" data-tab="students">الطلاب والدرجات والنجمات</button>
+        <button type="button" class="tab-btn" data-tab="attendance">الحضور والغياب والحرم</button>
+      </div>
+
       <div class="layout-grid">
-        <div class="panel">
-          <div class="panel-title">
-            <span>الشجرة التفاعلية للتبعية الإدارية والتعليمية</span>
-            <div class="toolbar-actions">
-              <button id="refreshTreeBtn" class="btn btn-outline" type="button" style="padding:5px 10px; font-size:0.8rem;">تحديث</button>
-              <button id="printTreeBtn" class="btn btn-outline" type="button" style="padding:5px 10px; font-size:0.8rem;">طباعة</button>
-              <button id="exportCsvBtn" class="btn btn-outline" type="button" style="padding:5px 10px; font-size:0.8rem;">ملف CSV</button>
-              <button id="exportFileBtn" class="btn btn-primary" type="button" style="padding:5px 10px; font-size:0.8rem;">ملف JSON</button>
+        <div id="mainViewColumn">
+          <div class="panel" id="viewTreePanel">
+            <div class="panel-title">
+              <span>الشجرة الإدارية والتعليمية وأقسام الجهات</span>
+              <div class="toolbar-actions">
+                <button id="refreshTreeBtn" class="btn btn-outline" type="button" style="padding:5px 10px; font-size:0.8rem;">تحديث</button>
+                <button id="printTreeBtn" class="btn btn-outline" type="button" style="padding:5px 10px; font-size:0.8rem;">طباعة</button>
+                <button id="exportCsvBtn" class="btn btn-outline" type="button" style="padding:5px 10px; font-size:0.8rem;">CSV</button>
+                <button id="exportFileBtn" class="btn btn-primary" type="button" style="padding:5px 10px; font-size:0.8rem;">JSON</button>
+              </div>
             </div>
+            <div id="ministryCard" style="margin-bottom:12px;"></div>
+            <div id="treeContainer">جاري تحميل الشجرة...</div>
           </div>
-          <p class="brand-sub" style="margin-bottom:10px;">اضغط على أي جهة لفتح أو طيّ الجهات التابعة لها.</p>
-          <div id="treeContainer">جاري تحميل الشجرة...</div>
+
+          <div class="panel hidden" id="viewStudentsPanel">
+            <div class="panel-title">
+              <span>ملفات الطلاب — العلامات والنجمات والمسميات والبرواز</span>
+            </div>
+            <p class="muted-note" style="margin-bottom:12px;">
+              تلوّن برواز الصورة حسب النسبة: <strong>80%+ فضي</strong> • <strong>90%+ ذهبي</strong> • <strong>100% أخضر ملكي</strong>.
+            </p>
+            <div id="studentsContainer"></div>
+          </div>
+
+          <div class="panel hidden" id="viewAttendancePanel">
+            <div class="panel-title">
+              <span>سجل حضور وانصراف الكادر ضمن الحرم وتبرير الغياب</span>
+            </div>
+            <div id="attendanceContainer"></div>
+          </div>
         </div>
 
         <div class="panel" id="actionPanel">
           <div class="panel-title">
-            <span id="formTitle">الإجراء المتاح</span>
+            <span id="formTitle">الإجراءات والنماذج</span>
           </div>
           <div id="formContainer"></div>
         </div>
@@ -462,8 +560,7 @@
     </section>
 
     <footer class="footer-sign">
-      <span><strong>مِداد الوطنية</strong> — نظام الإدارة التعليمية</span>
-      <span>تصميم وتنفيذ وتوقيع: <strong>أبو منيار</strong></span>
+      <div class="ornate-signature"><span>❧</span> تصميم: أبو منيار <span>❧</span></div>
     </footer>
   </div>
 
