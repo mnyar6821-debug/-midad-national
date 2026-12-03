@@ -1,583 +1,555 @@
 'use strict';
 
-const state = {
-  token: localStorage.getItem('midad_token') || '',
-  user: null,
-  selectedRole: 'ministry',
-  directorates: [],
-  complexes: [],
-  schools: [],
-  teachers: [],
-  students: [],
-  expanded: new Set()
-};
+const path = require('path');
+const crypto = require('crypto');
+const express = require('express');
+const Database = require('better-sqlite3');
 
-const ROLE_LABELS = {
-  ministry: 'وزارة التربية',
-  directorate: 'مديرية التربية',
-  complex: 'المجمع التربوي',
-  principal: 'المدرسة',
-  teacher: 'المعلم',
-  parent: 'ولي الأمر'
-};
+const app = express();
+const PORT = process.env.PORT || 5000;
+const DB_PATH = process.env.DB_PATH || path.join(__dirname, 'midad.db');
+const JWT_SECRET = process.env.JWT_SECRET || 'midad-abu-mniar-secret-key';
 
-function showNotice(msg, isError = false) {
-  const el = document.getElementById('globalNotice');
-  if (!el) return;
-  el.textContent = msg;
-  el.className = `alert ${isError ? 'alert-err' : 'alert-ok'}`;
-  el.classList.remove('hidden');
-}
+app.use(express.json());
+app.use(express.static(path.join(__dirname, 'public')));
 
-function hideNotice() {
-  const el = document.getElementById('globalNotice');
-  if (el) el.classList.add('hidden');
-}
+const db = new Database(DB_PATH);
+db.pragma('foreign_keys = ON');
 
-async function copyText(text) {
-  try {
-    await navigator.clipboard.writeText(text);
-    showNotice(`تم نسخ الرمز: ${text}`);
-  } catch {
-    showNotice(`الرمز: ${text}`);
-  }
-}
-
-function downloadBlob(content, filename, mimeType) {
-  const blob = new Blob([content], { type: mimeType });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
-}
-
-function exportSystemFile() {
-  const payload = {
-    system: 'مِداد الوطنية — نظام الإدارة التعليمية',
-    designedAndSignedBy: 'أبو منيار',
-    exportedAt: new Date().toISOString(),
-    exportedBy: state.user
-      ? { role: ROLE_LABELS[state.user.role] || state.user.role, code: state.user.access_code }
-      : null,
-    data: {
-      directorates: state.directorates,
-      complexes: state.complexes,
-      schools: state.schools,
-      teachers: state.teachers,
-      students: state.students
-    }
-  };
-  const stamp = new Date().toISOString().slice(0, 10);
-  downloadBlob(
-    JSON.stringify(payload, null, 2),
-    `midad-abu-mniar-${stamp}.json`,
-    'application/json;charset=utf-8'
+// إنشاء الجداول الهرمية والرموز
+db.exec(`
+  CREATE TABLE IF NOT EXISTS access_accounts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    role TEXT NOT NULL,
+    access_code TEXT NOT NULL UNIQUE,
+    full_name TEXT NOT NULL,
+    ref_type TEXT,
+    ref_id INTEGER,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
   );
-  showNotice('تم حفظ ملف JSON بنجاح (بتوقيع أبو منيار).');
+
+  CREATE TABLE IF NOT EXISTS directorates (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    governorate TEXT DEFAULT '',
+    code TEXT NOT NULL UNIQUE,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+  );
+
+  CREATE TABLE IF NOT EXISTS complexes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    directorate_id INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    area TEXT DEFAULT '',
+    code TEXT NOT NULL UNIQUE,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (directorate_id) REFERENCES directorates(id) ON DELETE CASCADE
+  );
+
+  CREATE TABLE IF NOT EXISTS schools (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    complex_id INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    address TEXT DEFAULT '',
+    code TEXT NOT NULL UNIQUE,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (complex_id) REFERENCES complexes(id) ON DELETE CASCADE
+  );
+
+  CREATE TABLE IF NOT EXISTS teachers (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    school_id INTEGER NOT NULL,
+    full_name TEXT NOT NULL,
+    subject TEXT DEFAULT '',
+    code TEXT NOT NULL UNIQUE,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+  );
+
+  CREATE TABLE IF NOT EXISTS students (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    teacher_id INTEGER NOT NULL,
+    full_name TEXT NOT NULL,
+    parent_name TEXT DEFAULT '',
+    grade TEXT DEFAULT '',
+    student_code TEXT NOT NULL UNIQUE,
+    parent_code TEXT NOT NULL UNIQUE,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (teacher_id) REFERENCES teachers(id) ON DELETE CASCADE
+  );
+`);
+
+function signToken(payload) {
+  const data = Buffer.from(JSON.stringify(payload)).toString('base64url');
+  const sig = crypto.createHmac('sha256', JWT_SECRET).update(data).digest('base64url');
+  return `${data}.${sig}`;
 }
 
-function escapeCsvCell(val) {
-  const str = String(val ?? '').replace(/"/g, '""');
-  return `"${str}"`;
-}
-
-function exportCsvFile() {
-  const rows = [
-    ['النوع', 'الاسم', 'الرمز الأساسي', 'معلومات إضافية / ولي الأمر', 'رمز ولي الأمر', 'المصمم والموقّع']
-  ];
-
-  state.directorates.forEach((d) => {
-    rows.push(['مديرية', d.name, d.code, d.governorate || '', '', 'أبو منيار']);
-  });
-  state.complexes.forEach((c) => {
-    rows.push(['مجمع تربوي', c.name, c.code, c.area || '', '', 'أبو منيار']);
-  });
-  state.schools.forEach((s) => {
-    rows.push(['مدرسة', s.name, s.code, s.address || s.complex_name || '', '', 'أبو منيار']);
-  });
-  state.teachers.forEach((t) => {
-    rows.push(['معلم', t.full_name, t.code, t.subject || '', '', 'أبو منيار']);
-  });
-  state.students.forEach((st) => {
-    rows.push([
-      'طالب',
-      st.full_name,
-      st.student_code,
-      `ولي الأمر: ${st.parent_name || ''}${st.grade ? ` - ${st.grade}` : ''}`,
-      st.parent_code || '',
-      'أبو منيار'
-    ]);
-  });
-
-  const csvContent = '\uFEFF' + rows.map((r) => r.map(escapeCsvCell).join(',')).join('\n');
-  const stamp = new Date().toISOString().slice(0, 10);
-  downloadBlob(csvContent, `midad-abu-mniar-${stamp}.csv`, 'text/csv;charset=utf-8;');
-  showNotice('تم حفظ ملف CSV بنجاح (بتوقيع أبو منيار).');
-}
-
-async function api(path, options = {}) {
-  const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
-  if (state.token) headers.Authorization = `Bearer ${state.token}`;
-  const res = await fetch(path, { ...options, headers });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || 'حدث خطأ في الطلب.');
-  return data;
-}
-
-async function loadTopbar() {
-  const statusEl = document.getElementById('connStatus');
+function verifyToken(token) {
+  if (!token || typeof token !== 'string' || !token.includes('.')) return null;
+  const [data, sig] = token.split('.');
+  const expected = crypto.createHmac('sha256', JWT_SECRET).update(data).digest('base64url');
+  if (!crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected))) return null;
   try {
-    await api('/api/status');
-    statusEl.textContent = 'متصل بالخادم';
+    const parsed = JSON.parse(Buffer.from(data, 'base64url').toString('utf8'));
+    if (parsed.exp && Date.now() > parsed.exp) return null;
+    return parsed;
   } catch {
-    statusEl.textContent = 'غير متصل';
-  }
-
-  try {
-    const info = await api('/api/public/topbar');
-    if (info.date) {
-      document.getElementById('topDate').textContent =
-        `${info.date.day_name} • ${info.date.gregorian_date} • ${info.date.hijri_date}`;
-    }
-    if (info.weather) {
-      document.getElementById('topWeather').textContent =
-        `${info.weather.location}: ${info.weather.temp} (${info.weather.description})`;
-    }
-    if (info.prayer?.visible && info.prayer?.times) {
-      const t = info.prayer.times;
-      document.getElementById('topPrayer').textContent =
-        `الصلاة (${info.prayer.city}): فجر ${t.fajr} | ظهر ${t.dhuhr} | عصر ${t.asr} | مغرب ${t.maghrib} | عشاء ${t.isha}`;
-    } else {
-      document.getElementById('topPrayer').textContent = '';
-    }
-  } catch {
-    // تجاهل بصمت إذا لم يتوفر الشريط
+    return null;
   }
 }
 
-function renderRoleForm() {
-  const role = state.user?.role;
-  const titleEl = document.getElementById('formTitle');
-  const box = document.getElementById('formContainer');
+function generateUniqueCode(prefix, tableName, columnName = 'code') {
+  const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+  for (let i = 0; i < 100; i++) {
+    const p1 = letters[Math.floor(Math.random() * letters.length)];
+    const p2 = letters[Math.floor(Math.random() * letters.length)];
+    const p3 = letters[Math.floor(Math.random() * letters.length)];
+    const num = Math.floor(100 + Math.random() * 900);
+    const code = `${prefix}-${p1}${p2}${p3}${num}`;
+    const exists = db.prepare(`SELECT 1 FROM ${tableName} WHERE ${columnName} = ?`).get(code);
+    if (!exists) return code;
+  }
+  return `${prefix}-${Date.now().toString().slice(-5)}`;
+}
 
-  if (role === 'ministry') {
-    titleEl.textContent = 'إضافة مديرية تابعة للوزارة';
-    box.innerHTML = `
-      <form id="addDirForm">
-        <div class="field">
-          <label>اسم المديرية</label>
-          <input name="name" required placeholder="مثال: مديرية تربية حمص" />
-        </div>
-        <div class="field">
-          <label>المحافظة / المنطقة</label>
-          <input name="governorate" placeholder="مثال: حمص" />
-        </div>
-        <button class="btn btn-primary" type="submit" style="width:100%; justify-content:center;">حفظ وتوليد رمز المديرية</button>
-      </form>
-    `;
-    document.getElementById('addDirForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      try {
-        const res = await api('/api/directorates', {
-          method: 'POST',
-          body: JSON.stringify({ name: fd.get('name'), governorate: fd.get('governorate') })
-        });
-        e.target.reset();
-        showNotice(res.message);
-        await refreshAll();
-      } catch (err) {
-        showNotice(err.message, true);
+function seedInitialData() {
+  const insertAccount = db.prepare(`
+    INSERT OR IGNORE INTO access_accounts (role, access_code, full_name, ref_type, ref_id)
+    VALUES (?, ?, ?, ?, ?)
+  `);
+
+  insertAccount.run('ministry', 'CVH-123', 'وزارة التربية — الإدارة المركزية', 'ministry', 1);
+
+  const dirCount = db.prepare('SELECT COUNT(*) AS cnt FROM directorates').get().cnt;
+  if (dirCount === 0) {
+    const dirRes = db.prepare(
+      'INSERT INTO directorates (name, governorate, code) VALUES (?, ?, ?)'
+    ).run('مديرية تربية حمص', 'حمص', 'KOL-358');
+    const dirId = dirRes.lastInsertRowid;
+    insertAccount.run('directorate', 'KOL-358', 'مديرية تربية حمص', 'directorate', dirId);
+
+    const cmpRes = db.prepare(
+      'INSERT INTO complexes (directorate_id, name, area, code) VALUES (?, ?, ?, ?)'
+    ).run(dirId, 'مجمع المخرم التربوي', 'المخرم', 'MKM-410');
+    const cmpId = cmpRes.lastInsertRowid;
+    insertAccount.run('complex', 'MKM-410', 'مجمع المخرم التربوي', 'complex', cmpId);
+
+    const schRes = db.prepare(
+      'INSERT INTO schools (complex_id, name, address, code) VALUES (?, ?, ?, ?)'
+    ).run(cmpId, 'مدرسة البطمة الأساسية', 'البطمة', 'SCH-502');
+    const schId = schRes.lastInsertRowid;
+    insertAccount.run('principal', 'SCH-502', 'مدرسة البطمة الأساسية', 'school', schId);
+
+    const tchRes = db.prepare(
+      'INSERT INTO teachers (school_id, full_name, subject, code) VALUES (?, ?, ?, ?)'
+    ).run(schId, 'أ. محمد المحمد', 'رياضيات - سابع/أ', 'CLS-609');
+    const tchId = tchRes.lastInsertRowid;
+    insertAccount.run('teacher', 'CLS-609', 'أ. محمد المحمد', 'teacher', tchId);
+
+    const stdRes = db.prepare(`
+      INSERT INTO students (teacher_id, full_name, parent_name, grade, student_code, parent_code)
+      VALUES (?, ?, ?, ?, ?, ?)
+    `).run(tchId, 'سامر المحمد', 'أبو سامر المحمد', 'سابع / أ', 'STD-814', 'PRT-774');
+    insertAccount.run('parent', 'PRT-774', 'ولي أمر الطالب سامر المحمد', 'student', stdRes.lastInsertRowid);
+  }
+}
+
+seedInitialData();
+
+function authMiddleware(req, res, next) {
+  const authHeader = req.headers.authorization || '';
+  const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+  const payload = verifyToken(token);
+  if (!payload) {
+    return res.status(401).json({ error: 'يرجى تسجيل الدخول بالرمز أولاً.' });
+  }
+  const account = db.prepare('SELECT * FROM access_accounts WHERE id = ?').get(payload.accountId);
+  if (!account) {
+    return res.status(401).json({ error: 'الحساب غير موجود أو غير صالح.' });
+  }
+  req.user = account;
+  next();
+}
+
+app.get('/api/status', (req, res) => {
+  res.json({ ok: true, system: 'مِداد الوطنية', author: 'أبو منيار' });
+});
+
+app.get('/api/public/topbar', (req, res) => {
+  const now = new Date();
+  const daysAr = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  res.json({
+    date: {
+      day_name: daysAr[now.getDay()],
+      gregorian_date: now.toLocaleDateString('ar-SY', { timeZone: 'Asia/Damascus' }),
+      hijri_date: '1448 هـ'
+    },
+    weather: {
+      location: 'دمشق / حمص',
+      temp: '16°C',
+      description: 'معتدل'
+    },
+    prayer: {
+      visible: true,
+      city: 'دمشق',
+      times: {
+        fajr: '05:12',
+        dhuhr: '11:44',
+        asr: '14:25',
+        maghrib: '16:46',
+        isha: '18:10'
       }
-    });
-    return;
-  }
-
-  if (role === 'directorate') {
-    titleEl.textContent = 'إضافة مجمع تربوي تابع للمديرية';
-    box.innerHTML = `
-      <form id="addCmpForm">
-        <div class="field">
-          <label>اسم المجمع التربوي</label>
-          <input name="name" required placeholder="مثال: مجمع المخرم التربوي" />
-        </div>
-        <div class="field">
-          <label>البلدة أو القطاع</label>
-          <input name="area" placeholder="مثال: المخرم" />
-        </div>
-        <button class="btn btn-primary" type="submit" style="width:100%; justify-content:center;">حفظ وتوليد رمز المجمع</button>
-      </form>
-    `;
-    document.getElementById('addCmpForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      try {
-        const res = await api('/api/complexes', {
-          method: 'POST',
-          body: JSON.stringify({ name: fd.get('name'), area: fd.get('area') })
-        });
-        e.target.reset();
-        showNotice(res.message);
-        await refreshAll();
-      } catch (err) {
-        showNotice(err.message, true);
-      }
-    });
-    return;
-  }
-
-  if (role === 'complex') {
-    titleEl.textContent = 'إضافة مدرسة تابعة للمجمع';
-    box.innerHTML = `
-      <form id="addSchForm">
-        <div class="field">
-          <label>اسم المدرسة</label>
-          <input name="name" required placeholder="مثال: مدرسة البطمة الأساسية" />
-        </div>
-        <div class="field">
-          <label>العنوان</label>
-          <input name="address" placeholder="مثال: قرية البطمة" />
-        </div>
-        <button class="btn btn-primary" type="submit" style="width:100%; justify-content:center;">حفظ وتوليد رمز المدرسة</button>
-      </form>
-    `;
-    document.getElementById('addSchForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      try {
-        const res = await api('/api/schools', {
-          method: 'POST',
-          body: JSON.stringify({ name: fd.get('name'), address: fd.get('address') })
-        });
-        e.target.reset();
-        showNotice(res.message);
-        await refreshAll();
-      } catch (err) {
-        showNotice(err.message, true);
-      }
-    });
-    return;
-  }
-
-  if (role === 'principal') {
-    titleEl.textContent = 'إضافة معلم تابع للمدرسة';
-    box.innerHTML = `
-      <form id="addTchForm">
-        <div class="field">
-          <label>اسم المعلم الكامل</label>
-          <input name="full_name" required placeholder="مثال: أ. محمد المحمد" />
-        </div>
-        <div class="field">
-          <label>المادة / الصف والشعبة</label>
-          <input name="subject" placeholder="مثال: رياضيات - سابع/أ" />
-        </div>
-        <button class="btn btn-primary" type="submit" style="width:100%; justify-content:center;">حفظ وتوليد رمز المعلم</button>
-      </form>
-    `;
-    document.getElementById('addTchForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      try {
-        const res = await api('/api/teachers', {
-          method: 'POST',
-          body: JSON.stringify({ full_name: fd.get('full_name'), subject: fd.get('subject') })
-        });
-        e.target.reset();
-        showNotice(res.message);
-        await refreshAll();
-      } catch (err) {
-        showNotice(err.message, true);
-      }
-    });
-    return;
-  }
-
-  if (role === 'teacher') {
-    titleEl.textContent = 'إضافة طالب وولي أمره';
-    box.innerHTML = `
-      <form id="addStdForm">
-        <div class="field">
-          <label>اسم الطالب الكامل</label>
-          <input name="full_name" required placeholder="مثال: سامر المحمد" />
-        </div>
-        <div class="field">
-          <label>اسم ولي الأمر</label>
-          <input name="parent_name" placeholder="مثال: أبو سامر المحمد" />
-        </div>
-        <div class="field">
-          <label>الصف والشعبة</label>
-          <input name="grade" placeholder="مثال: سابع / أ" />
-        </div>
-        <button class="btn btn-primary" type="submit" style="width:100%; justify-content:center;">إضافة الطالب وتوليد رمز ولي الأمر</button>
-      </form>
-    `;
-    document.getElementById('addStdForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      try {
-        const res = await api('/api/students', {
-          method: 'POST',
-          body: JSON.stringify({
-            full_name: fd.get('full_name'),
-            parent_name: fd.get('parent_name'),
-            grade: fd.get('grade')
-          })
-        });
-        e.target.reset();
-        showNotice(res.message);
-        await refreshAll();
-      } catch (err) {
-        showNotice(err.message, true);
-      }
-    });
-    return;
-  }
-
-  titleEl.textContent = 'متابعة الطالب';
-  box.innerHTML = `<p class="brand-sub">حساب ولي الأمر مخصص لمتابعة بيانات الطالب المرتبط برمزه في الشجرة.</p>`;
-}
-
-function toggleExpand(key) {
-  if (state.expanded.has(key)) state.expanded.delete(key);
-  else state.expanded.add(key);
-  renderTree();
-}
-
-function makeBadge(code) {
-  return `<span class="code-badge">${code}</span> <button type="button" class="btn btn-copy" onclick="event.stopPropagation(); copyText('${code}')">نسخ</button>`;
-}
-
-function renderTree() {
-  const container = document.getElementById('treeContainer');
-  if (!container) return;
-
-  const renderStudents = (list) => {
-    if (!list.length) return `<div class="muted-note">لا يوجد طلاب مضافون هنا بعد.</div>`;
-    return list.map((st) => `
-      <div class="tree-node">
-        <div class="node-header" style="cursor:default;">
-          <div>
-            <strong>طالب: ${st.full_name}</strong>
-            <div class="muted-note" style="margin:2px 0 0;">ولي الأمر: ${st.parent_name || 'ولي أمر'} ${st.grade ? `• ${st.grade}` : ''}</div>
-          </div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-            <span class="muted-note" style="margin:0;">رمز ولي الأمر:</span>
-            ${makeBadge(st.parent_code)}
-          </div>
-        </div>
-      </div>
-    `).join('');
-  };
-
-  const renderTeachers = (schoolId) => {
-    const list = state.teachers.filter((t) => Number(t.school_id) === Number(schoolId));
-    if (!list.length) return `<div class="muted-note">لا يوجد معلمون مضافون في هذه المدرسة بعد.</div>`;
-    return list.map((t) => {
-      const key = `tch-${t.id}`;
-      const open = state.expanded.has(key);
-      const tStudents = state.students.filter((s) => Number(s.teacher_id) === Number(t.id));
-      return `
-        <div class="tree-node">
-          <div class="node-header" onclick="toggleExpand('${key}')">
-            <div>
-              <strong>${open ? '▼' : '◀'} معلم: ${t.full_name}</strong>
-              ${t.subject ? `<span class="muted-note">(${t.subject})</span>` : ''}
-            </div>
-            <div>${makeBadge(t.code)}</div>
-          </div>
-          ${open ? `<div class="node-children">${renderStudents(tStudents)}</div>` : ''}
-        </div>
-      `;
-    }).join('');
-  };
-
-  const renderSchools = (complexId) => {
-    const list = state.schools.filter((s) => Number(s.complex_id) === Number(complexId));
-    if (!list.length) return `<div class="muted-note">لا توجد مدارس تابعة لهذا المجمع بعد.</div>`;
-    return list.map((s) => {
-      const key = `sch-${s.id}`;
-      const open = state.expanded.has(key);
-      return `
-        <div class="tree-node">
-          <div class="node-header" onclick="toggleExpand('${key}')">
-            <div><strong>${open ? '▼' : '◀'} مدرسة: ${s.name}</strong></div>
-            <div>${makeBadge(s.code)}</div>
-          </div>
-          ${open ? `<div class="node-children">${renderTeachers(s.id)}</div>` : ''}
-        </div>
-      `;
-    }).join('');
-  };
-
-  const renderComplexes = (dirId) => {
-    const list = state.complexes.filter((c) => Number(c.directorate_id) === Number(dirId));
-    if (!list.length) return `<div class="muted-note">لا توجد مجمعات تابعة لهذه المديرية بعد.</div>`;
-    return list.map((c) => {
-      const key = `cmp-${c.id}`;
-      const open = state.expanded.has(key);
-      return `
-        <div class="tree-node">
-          <div class="node-header" onclick="toggleExpand('${key}')">
-            <div><strong>${open ? '▼' : '◀'} مجمع: ${c.name}</strong></div>
-            <div>${makeBadge(c.code)}</div>
-          </div>
-          ${open ? `<div class="node-children">${renderSchools(c.id)}</div>` : ''}
-        </div>
-      `;
-    }).join('');
-  };
-
-  if (state.user?.role === 'parent') {
-    container.innerHTML = renderStudents(state.students);
-    return;
-  }
-
-  if (state.user?.role === 'teacher') {
-    container.innerHTML = `
-      <div class="tree-node">
-        <div class="node-header" style="cursor:default;">
-          <div><strong>${state.user.full_name}</strong></div>
-          <div>${makeBadge(state.user.access_code)}</div>
-        </div>
-        <div class="node-children">${renderStudents(state.students)}</div>
-      </div>
-    `;
-    return;
-  }
-
-  if (!state.directorates.length && state.complexes.length) {
-    container.innerHTML = state.complexes.map((c) => {
-      const key = `cmp-${c.id}`;
-      const open = state.expanded.has(key);
-      return `
-        <div class="tree-node">
-          <div class="node-header" onclick="toggleExpand('${key}')">
-            <div><strong>${open ? '▼' : '◀'} مجمع: ${c.name}</strong></div>
-            <div>${makeBadge(c.code)}</div>
-          </div>
-          ${open ? `<div class="node-children">${renderSchools(c.id)}</div>` : ''}
-        </div>
-      `;
-    }).join('');
-    return;
-  }
-
-  if (!state.directorates.length) {
-    container.innerHTML = `<div class="muted-note">لا توجد مديريات مضافة بعد. ابدأ بإضافة مديرية من اللوحة المجاورة.</div>`;
-    return;
-  }
-
-  container.innerHTML = state.directorates.map((d) => {
-    const key = `dir-${d.id}`;
-    const open = state.expanded.has(key);
-    return `
-      <div class="tree-node">
-        <div class="node-header" onclick="toggleExpand('${key}')">
-          <div><strong>${open ? '▼' : '◀'} مديرية: ${d.name}</strong></div>
-          <div>${makeBadge(d.code)}</div>
-        </div>
-        ${open ? `<div class="node-children">${renderComplexes(d.id)}</div>` : ''}
-      </div>
-    `;
-  }).join('');
-}
-
-async function refreshAll() {
-  const [dash, dirs, cmps, schs, tchs, stds] = await Promise.all([
-    api('/api/dashboard').catch(() => ({})),
-    api('/api/directorates').catch(() => []),
-    api('/api/complexes').catch(() => []),
-    api('/api/schools').catch(() => []),
-    api('/api/teachers').catch(() => []),
-    api('/api/students').catch(() => [])
-  ]);
-
-  document.getElementById('stDirectorates').textContent = dash.directorates ?? dirs.length ?? 0;
-  document.getElementById('stComplexes').textContent = dash.complexes ?? cmps.length ?? 0;
-  document.getElementById('stSchools').textContent = dash.schools ?? schs.length ?? 0;
-  document.getElementById('stTeachers').textContent = dash.teachers ?? tchs.length ?? 0;
-  document.getElementById('stStudents').textContent = dash.students ?? stds.length ?? 0;
-
-  state.directorates = dirs;
-  state.complexes = cmps;
-  state.schools = schs;
-  state.teachers = tchs;
-  state.students = stds;
-
-  dirs.forEach((d) => state.expanded.add(`dir-${d.id}`));
-  cmps.forEach((c) => state.expanded.add(`cmp-${c.id}`));
-  schs.forEach((s) => state.expanded.add(`sch-${s.id}`));
-  tchs.forEach((t) => state.expanded.add(`tch-${t.id}`));
-
-  renderTree();
-}
-
-function enterApp(user) {
-  state.user = user;
-  document.getElementById('loginSection').classList.add('hidden');
-  document.getElementById('appSection').classList.remove('hidden');
-  const badge = document.getElementById('currentUserBadge');
-  badge.textContent = `${ROLE_LABELS[user.role] || user.role} • ${user.access_code}`;
-  document.getElementById('sessionBar').classList.remove('hidden');
-  renderRoleForm();
-  refreshAll();
-}
-
-function logout() {
-  state.token = '';
-  state.user = null;
-  localStorage.removeItem('midad_token');
-  document.getElementById('appSection').classList.add('hidden');
-  document.getElementById('sessionBar').classList.add('hidden');
-  document.getElementById('loginSection').classList.remove('hidden');
-  hideNotice();
-}
-
-document.addEventListener('DOMContentLoaded', async () => {
-  await loadTopbar();
-
-  document.querySelectorAll('.role-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.role-btn').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      state.selectedRole = btn.dataset.role;
-    });
-  });
-
-  document.getElementById('loginForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    hideNotice();
-    const code = document.getElementById('accessCodeInput').value.trim();
-    try {
-      const res = await api('/api/auth/login', {
-        method: 'POST',
-        body: JSON.stringify({ code, role: state.selectedRole })
-      });
-      state.token = res.token;
-      localStorage.setItem('midad_token', res.token);
-      document.getElementById('accessCodeInput').value = '';
-      enterApp(res.user);
-    } catch (err) {
-      showNotice(err.message, true);
     }
   });
+});
 
-  document.getElementById('logoutBtn').addEventListener('click', logout);
-  document.getElementById('refreshTreeBtn').addEventListener('click', () => refreshAll());
-  document.getElementById('printTreeBtn').addEventListener('click', () => window.print());
-  document.getElementById('exportCsvBtn').addEventListener('click', exportCsvFile);
-  document.getElementById('exportFileBtn').addEventListener('click', exportSystemFile);
+app.post('/api/auth/login', (req, res) => {
+  const code = String(req.body?.code || '').trim().toUpperCase();
+  const role = String(req.body?.role || '').trim();
 
-  if (state.token) {
-    try {
-      const me = await api('/api/auth/me');
-      enterApp(me.user);
-    } catch {
-      logout();
+  if (!code) {
+    return res.status(400).json({ error: 'يرجى إدخال الرمز الخاص بك.' });
+  }
+
+  let account = db.prepare('SELECT * FROM access_accounts WHERE UPPER(access_code) = ?').get(code);
+
+  // دعم الدخول المباشر برمز ولي الأمر المتولّد لأي طالب
+  if (!account) {
+    const studentByParent = db.prepare('SELECT * FROM students WHERE UPPER(parent_code) = ?').get(code);
+    if (studentByParent) {
+      account = {
+        id: -studentByParent.id,
+        role: 'parent',
+        access_code: studentByParent.parent_code,
+        full_name: `ولي أمر الطالب: ${studentByParent.full_name}`,
+        ref_type: 'student',
+        ref_id: studentByParent.id
+      };
     }
   }
+
+  if (!account) {
+    return res.status(401).json({ error: 'الرمز المدخل غير صحيح.' });
+  }
+
+  if (role && account.role !== role) {
+    return res.status(403).json({
+      error: `هذا الرمز يخص اختصاص (${account.role}) وليس (${role}). اختر الاختصاص المطابق.`
+    });
+  }
+
+  const token = signToken({
+    accountId: account.id,
+    role: account.role,
+    refType: account.ref_type,
+    refId: account.ref_id,
+    exp: Date.now() + 7 * 24 * 60 * 60 * 1000
+  });
+
+  res.json({
+    token,
+    user: {
+      id: account.id,
+      role: account.role,
+      access_code: account.access_code,
+      full_name: account.full_name,
+      ref_type: account.ref_type,
+      ref_id: account.ref_id
+    }
+  });
+});
+
+app.get('/api/auth/me', authMiddleware, (req, res) => {
+  res.json({
+    user: {
+      id: req.user.id,
+      role: req.user.role,
+      access_code: req.user.access_code,
+      full_name: req.user.full_name,
+      ref_type: req.user.ref_type,
+      ref_id: req.user.ref_id
+    }
+  });
+});
+
+app.get('/api/dashboard', authMiddleware, (req, res) => {
+  const directorates = db.prepare('SELECT COUNT(*) AS cnt FROM directorates').get().cnt;
+  const complexes = db.prepare('SELECT COUNT(*) AS cnt FROM complexes').get().cnt;
+  const schools = db.prepare('SELECT COUNT(*) AS cnt FROM schools').get().cnt;
+  const teachers = db.prepare('SELECT COUNT(*) AS cnt FROM teachers').get().cnt;
+  const students = db.prepare('SELECT COUNT(*) AS cnt FROM students').get().cnt;
+  res.json({ directorates, complexes, schools, teachers, students });
+});
+
+app.get('/api/directorates', authMiddleware, (req, res) => {
+  if (req.user.role === 'directorate') {
+    return res.json(db.prepare('SELECT * FROM directorates WHERE id = ?').all(req.user.ref_id));
+  }
+  if (req.user.role === 'ministry') {
+    return res.json(db.prepare('SELECT * FROM directorates ORDER BY id DESC').all());
+  }
+  res.json([]);
+});
+
+app.post('/api/directorates', authMiddleware, (req, res) => {
+  if (req.user.role !== 'ministry') {
+    return res.status(403).json({ error: 'إضافة المديرية متاحة لوزارة التربية فقط.' });
+  }
+  const name = String(req.body?.name || '').trim();
+  const governorate = String(req.body?.governorate || '').trim();
+  if (!name) return res.status(400).json({ error: 'يرجى إدخال اسم المديرية.' });
+
+  const code = generateUniqueCode('DIR', 'directorates');
+  const info = db.prepare(
+    'INSERT INTO directorates (name, governorate, code) VALUES (?, ?, ?)'
+  ).run(name, governorate, code);
+
+  db.prepare(`
+    INSERT OR IGNORE INTO access_accounts (role, access_code, full_name, ref_type, ref_id)
+    VALUES ('directorate', ?, ?, 'directorate', ?)
+  `).run(code, name, info.lastInsertRowid);
+
+  res.status(201).json({
+    id: info.lastInsertRowid,
+    code,
+    message: `تمت إضافة المديرية (${name}) وتوليد رمز الدخول الخاص بها: ${code}`
+  });
+});
+
+app.get('/api/complexes', authMiddleware, (req, res) => {
+  if (req.user.role === 'ministry') {
+    return res.json(db.prepare('SELECT * FROM complexes ORDER BY id DESC').all());
+  }
+  if (req.user.role === 'directorate') {
+    return res.json(
+      db.prepare('SELECT * FROM complexes WHERE directorate_id = ? ORDER BY id DESC').all(req.user.ref_id)
+    );
+  }
+  if (req.user.role === 'complex') {
+    return res.json(db.prepare('SELECT * FROM complexes WHERE id = ?').all(req.user.ref_id));
+  }
+  res.json([]);
+});
+
+app.post('/api/complexes', authMiddleware, (req, res) => {
+  if (req.user.role !== 'directorate') {
+    return res.status(403).json({ error: 'إضافة المجمع التربوي متاحة لمديرية التربية فقط.' });
+  }
+  const name = String(req.body?.name || '').trim();
+  const area = String(req.body?.area || '').trim();
+  if (!name) return res.status(400).json({ error: 'يرجى إدخال اسم المجمع التربوي.' });
+
+  const code = generateUniqueCode('CMP', 'complexes');
+  const info = db.prepare(
+    'INSERT INTO complexes (directorate_id, name, area, code) VALUES (?, ?, ?, ?)'
+  ).run(req.user.ref_id, name, area, code);
+
+  db.prepare(`
+    INSERT OR IGNORE INTO access_accounts (role, access_code, full_name, ref_type, ref_id)
+    VALUES ('complex', ?, ?, 'complex', ?)
+  `).run(code, name, info.lastInsertRowid);
+
+  res.status(201).json({
+    id: info.lastInsertRowid,
+    code,
+    message: `تمت إضافة المجمع (${name}) وتوليد رمز الدخول الخاص به: ${code}`
+  });
+});
+
+app.get('/api/schools', authMiddleware, (req, res) => {
+  if (req.user.role === 'ministry') {
+    return res.json(db.prepare('SELECT * FROM schools ORDER BY id DESC').all());
+  }
+  if (req.user.role === 'directorate') {
+    return res.json(
+      db.prepare(`
+        SELECT s.* FROM schools s
+        JOIN complexes c ON s.complex_id = c.id
+        WHERE c.directorate_id = ?
+        ORDER BY s.id DESC
+      `).all(req.user.ref_id)
+    );
+  }
+  if (req.user.role === 'complex') {
+    return res.json(
+      db.prepare('SELECT * FROM schools WHERE complex_id = ? ORDER BY id DESC').all(req.user.ref_id)
+    );
+  }
+  if (req.user.role === 'principal') {
+    return res.json(db.prepare('SELECT * FROM schools WHERE id = ?').all(req.user.ref_id));
+  }
+  res.json([]);
+});
+
+app.post('/api/schools', authMiddleware, (req, res) => {
+  if (req.user.role !== 'complex') {
+    return res.status(403).json({ error: 'إضافة المدرسة متاحة للمجمع التربوي فقط.' });
+  }
+  const name = String(req.body?.name || '').trim();
+  const address = String(req.body?.address || '').trim();
+  if (!name) return res.status(400).json({ error: 'يرجى إدخال اسم المدرسة.' });
+
+  const code = generateUniqueCode('SCH', 'schools');
+  const info = db.prepare(
+    'INSERT INTO schools (complex_id, name, address, code) VALUES (?, ?, ?, ?)'
+  ).run(req.user.ref_id, name, address, code);
+
+  db.prepare(`
+    INSERT OR IGNORE INTO access_accounts (role, access_code, full_name, ref_type, ref_id)
+    VALUES ('principal', ?, ?, 'school', ?)
+  `).run(code, name, info.lastInsertRowid);
+
+  res.status(201).json({
+    id: info.lastInsertRowid,
+    code,
+    message: `تمت إضافة المدرسة (${name}) وتوليد رمز الدخول الخاص بها: ${code}`
+  });
+});
+
+app.get('/api/teachers', authMiddleware, (req, res) => {
+  if (req.user.role === 'ministry') {
+    return res.json(db.prepare('SELECT * FROM teachers ORDER BY id DESC').all());
+  }
+  if (req.user.role === 'directorate') {
+    return res.json(
+      db.prepare(`
+        SELECT t.* FROM teachers t
+        JOIN schools s ON t.school_id = s.id
+        JOIN complexes c ON s.complex_id = c.id
+        WHERE c.directorate_id = ?
+        ORDER BY t.id DESC
+      `).all(req.user.ref_id)
+    );
+  }
+  if (req.user.role === 'complex') {
+    return res.json(
+      db.prepare(`
+        SELECT t.* FROM teachers t
+        JOIN schools s ON t.school_id = s.id
+        WHERE s.complex_id = ?
+        ORDER BY t.id DESC
+      `).all(req.user.ref_id)
+    );
+  }
+  if (req.user.role === 'principal') {
+    return res.json(
+      db.prepare('SELECT * FROM teachers WHERE school_id = ? ORDER BY id DESC').all(req.user.ref_id)
+    );
+  }
+  if (req.user.role === 'teacher') {
+    return res.json(db.prepare('SELECT * FROM teachers WHERE id = ?').all(req.user.ref_id));
+  }
+  res.json([]);
+});
+
+app.post('/api/teachers', authMiddleware, (req, res) => {
+  if (req.user.role !== 'principal') {
+    return res.status(403).json({ error: 'إضافة المعلم متاحة لإدارة المدرسة فقط.' });
+  }
+  const fullName = String(req.body?.full_name || '').trim();
+  const subject = String(req.body?.subject || '').trim();
+  if (!fullName) return res.status(400).json({ error: 'يرجى إدخال اسم المعلم.' });
+
+  const code = generateUniqueCode('TCH', 'teachers');
+  const info = db.prepare(
+    'INSERT INTO teachers (school_id, full_name, subject, code) VALUES (?, ?, ?, ?)'
+  ).run(req.user.ref_id, fullName, subject, code);
+
+  db.prepare(`
+    INSERT OR IGNORE INTO access_accounts (role, access_code, full_name, ref_type, ref_id)
+    VALUES ('teacher', ?, ?, 'teacher', ?)
+  `).run(code, fullName, info.lastInsertRowid);
+
+  res.status(201).json({
+    id: info.lastInsertRowid,
+    code,
+    message: `تمت إضافة المعلم (${fullName}) وتوليد رمز الدخول الخاص به: ${code}`
+  });
+});
+
+app.get('/api/students', authMiddleware, (req, res) => {
+  if (req.user.role === 'ministry') {
+    return res.json(db.prepare('SELECT * FROM students ORDER BY id DESC').all());
+  }
+  if (req.user.role === 'directorate') {
+    return res.json(
+      db.prepare(`
+        SELECT st.* FROM students st
+        JOIN teachers t ON st.teacher_id = t.id
+        JOIN schools s ON t.school_id = s.id
+        JOIN complexes c ON s.complex_id = c.id
+        WHERE c.directorate_id = ?
+        ORDER BY st.id DESC
+      `).all(req.user.ref_id)
+    );
+  }
+  if (req.user.role === 'complex') {
+    return res.json(
+      db.prepare(`
+        SELECT st.* FROM students st
+        JOIN teachers t ON st.teacher_id = t.id
+        JOIN schools s ON t.school_id = s.id
+        WHERE s.complex_id = ?
+        ORDER BY st.id DESC
+      `).all(req.user.ref_id)
+    );
+  }
+  if (req.user.role === 'principal') {
+    return res.json(
+      db.prepare(`
+        SELECT st.* FROM students st
+        JOIN teachers t ON st.teacher_id = t.id
+        WHERE t.school_id = ?
+        ORDER BY st.id DESC
+      `).all(req.user.ref_id)
+    );
+  }
+  if (req.user.role === 'teacher') {
+    return res.json(
+      db.prepare('SELECT * FROM students WHERE teacher_id = ? ORDER BY id DESC').all(req.user.ref_id)
+    );
+  }
+  if (req.user.role === 'parent') {
+    return res.json(db.prepare('SELECT * FROM students WHERE id = ?').all(req.user.ref_id));
+  }
+  res.json([]);
+});
+
+app.post('/api/students', authMiddleware, (req, res) => {
+  if (req.user.role !== 'teacher') {
+    return res.status(403).json({ error: 'إضافة الطالب متاحة للمعلم فقط.' });
+  }
+  const fullName = String(req.body?.full_name || '').trim();
+  const parentName = String(req.body?.parent_name || '').trim();
+  const grade = String(req.body?.grade || '').trim();
+  if (!fullName) return res.status(400).json({ error: 'يرجى إدخال اسم الطالب.' });
+
+  const studentCode = generateUniqueCode('STD', 'students', 'student_code');
+  const parentCode = generateUniqueCode('PRT', 'students', 'parent_code');
+
+  const info = db.prepare(`
+    INSERT INTO students (teacher_id, full_name, parent_name, grade, student_code, parent_code)
+    VALUES (?, ?, ?, ?, ?, ?)
+  `).run(req.user.ref_id, fullName, parentName, grade, studentCode, parentCode);
+
+  db.prepare(`
+    INSERT OR IGNORE INTO access_accounts (role, access_code, full_name, ref_type, ref_id)
+    VALUES ('parent', ?, ?, 'student', ?)
+  `).run(parentCode, parentName || `ولي أمر ${fullName}`, info.lastInsertRowid);
+
+  res.status(201).json({
+    id: info.lastInsertRowid,
+    student_code: studentCode,
+    parent_code: parentCode,
+    message: `تمت إضافة الطالب (${fullName}) • رمز ولي الأمر: ${parentCode}`
+  });
+});
+
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Midad server listening on ${PORT}`);
 });
