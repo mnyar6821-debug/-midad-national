@@ -201,7 +201,7 @@ function parsePerms(str) {
   }
 }
 
-function seedInitialData() {
+function seedMinistryOnly() {
   const ministryExists = db.prepare('SELECT id FROM ministry_info LIMIT 1').get();
   if (!ministryExists) {
     db.prepare('INSERT INTO ministry_info (name, departments_json) VALUES (?, ?)').run(
@@ -216,129 +216,13 @@ function seedInitialData() {
     );
   }
 
-  const insertAccount = db.prepare(`
+  db.prepare(`
     INSERT OR IGNORE INTO access_accounts (role, access_code, full_name, ref_type, ref_id)
-    VALUES (?, ?, ?, ?, ?)
-  `);
-
-  insertAccount.run('ministry', 'CVH-123', 'وزارة التربية السورية', 'ministry', 1);
-
-  const syrianGovernorates = [
-    { name: 'مديرية تربية دمشق', gov: 'دمشق', code: 'KOL-358', complexes: ['مجمع المزة التربوي', 'مجمع الشاغور التربوي'] },
-    { name: 'مديرية تربية ريف دمشق', gov: 'ريف دمشق', code: 'DIR-RDM101', complexes: ['مجمع جرمانا التربوي', 'مجمع قدسيا التربوي'] },
-    { name: 'مديرية تربية حلب', gov: 'حلب', code: 'DIR-HLP102', complexes: ['مجمع حلب المركزي', 'مجمع الباب التربوي'] },
-    {
-      name: 'مديرية تربية حمص',
-      gov: 'حمص',
-      code: 'DIR-HMS103',
-      complexes: [
-        { name: 'مجمع المخرم التربوي', area: 'المخرم', code: 'MKM-410', school: { name: 'مدرسة البطمة الأساسية', address: 'قرية البطمة — المخرم', code: 'SCH-502' } },
-        { name: 'مجمع حمص المدينة التربوي', area: 'حمص', code: 'CMP-HMS201' }
-      ]
-    },
-    { name: 'مديرية تربية حماة', gov: 'حماة', code: 'DIR-HMA104', complexes: ['مجمع حماة المركزي', 'مجمع سلمية التربوي'] },
-    { name: 'مديرية تربية اللاذقية', gov: 'اللاذقية', code: 'DIR-LTK105', complexes: ['مجمع اللاذقية التربوي', 'مجمع جبلة التربوي'] },
-    { name: 'مديرية تربية طرطوس', gov: 'طرطوس', code: 'DIR-TRT106', complexes: ['مجمع طرطوس التربوي', 'مجمع صافيتا التربوي'] },
-    { name: 'مديرية تربية إدلب', gov: 'إدلب', code: 'DIR-IDL107', complexes: ['مجمع إدلب التربوي', 'مجمع أريحا التربوي'] },
-    { name: 'مديرية تربية دير الزور', gov: 'دير الزور', code: 'DIR-DEZ108', complexes: ['مجمع دير الزور التربوي', 'مجمع الميادين التربوي'] },
-    { name: 'مديرية تربية الرقة', gov: 'الرقة', code: 'DIR-RAQ109', complexes: ['مجمع الرقة التربوي', 'مجمع الطبقة التربوي'] },
-    { name: 'مديرية تربية الحسكة', gov: 'الحسكة', code: 'DIR-HSK110', complexes: ['مجمع الحسكة التربوي', 'مجمع القامشلي التربوي'] },
-    { name: 'مديرية تربية درعا', gov: 'درعا', code: 'DIR-DRA111', complexes: ['مجمع درعا التربوي', 'مجمع الصنمين التربوي'] },
-    { name: 'مديرية تربية السويداء', gov: 'السويداء', code: 'DIR-SWA112', complexes: ['مجمع السويداء التربوي', 'مجمع شهبا التربوي'] },
-    { name: 'مديرية تربية القنيطرة', gov: 'القنيطرة', code: 'DIR-QNT113', complexes: ['مجمع القنيطرة التربوي', 'مجمع خان أرنبة التربوي'] }
-  ];
-
-  const defaultDirDepts = JSON.stringify([
-    'قسم التعليم العام والخاص',
-    'قسم التوجيه والاختصاصات',
-    'قسم الشؤون الإدارية والملاك',
-    'قسم الإحصاء والتخطيط والرقابة'
-  ]);
-  const defaultCmpDepts = JSON.stringify([
-    'شعبة الشؤون التعليمية والمدارس',
-    'شعبة المتابعة والتوجيه التربوي',
-    'شعبة الشؤون الإدارية والمستندات'
-  ]);
-
-  const dirCount = db.prepare('SELECT COUNT(*) AS cnt FROM directorates').get().cnt;
-  if (dirCount === 0) {
-    let seededSchoolId = null;
-    for (const g of syrianGovernorates) {
-      const dirRes = db.prepare(
-        'INSERT INTO directorates (name, governorate, departments_json, code) VALUES (?, ?, ?, ?)'
-      ).run(g.name, g.gov, defaultDirDepts, g.code);
-      const dirId = dirRes.lastInsertRowid;
-      insertAccount.run('directorate', g.code, g.name, 'directorate', dirId);
-
-      for (const cItem of g.complexes) {
-        const isObj = typeof cItem === 'object';
-        const cName = isObj ? cItem.name : cItem;
-        const cArea = isObj ? cItem.area : g.gov;
-        const cCode = isObj ? cItem.code : generateUniqueCode('CMP', 'complexes');
-        const cmpRes = db.prepare(
-          'INSERT INTO complexes (directorate_id, name, area, departments_json, code) VALUES (?, ?, ?, ?, ?)'
-        ).run(dirId, cName, cArea, defaultCmpDepts, cCode);
-        const cmpId = cmpRes.lastInsertRowid;
-        insertAccount.run('complex', cCode, cName, 'complex', cmpId);
-
-        if (isObj && cItem.school) {
-          const schRes = db.prepare(
-            'INSERT INTO schools (complex_id, name, address, campus_radius_m, code) VALUES (?, ?, ?, ?, ?)'
-          ).run(cmpId, cItem.school.name, cItem.school.address, 250, cItem.school.code);
-          seededSchoolId = schRes.lastInsertRowid;
-          insertAccount.run('principal', cItem.school.code, cItem.school.name, 'school', seededSchoolId);
-        }
-      }
-    }
-
-    if (seededSchoolId) {
-      const tchRes = db.prepare(`
-        INSERT INTO teachers (school_id, full_name, address, phone, photo_url, subject, class_name, permissions_json, code)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-      `).run(
-        seededSchoolId,
-        'أ. محمد المحمد',
-        'قرية البطمة — المخرم',
-        '0999000111',
-        '',
-        'الرياضيات والعلوم',
-        'الصف السابع — الشعبة الأولى',
-        JSON.stringify({ can_edit_grades: true, can_add_stars: true, can_add_penalties: true }),
-        'CLS-609'
-      );
-      const tchId = tchRes.lastInsertRowid;
-      insertAccount.run('teacher', 'CLS-609', 'أ. محمد المحمد', 'teacher', tchId);
-
-      const todayStr = new Date().toISOString().slice(0, 10);
-      db.prepare(`
-        INSERT INTO teacher_attendance (teacher_id, school_id, att_date, check_in_time, check_out_time, in_campus, status, justification, principal_confirmed)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-      `).run(tchId, seededSchoolId, todayStr, '07:55', '13:30', 1, 'present', '', 1);
-
-      const stdRes = db.prepare(`
-        INSERT INTO students (teacher_id, full_name, parent_name, grade, photo_url, oral_score, written_score, max_score, stars_count, honor_title, penalties_json, student_code, parent_code)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-      `).run(
-        tchId,
-        'سامر المحمد',
-        'أبو سامر المحمد',
-        'السابع / أ',
-        '',
-        46,
-        46,
-        100,
-        3,
-        'متفوق متميز',
-        JSON.stringify([]),
-        'STD-814',
-        'PRT-774'
-      );
-      insertAccount.run('parent', 'PRT-774', 'ولي أمر الطالب سامر المحمد', 'student', stdRes.lastInsertRowid);
-    }
-  }
+    VALUES ('ministry', 'CVH-123', 'وزارة التربية السورية', 'ministry', 1)
+  `).run();
 }
 
-seedInitialData();
+seedMinistryOnly();
 
 function authMiddleware(req, res, next) {
   const authHeader = req.headers.authorization || '';
@@ -769,7 +653,6 @@ app.put('/api/teachers/:id/profile', authMiddleware, (req, res) => {
   res.json({ message: 'تم حفظ بيانات المعلم بنجاح.' });
 });
 
-// الحضور والانصراف ضمن الحرم وتبرير الغياب وتأكيد المدير
 app.get('/api/attendance', authMiddleware, (req, res) => {
   if (req.user.role === 'ministry') {
     const rows = db.prepare(`
@@ -998,4 +881,91 @@ app.post('/api/students', authMiddleware, (req, res) => {
   const info = db.prepare(`
     INSERT INTO students (teacher_id, full_name, parent_name, grade, photo_url, oral_score, written_score, max_score, stars_count, honor_title, penalties_json, student_code, parent_code)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, '', '[]', ?, ?)
-  `).run(teacherId, fullName, parentName, grade, photoUrl,
+  `).run(teacherId, fullName, parentName, grade, photoUrl, oralScore, writtenScore, maxScore, studentCode, parentCode);
+
+  db.prepare(`
+    INSERT OR IGNORE INTO access_accounts (role, access_code, full_name, ref_type, ref_id)
+    VALUES ('parent', ?, ?, 'student', ?)
+  `).run(parentCode, parentName || `ولي أمر ${fullName}`, info.lastInsertRowid);
+
+  res.status(201).json({
+    id: info.lastInsertRowid,
+    student_code: studentCode,
+    parent_code: parentCode,
+    message: `تمت إضافة الطالب (${fullName}) • رمز ولي الأمر: ${parentCode}`
+  });
+});
+
+app.put('/api/students/:id/record', authMiddleware, (req, res) => {
+  const studentId = Number(req.params.id);
+  const student = db.prepare('SELECT * FROM students WHERE id = ?').get(studentId);
+  if (!student) return res.status(404).json({ error: 'الطالب غير موجود.' });
+
+  const teacher = db.prepare('SELECT * FROM teachers WHERE id = ?').get(student.teacher_id);
+  const perms = parsePerms(teacher?.permissions_json);
+
+  const isOwnerTeacher = req.user.role === 'teacher' && Number(req.user.ref_id) === Number(student.teacher_id);
+  const isSchoolPrincipal = req.user.role === 'principal' && Number(req.user.ref_id) === Number(teacher?.school_id);
+
+  if (!isOwnerTeacher && !isSchoolPrincipal) {
+    return res.status(403).json({ error: 'غير مصرح بتعديل ملف هذا الطالب.' });
+  }
+
+  let oralScore = student.oral_score;
+  let writtenScore = student.written_score;
+  if (req.body?.oral_score !== undefined || req.body?.written_score !== undefined) {
+    if (isOwnerTeacher && !perms.can_edit_grades) {
+      return res.status(403).json({ error: 'صلاحية تعديل العلامات غير مفعلة لهذا المعلم من قبل المدير.' });
+    }
+    if (req.body?.oral_score !== undefined) oralScore = Number(req.body.oral_score) || 0;
+    if (req.body?.written_score !== undefined) writtenScore = Number(req.body.written_score) || 0;
+  }
+
+  let starsCount = student.stars_count;
+  if (req.body?.add_star) {
+    if (isOwnerTeacher && !perms.can_add_stars) {
+      return res.status(403).json({ error: 'صلاحية إضافة النجمات غير مفعلة لهذا المعلم.' });
+    }
+    starsCount += Number(req.body.add_star) || 1;
+  } else if (req.body?.stars_count !== undefined && isSchoolPrincipal) {
+    starsCount = Math.max(0, Number(req.body.stars_count) || 0);
+  }
+
+  let honorTitle = student.honor_title;
+  if (req.body?.honor_title !== undefined) {
+    if (!isSchoolPrincipal && !isOwnerTeacher) {
+      return res.status(403).json({ error: 'تسمية الطالب متاحة للمدير أو المعلم المصرح له.' });
+    }
+    honorTitle = String(req.body.honor_title).trim();
+  }
+
+  const penalties = parseJsonArr(student.penalties_json);
+  if (req.body?.penalty_note) {
+    if (isOwnerTeacher && !perms.can_add_penalties) {
+      return res.status(403).json({ error: 'صلاحية إضافة العقوبات غير مفعلة لهذا المعلم.' });
+    }
+    penalties.push({
+      note: String(req.body.penalty_note).trim(),
+      date: new Date().toLocaleDateString('ar-SY', { timeZone: 'Asia/Damascus' })
+    });
+  }
+
+  const photoUrl = req.body?.photo_url !== undefined ? String(req.body.photo_url).trim() : student.photo_url;
+
+  db.prepare(`
+    UPDATE students
+    SET oral_score = ?, written_score = ?, stars_count = ?, honor_title = ?, penalties_json = ?, photo_url = ?
+    WHERE id = ?
+  `).run(oralScore, writtenScore, starsCount, honorTitle, JSON.stringify(penalties), photoUrl, studentId);
+
+  const updated = computeStudentMetrics(db.prepare('SELECT * FROM students WHERE id = ?').get(studentId));
+  res.json({ student: updated, message: `تم تحديث ملف الطالب (${updated.full_name}).` });
+});
+
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Midad server listening on ${PORT}`);
+});
