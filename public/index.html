@@ -25,7 +25,7 @@
     }
     @keyframes floatSoft {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-3px); }
+      50% { transform: translateY(-4px); }
     }
     @keyframes pulseRing {
       0% { box-shadow: 0 0 0 0 rgba(20, 83, 45, 0.35); }
@@ -109,9 +109,8 @@
     }
     .brand-title {
       margin: 0;
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 700;
-      animation: floatSoft 3.5s ease-in-out infinite;
     }
     .top-meta {
       display: flex;
@@ -149,7 +148,6 @@
       background: rgba(255, 255, 255, 0.1);
       padding: 3px 8px;
       border-radius: 6px;
-      transition: transform 0.25s ease, background 0.25s ease;
     }
     .adhan-slot.active-prayer {
       background: #16a34a;
@@ -174,68 +172,11 @@
     .ticker-wrap:hover .ticker-text {
       animation-play-state: paused;
     }
-    .layout {
-      display: flex;
-      gap: 10px;
-      padding: 10px;
-      max-width: 1180px;
+
+    .container {
+      max-width: 960px;
       margin: 0 auto;
-      align-items: flex-start;
-    }
-    .right-rail {
-      width: 220px;
-      flex-shrink: 0;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px;
-      box-shadow: 0 4px 14px rgba(17, 24, 39, 0.05);
-    }
-    .nav-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-    .nav-btn {
-      width: 100%;
-      text-align: right;
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #ffffff;
-      color: var(--text);
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
-    }
-    .nav-btn:hover {
-      transform: translateX(-2px);
-      background: #f0fdf4;
-    }
-    .nav-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
-    .code-box-panel {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-    }
-    .code-card {
-      background: var(--soft);
-      border: 1px solid #bbf7d0;
-      border-radius: 8px;
-      padding: 6px 8px;
-      margin-bottom: 6px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--primary);
-    }
-    .main-col {
-      flex: 1;
-      min-width: 0;
+      padding: 12px;
     }
     .card {
       background: var(--card);
@@ -244,11 +185,6 @@
       padding: 12px;
       margin-bottom: 10px;
       box-shadow: 0 4px 14px rgba(17, 24, 39, 0.04);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
-    }
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(20, 83, 45, 0.08);
     }
     .card h2 {
       margin: 0 0 8px 0;
@@ -273,6 +209,10 @@
       margin-bottom: 8px;
       background: #ffffff;
     }
+    textarea {
+      min-height: 68px;
+      resize: vertical;
+    }
     .btn {
       border: none;
       border-radius: 8px;
@@ -280,9 +220,7 @@
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.2s ease;
     }
-    .btn:active { transform: scale(0.97); }
     .btn-add { background: var(--primary); color: #ffffff; }
     .btn-copy { background: #e5e7eb; color: #111827; }
     .row-item {
@@ -291,23 +229,10 @@
       padding: 8px;
       margin-top: 8px;
       background: #fafafa;
-      transition: background 0.2s ease;
     }
-    .row-item:hover { background: #f3f9f5; }
     .row-title { font-weight: 700; font-size: 0.86rem; }
-    .row-sub { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .row-sub { font-size: 0.75rem; color: var(--muted); margin-top: 2px; white-space: pre-line; }
     .row-actions { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      margin-inline-start: 4px;
-    }
-    .b-ok { background: #dcfce7; color: #166534; }
-    .b-warn { background: #fef08a; color: #713f12; }
-    .b-bad { background: #fecaca; color: #991b1b; }
     .profile-row {
       display: flex;
       align-items: center;
@@ -315,12 +240,31 @@
       margin-top: 6px;
     }
     .avatar-img {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid var(--primary);
       flex-shrink: 0;
+    }
+    .anim-stage {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .anim-slot-box {
+      border: 1px dashed #9ca3af;
+      border-radius: 10px;
+      padding: 8px;
+      background: #f8fafc;
+      text-align: center;
+    }
+    .anim-photo {
+      max-width: 100%;
+      max-height: 170px;
+      border-radius: 8px;
+      animation: floatSoft 3s ease-in-out infinite;
     }
     .media-box {
       max-width: 100%;
@@ -329,9 +273,6 @@
       margin-top: 6px;
       display: block;
     }
-    .anim-photo {
-      animation: floatSoft 3.2s ease-in-out infinite;
-    }
     .adhan-alert-banner {
       display: none;
       background: #14532d;
@@ -339,10 +280,26 @@
       border: 2px solid #4ade80;
       border-radius: 10px;
       padding: 10px 12px;
-      margin: 8px 10px 0;
+      margin: 8px 12px 0;
       font-size: 0.85rem;
       font-weight: 700;
       animation: pulseRing 1.5s infinite;
+    }
+    .char-counter {
+      font-size: 0.74rem;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .parent-msg-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      padding: 7px 9px;
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: #14532d;
+      font-weight: 600;
     }
     .toast {
       position: fixed;
@@ -367,10 +324,6 @@
       color: #374151;
       font-style: normal;
       font-weight: 500;
-    }
-    @media (max-width: 680px) {
-      .layout { flex-direction: column; }
-      .right-rail { width: 100%; }
     }
   </style>
 </head>
@@ -399,7 +352,7 @@
   </div>
 
   <header class="topbar">
-    <h1 class="brand-title" id="activeSchoolHeading">مدرسة البراء بن عازب الإعدادية والثانوية — البطمة</h1>
+    <h1 class="brand-title">مدارس البطمة — حمص — المخرم الفوقاني</h1>
     <div class="top-meta">
       <span class="pill-live" id="dateTimeLive">جاري التحميل...</span>
       <span class="pill-live" id="weatherBatma">طقس البطمة: 16°C صافٍ نسبياً</span>
@@ -413,7 +366,12 @@
       <span id="nextAdhanCountdown" style="margin-inline-start:6px;color:#86efac;">--:--:--</span>
     </div>
     <div class="adhan-times" id="adhanTimesRow"></div>
-    <div style="display:flex;gap:8px;align-items:center;">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+      <select id="adhanMelodySelect" style="width:auto;margin:0;padding:3px 7px;font-size:0.75rem;color:#111827;">
+        <option value="rast">مقام الرست الهادئ</option>
+        <option value="hijaz">مقام الحجاز الخاشع</option>
+        <option value="saba">نغمة الصبا الناعمة</option>
+      </select>
       <label style="display:inline-flex;align-items:center;gap:4px;margin:0;color:#fff;cursor:pointer;">
         <input type="checkbox" id="adhanAutoCheck" checked style="width:auto;margin:0;" /> أذان في وقته
       </label>
@@ -423,7 +381,7 @@
 
   <div class="ticker-wrap">
     <span class="ticker-text" id="schoolTicker">
-      شريط إعلانات مدارس البطمة (حمص — المخرم الفوقاني): مدرسة البراء بن عازب الإعدادية والثانوية ومدرسة نبع العلم الابتدائية.
+      شريط إعلانات مدارس البطمة (حمص — المخرم الفوقاني): مرحباً بكم في الصفحة الرئيسية.
     </span>
   </div>
 
@@ -432,39 +390,46 @@
     <button class="btn btn-copy" style="margin-inline-start:10px;" onclick="stopAdhanAudio()">إيقاف</button>
   </div>
 
-  <div class="layout">
-    <aside class="right-rail">
-      <div class="nav-stack" id="navStack"></div>
-      <div class="code-box-panel">
-        <div class="code-card" id="principalCodeBox" style="display:none;">
-          <span id="railPrincipalCode"></span>
+  <main class="container">
+    <div id="homeView">
+      <div class="card">
+        <h2>الدخول بالرمز المولّد</h2>
+        <label>أدخل رمز الدخول الخاص بك (مدير، معلم، صديق مدرسة، ولي أمر)</label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <input type="text" id="roleCodeInput" placeholder="أدخل الرمز هنا" style="margin:0;flex:1;min-width:190px;" />
+          <button class="btn btn-add" type="button" id="enterByCodeBtn">دخول</button>
         </div>
-        <button class="btn btn-copy" type="button" id="copyCodeBtn" style="display:none;" onclick="copyPrincipalCode()">نسخ الرمز</button>
       </div>
-    </aside>
 
-    <main class="main-col">
-      <div id="appRoot"></div>
-      <footer class="home-footer" id="homeFooter">محمد المحيميد</footer>
-    </main>
-  </div>
+      <div class="card">
+        <h2>الإعلانات وأماكن الصور المتحركة</h2>
+        <div class="anim-stage" id="animSlotsContainer"></div>
+        <div id="homeAnnouncementsList"></div>
+      </div>
+
+      <div class="card">
+        <h2>دخول المصمم</h2>
+        <label>اسم المستخدم</label>
+        <input type="text" id="designerUserInput" placeholder="اسم المستخدم" />
+        <label>كلمة السر</label>
+        <input type="password" id="designerPassInput" placeholder="كلمة السر" />
+        <button class="btn btn-add" type="button" id="designerLoginBtn">دخول صفحة المصمم</button>
+      </div>
+
+      <footer class="home-footer">محمد المحيميد</footer>
+    </div>
+
+    <div id="workspaceView" style="display:none;"></div>
+  </main>
 
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "batma_private_designer_v4";
+    const STORAGE_KEY = "batma_role_codes_v7";
     const LOCATION_TEXT = "حمص — المخرم الفوقاني — قرية البطمة";
-    const SCHOOL_COORDS = { lat: 34.815, lng: 37.095 };
-
-    const urlParams = new URLSearchParams(window.location.search);
-    const isDesignerSession =
-      urlParams.get("designer") === "1" ||
-      localStorage.getItem("batma_is_designer") === "1" ||
-      ["localhost", "127.0.0.1"].includes(window.location.hostname);
-
-    if (urlParams.get("designer") === "1") {
-      try { localStorage.setItem("batma_is_designer", "1"); } catch {}
-    }
+    const DESIGNER_USER = "mohamad 682";
+    const DESIGNER_PASS = "Aa66821561";
+    const PARENT_TO_TEACHER_LIMIT = 40;
 
     const PRAYER_SCHEDULE = [
       { id: "fajr", name: "الفجر", time: "05:18:00" },
@@ -475,81 +440,37 @@
     ];
 
     const initialState = {
-      activeTab: isDesignerSession ? "designer" : "principal",
-      selectedSchoolId: "sch_bara",
       weatherBatma: "طقس البطمة: 16°C صافٍ نسبياً — رياح خفيفة",
       adhanAuto: true,
+      adhanMelody: "rast",
       lastTriggeredPrayerKey: "",
       designerPhoto: "",
-      schools: [
-        {
-          id: "sch_bara",
-          name: "مدرسة البراء بن عازب الإعدادية والثانوية",
-          address: LOCATION_TEXT,
-          principalName: "مدير البراء بن عازب",
-          principalCode: "BRAAH-48291",
-          principalPhoto: ""
-        },
-        {
-          id: "sch_naba",
-          name: "مدرسة نبع العلم الابتدائية",
-          address: LOCATION_TEXT,
-          principalName: "مدير نبع العلم",
-          principalCode: "NABAA-73914",
-          principalPhoto: ""
-        }
-      ],
-      teachers: [
-        { id: "t1", schoolId: "sch_bara", name: "أ. سامر المحمود", className: "الصف التاسع", photo: "" },
-        { id: "t2", schoolId: "sch_naba", name: "أ. رنا العلي", className: "الصف الرابع الابتدائي", photo: "" }
-      ],
-      schoolFriends: [
-        { id: "f1", schoolId: "sch_bara", name: "صديق مدرسة البراء", roleNote: "دعم الأنشطة المدرسية", photo: "" },
-        { id: "f2", schoolId: "sch_naba", name: "صديق مدرسة نبع العلم", roleNote: "متابعة المبادرات الطلابية", photo: "" }
-      ],
-      classes: [
-        { id: "c1", schoolId: "sch_bara", grade: "الصف التاسع", teacherName: "أ. سامر المحمود" },
-        { id: "c2", schoolId: "sch_naba", grade: "الصف الرابع الابتدائي", teacherName: "أ. رنا العلي" }
-      ],
-      sections: [
-        { id: "s1", classId: "c1", sectionName: "الشعبة الأولى" },
-        { id: "s2", classId: "c2", sectionName: "الشعبة الأولى" }
-      ],
+      animPhotos: ["", ""],
+      schools: [],
+      friends: [],
+      teachers: [],
+      classes: [],
+      sections: [],
+      students: [],
       announcements: [
         {
           id: "a1",
-          title: "انتظام الدوام المدرسي في البطمة",
-          body: "يرجى الالتزام بالمواعيد المحددة وتأكيد الحضور والغياب اليومي.",
+          title: "إعلان مدارس البطمة",
+          body: "انتظام الدوام المدرسي في قرية البطمة — حمص — المخرم الفوقاني.",
           mediaSrc: "",
           mediaType: "none"
-        }
-      ],
-      purchases: [
-        { id: "p1", item: "دفاتر وسجلات صفية", amount: "25" }
-      ],
-      donations: [
-        { id: "d1", donor: "أهالي قرية البطمة", amount: "مساهمة مدرسية" }
-      ],
-      teacherAttendance: [],
-      students: [
-        {
-          id: "st1",
-          schoolId: "sch_bara",
-          className: "الصف التاسع",
-          sectionName: "الشعبة الأولى",
-          name: "منيار أحمد",
-          guardianCode: "GRD40-88219",
-          photo: "",
-          grades: "الرياضيات: 19/20 | العلوم: 18/20",
-          rewards: "تفوق شهري في المشاركة",
-          attendanceSummary: "حضور: 18 | غياب: 1",
-          penalties: "لا توجد عقوبات"
         }
       ]
     };
 
     let state = loadState();
+    let currentSession = null;
     let audioCtx = null;
+
+    function todayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
 
     function loadState() {
       try {
@@ -572,10 +493,8 @@
       }).catch(() => {});
     }
 
-    function generateFiveFiveCode(seedName) {
-      const cleanLetters = String(seedName || "")
-        .replace(/[^A-Za-z\u0600-\u06FF]/g, "")
-        .toUpperCase();
+    function generateFiveFiveCode(seed) {
+      const clean = String(seed || "").replace(/[^A-Za-z\u0600-\u06FF]/g, "").toUpperCase();
       const mapAr = {
         "ا": "A", "أ": "A", "إ": "A", "آ": "A", "ب": "B", "ت": "T", "ث": "S",
         "ج": "J", "ح": "H", "خ": "K", "د": "D", "ذ": "Z", "ر": "R", "ز": "Z",
@@ -583,15 +502,14 @@
         "غ": "G", "ف": "F", "ق": "Q", "ك": "K", "ل": "L", "م": "M", "ن": "N",
         "ه": "H", "و": "W", "ي": "Y", "ى": "Y", "ة": "H"
       };
-      let latin = "";
-      for (const ch of cleanLetters) {
-        if (/[A-Z]/.test(ch)) latin += ch;
-        else if (mapAr[ch]) latin += mapAr[ch];
+      let lat = "";
+      for (const ch of clean) {
+        if (/[A-Z]/.test(ch)) lat += ch;
+        else if (mapAr[ch]) lat += mapAr[ch];
       }
-      const fallback = "MHRMK";
-      const letters5 = (latin + fallback).slice(0, 5);
-      const num5 = String(Math.floor(10000 + Math.random() * 90000));
-      return `${letters5}-${num5}`;
+      const letters5 = (lat + "BATMA").slice(0, 5);
+      const nums5 = String(Math.floor(10000 + Math.random() * 90000));
+      return `${letters5}-${nums5}`;
     }
 
     function toast(msg) {
@@ -605,7 +523,7 @@
     function copyText(txt) {
       if (!txt) return;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(() => toast("تم النسخ")).catch(() => fallbackCopy(txt));
+        navigator.clipboard.writeText(txt).then(() => toast("تم نسخ الرمز")).catch(() => fallbackCopy(txt));
       } else {
         fallbackCopy(txt);
       }
@@ -618,7 +536,7 @@
       ta.select();
       document.execCommand("copy");
       document.body.removeChild(ta);
-      toast("تم النسخ");
+      toast("تم نسخ الرمز");
     }
 
     function esc(v) {
@@ -644,29 +562,65 @@
       reader.readAsDataURL(f);
     }
 
+    function stopAdhanAudio() {
+      const banner = document.getElementById("adhanBanner");
+      if (banner) banner.style.display = "none";
+      if (audioCtx && audioCtx.state === "running") {
+        audioCtx.suspend().catch(() => {});
+      }
+    }
+
     function playAdhanTone(prayerName) {
+      stopAdhanAudio();
       try {
         const Ctx = window.AudioContext || window.webkitAudioContext;
         if (!Ctx) return;
         if (!audioCtx) audioCtx = new Ctx();
         if (audioCtx.state === "suspended") audioCtx.resume();
-        const notes = [392.0, 440.0, 523.25, 587.33, 523.25, 440.0, 392.0];
-        let t = audioCtx.currentTime;
-        notes.forEach((freq) => {
+
+        const scales = {
+          rast:  [261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 493.88, 523.25, 440.00, 392.00, 349.23, 329.63, 293.66, 261.63],
+          hijaz: [293.66, 311.13, 392.00, 440.00, 466.16, 523.25, 587.33, 523.25, 440.00, 392.00, 311.13, 293.66],
+          saba:  [293.66, 329.63, 349.23, 370.00, 440.00, 493.88, 523.25, 440.00, 370.00, 349.23, 329.63, 293.66]
+        };
+        const notes = scales[state.adhanMelody] || scales.rast;
+        let t = audioCtx.currentTime + 0.05;
+
+        notes.forEach((freq, idx) => {
           const osc = audioCtx.createOscillator();
+          const sub = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
+          const subGain = audioCtx.createGain();
+
+          const dur = idx === notes.length - 1 ? 1.35 : 0.72;
           osc.type = "sine";
-          osc.frequency.setValueAtTime(freq, t);
-          gain.gain.setValueAtTime(0.001, t);
-          gain.gain.exponentialRampToValueAtTime(0.12, t + 0.08);
-          gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.75);
+          osc.frequency.setValueAtTime(freq * 0.992, t);
+          osc.frequency.linearRampToValueAtTime(freq, t + 0.14);
+
+          sub.type = "triangle";
+          sub.frequency.setValueAtTime(freq * 2, t);
+
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.linearRampToValueAtTime(0.14, t + 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+
+          subGain.gain.setValueAtTime(0.0001, t);
+          subGain.gain.linearRampToValueAtTime(0.025, t + 0.12);
+          subGain.gain.exponentialRampToValueAtTime(0.0002, t + dur);
+
           osc.connect(gain);
+          sub.connect(subGain);
           gain.connect(audioCtx.destination);
+          subGain.connect(audioCtx.destination);
+
           osc.start(t);
-          osc.stop(t + 0.78);
-          t += 0.8;
+          sub.start(t);
+          osc.stop(t + dur + 0.03);
+          sub.stop(t + dur + 0.03);
+          t += dur + 0.08;
         });
       } catch {}
+
       const banner = document.getElementById("adhanBanner");
       const bText = document.getElementById("adhanBannerText");
       if (banner && bText) {
@@ -674,14 +628,6 @@
         banner.style.display = "block";
       }
       toast(`حان وقت أذان ${prayerName}`);
-    }
-
-    function stopAdhanAudio() {
-      const banner = document.getElementById("adhanBanner");
-      if (banner) banner.style.display = "none";
-      if (audioCtx && audioCtx.state === "running") {
-        audioCtx.suspend().catch(() => {});
-      }
     }
 
     function parseTimeToSec(hms) {
@@ -748,186 +694,195 @@
       }
     }
 
-    function currentSchool() {
-      return state.schools.find((s) => s.id === state.selectedSchoolId) || state.schools[0];
-    }
-
-    function getVisibleNavItems() {
-      const items = [];
-      if (isDesignerSession) {
-        items.push({ id: "designer", label: "المصمم" });
+    function getTodayParentToTeacherMsg(student) {
+      if (!student || !student.parentDailyMsg || student.parentDailyMsg.date !== todayKey()) {
+        return "";
       }
-      items.push(
-        { id: "principal", label: "المدير" },
-        { id: "teacher", label: "المعلم" },
-        { id: "classes_sections", label: "الصفوف والشعب" },
-        { id: "friends", label: "أصدقاء المدرسة" },
-        { id: "guardian", label: "ولي الأمر" }
-      );
-      return items;
+      return String(student.parentDailyMsg.text || "").slice(0, PARENT_TO_TEACHER_LIMIT);
     }
 
-    function copyPrincipalCode() {
-      const sc = currentSchool();
-      copyText(sc.principalCode);
-    }
-
-    function renderRailAndHeader() {
-      const sc = currentSchool();
-      const heading = document.getElementById("activeSchoolHeading");
-      if (heading) heading.textContent = `${sc.name} — البطمة`;
+    function renderHomeView() {
+      document.getElementById("homeView").style.display = "block";
+      document.getElementById("workspaceView").style.display = "none";
 
       const wEl = document.getElementById("weatherBatma");
       if (wEl) wEl.textContent = state.weatherBatma;
 
       const tickerEl = document.getElementById("schoolTicker");
       if (tickerEl) {
-        const latestAnn = state.announcements[0] ? `${state.announcements[0].title}: ${state.announcements[0].body}` : "";
-        tickerEl.textContent = `البطمة (${LOCATION_TEXT}) — ${sc.name} — المدير: ${sc.principalName} — ${latestAnn}`;
+        const last = state.announcements[0] ? `${state.announcements[0].title}: ${state.announcements[0].body}` : "";
+        tickerEl.textContent = `${LOCATION_TEXT} — ${last}`;
       }
 
-      const items = getVisibleNavItems();
-      if (!items.some((i) => i.id === state.activeTab)) {
-        state.activeTab = items[0].id;
-      }
-
-      const nav = document.getElementById("navStack");
-      nav.innerHTML = "";
-      items.forEach((r) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "nav-btn" + (state.activeTab === r.id ? " active" : "");
-        btn.textContent = r.label;
-        btn.onclick = () => {
-          state.activeTab = r.id;
-          saveState();
-          renderApp();
-        };
-        nav.appendChild(btn);
-      });
-
-      const pBox = document.getElementById("principalCodeBox");
-      const pCodeSpan = document.getElementById("railPrincipalCode");
-      const copyBtn = document.getElementById("copyCodeBtn");
-      if (isDesignerSession) {
-        pBox.style.display = "block";
-        pCodeSpan.textContent = sc.principalCode;
-        copyBtn.style.display = "inline-block";
-      } else {
-        pBox.style.display = "none";
-        copyBtn.style.display = "none";
-      }
-
-      const footer = document.getElementById("homeFooter");
-      if (footer) {
-        footer.style.display = (isDesignerSession && state.activeTab === "designer") ? "block" : "none";
-      }
-    }
-
-    function renderApp() {
-      renderRailAndHeader();
-      const root = document.getElementById("appRoot");
-      root.innerHTML = "";
-
-      root.appendChild(renderSchoolSwitcherAndWeatherCard());
-
-      if (state.activeTab === "designer" && isDesignerSession) {
-        root.appendChild(renderDesignerCard());
-        root.appendChild(renderAnnouncementsCard());
-      } else if (state.activeTab === "principal") {
-        root.appendChild(renderPrincipalDashboardCard());
-        root.appendChild(renderTeacherAttendanceCard());
-        root.appendChild(renderAnnouncementsCard());
-        root.appendChild(renderPurchasesCard());
-        root.appendChild(renderDonationsCard());
-        root.appendChild(renderStudentsCard(true));
-      } else if (state.activeTab === "teacher") {
-        root.appendChild(renderTeacherAttendanceCard());
-        root.appendChild(renderStudentsCard(false));
-      } else if (state.activeTab === "classes_sections") {
-        root.appendChild(renderClassesAndSectionsCard());
-      } else if (state.activeTab === "friends") {
-        root.appendChild(renderSchoolFriendsCard());
-      } else if (state.activeTab === "guardian") {
-        root.appendChild(renderGuardianViewCard());
-      }
-    }
-
-    function renderSchoolSwitcherAndWeatherCard() {
-      const card = document.createElement("div");
-      card.className = "card";
-      const opts = state.schools.map((s) => `<option value="${s.id}" ${s.id === state.selectedSchoolId ? "selected" : ""}>${esc(s.name)}</option>`).join("");
-      card.innerHTML = `
-        <h2>المدرسة النشطة — ${esc(LOCATION_TEXT)}</h2>
-        <label>اختر المدرسة</label>
-        <select id="schoolPick">${opts}</select>
-        ${isDesignerSession ? `
-          <label>تحديث طقس البطمة</label>
-          <div style="display:flex;gap:6px;">
-            <input type="text" id="weatherInput" value="${esc(state.weatherBatma)}" style="margin:0;" />
-            <button class="btn btn-add" type="button" id="saveWeatherBtn">حفظ</button>
+      const animBox = document.getElementById("animSlotsContainer");
+      animBox.innerHTML = [0, 1].map((idx) => {
+        const src = state.animPhotos[idx];
+        return `
+          <div class="anim-slot-box">
+            <div class="row-sub">مكان صورة متحركة ${idx + 1}</div>
+            ${src ? `<img class="anim-photo" src="${src}" alt="صورة متحركة ${idx + 1}" />` : `<div class="row-sub">بانتظار إضافة صورة من المصمم</div>`}
           </div>
-        ` : `<div class="row-sub">${esc(state.weatherBatma)}</div>`}
-      `;
-      card.querySelector("#schoolPick").onchange = (e) => {
-        state.selectedSchoolId = e.target.value;
-        saveState();
-        renderApp();
-      };
-      const wBtn = card.querySelector("#saveWeatherBtn");
-      if (wBtn) {
-        wBtn.onclick = () => {
-          const val = card.querySelector("#weatherInput").value.trim();
-          if (val) {
-            state.weatherBatma = val;
-            saveState();
-            renderRailAndHeader();
-            toast("تم تحديث طقس البطمة");
-          }
-        };
-      }
-      return card;
+        `;
+      }).join("");
+
+      const annList = document.getElementById("homeAnnouncementsList");
+      annList.innerHTML = state.announcements.map((a) => `
+        <div class="row-item">
+          <div class="row-title">${esc(a.title)}</div>
+          <div class="row-sub">${esc(a.body)}</div>
+          ${a.mediaType === "video" && a.mediaSrc ? `<video class="media-box" controls src="${a.mediaSrc}"></video>` : ""}
+          ${a.mediaType === "image" && a.mediaSrc ? `<img class="media-box anim-photo" src="${a.mediaSrc}" alt="${esc(a.title)}" />` : ""}
+        </div>
+      `).join("");
     }
 
-    function renderDesignerCard() {
+    function findSessionByCode(rawCode) {
+      const code = String(rawCode || "").trim().toUpperCase();
+      if (!code) return null;
+
+      const sc = state.schools.find((s) => String(s.schoolCode || "").toUpperCase() === code);
+      if (sc) return { role: "school_code", id: sc.id };
+
+      const pr = state.schools.find((s) => String(s.principalCode || "").toUpperCase() === code);
+      if (pr) return { role: "principal", id: pr.id };
+
+      const fr = state.friends.find((f) => String(f.code || "").toUpperCase() === code);
+      if (fr) return { role: "friend", id: fr.id };
+
+      const tc = state.teachers.find((t) => String(t.code || "").toUpperCase() === code);
+      if (tc) return { role: "teacher", id: tc.id };
+
+      const st = state.students.find((x) => String(x.guardianCode || "").toUpperCase() === code);
+      if (st) return { role: "guardian", id: st.id };
+
+      return null;
+    }
+
+    function renderWorkspace() {
+      if (!currentSession) {
+        renderHomeView();
+        return;
+      }
+      document.getElementById("homeView").style.display = "none";
+      const ws = document.getElementById("workspaceView");
+      ws.style.display = "block";
+      ws.innerHTML = "";
+
+      const topCard = document.createElement("div");
+      topCard.className = "card";
+      topCard.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong>العودة إلى الصفحة الرئيسية</strong>
+          <button class="btn btn-copy" type="button" id="backHomeBtn">الرئيسية</button>
+        </div>
+      `;
+      topCard.querySelector("#backHomeBtn").onclick = () => {
+        currentSession = null;
+        renderHomeView();
+      };
+      ws.appendChild(topCard);
+
+      if (currentSession.role === "designer") {
+        ws.appendChild(renderDesignerPanel());
+        ws.appendChild(renderAnnouncementsManagerPanel());
+      } else if (currentSession.role === "principal") {
+        const sc = state.schools.find((s) => s.id === currentSession.id);
+        if (sc) ws.appendChild(renderPrincipalPanel(sc));
+      } else if (currentSession.role === "teacher") {
+        const tc = state.teachers.find((t) => t.id === currentSession.id);
+        if (tc) ws.appendChild(renderTeacherPanel(tc));
+      } else if (currentSession.role === "friend") {
+        const fr = state.friends.find((f) => f.id === currentSession.id);
+        if (fr) ws.appendChild(renderFriendPanel(fr));
+      } else if (currentSession.role === "guardian") {
+        const st = state.students.find((x) => x.id === currentSession.id);
+        if (st) ws.appendChild(renderGuardianPanel(st));
+      } else if (currentSession.role === "school_code") {
+        const sc = state.schools.find((s) => s.id === currentSession.id);
+        if (sc) ws.appendChild(renderSchoolInfoPanel(sc));
+      }
+    }
+
+    function renderDesignerPanel() {
       const card = document.createElement("div");
       card.className = "card";
       card.innerHTML = `
-        <h2>صفحة المصمم — صورة المصمم وتسمية المدير (رمز: 5 حروف - 5 أرقام)</h2>
+        <h2>المصمم — تسمية المدارس وتسمية المدير لكل مدرسة وتسمية أصدقاء المدرسة</h2>
+
         <div class="profile-row">
           ${state.designerPhoto ? `<img class="avatar-img" src="${state.designerPhoto}" alt="المصمم" />` : ""}
           <div>
             <div class="row-title">المصمم — محمد المحيميد</div>
-            <div class="row-sub">صورة ملف المصمم من الاستديو أو الكاميرا</div>
+            <div class="row-sub">صورة ملف المصمم والصور المتحركة للصفحة الرئيسية</div>
           </div>
         </div>
         <label style="margin-top:6px;">صورة المصمم</label>
         <input type="file" id="dsnPhotoInput" accept="image/*" capture="environment" />
         <button class="btn btn-copy" type="button" id="saveDsnPhotoBtn">حفظ صورة المصمم</button>
 
-        <hr style="margin:10px 0;border:0;border-top:1px solid var(--border);" />
-
-        <label>المدرسة</label>
-        <select id="dsnSchoolSelect">
-          ${state.schools.map((s) => `<option value="${s.id}" ${s.id === state.selectedSchoolId ? "selected" : ""}>${esc(s.name)}</option>`).join("")}
+        <label style="margin-top:8px;">صورة متحركة للصفحة الرئيسية (المكان 1 أو 2)</label>
+        <select id="animSlotPick">
+          <option value="0">المكان الأول</option>
+          <option value="1">المكان الثاني</option>
         </select>
-        <label>تسمية المدير</label>
-        <input type="text" id="dsnPrincipalName" placeholder="اكتب اسم المدير" />
+        <input type="file" id="animPhotoInput" accept="image/*" capture="environment" />
+        <button class="btn btn-copy" type="button" id="saveAnimPhotoBtn">حفظ الصورة المتحركة</button>
+
+        <label style="margin-top:8px;">طقس البطمة</label>
+        <div style="display:flex;gap:6px;">
+          <input type="text" id="weatherInput" value="${esc(state.weatherBatma)}" style="margin:0;" />
+          <button class="btn btn-add" type="button" id="saveWeatherBtn">حفظ</button>
+        </div>
+
+        <hr style="margin:12px 0;border:0;border-top:1px solid var(--border);" />
+
+        <h2>1) تسمية مدرسة وتوليد رمز لها وتسمية مديرها وتوليد رمز للمدير</h2>
+        <label>اسم المدرسة</label>
+        <input type="text" id="newSchoolName" placeholder="اسم المدرسة" />
+        <label>صورة المدرسة (من الاستديو أو الكاميرا)</label>
+        <input type="file" id="newSchoolPhoto" accept="image/*" capture="environment" />
+        <label>اسم مدير المدرسة</label>
+        <input type="text" id="newPrincipalName" placeholder="اسم المدير" />
         <label>صورة المدير (من الاستديو أو الكاميرا)</label>
-        <input type="file" id="dsnPrincipalPhoto" accept="image/*" capture="environment" />
-        <button class="btn btn-add" type="button" id="savePrincipalBtn">تسمية المدير وتوليد الرمز</button>
+        <input type="file" id="newPrincipalPhoto" accept="image/*" capture="environment" />
+        <button class="btn btn-add" type="button" id="createSchoolBtn">تسمية المدرسة والمدير وتوليد الرموز</button>
 
         ${state.schools.map((s) => `
           <div class="row-item">
             <div class="profile-row">
               ${s.principalPhoto ? `<img class="avatar-img" src="${s.principalPhoto}" alt="${esc(s.principalName)}" />` : ""}
               <div>
-                <div class="row-title">${esc(s.name)} — المدير: ${esc(s.principalName)}</div>
-                <div class="row-sub">الرمز: ${esc(s.principalCode)}</div>
+                <div class="row-title">المدرسة: ${esc(s.name)} — المدير: ${esc(s.principalName)}</div>
+                <div class="row-sub">رمز دخول المدرسة: <strong>${esc(s.schoolCode)}</strong> | رمز دخول المدير: <strong>${esc(s.principalCode)}</strong></div>
               </div>
             </div>
             <div class="row-actions">
-              <button class="btn btn-copy" type="button" onclick="copyText('${jsEsc(s.principalCode)}')">نسخ الرمز</button>
+              <button class="btn btn-copy" type="button" onclick="copyText('${jsEsc(s.principalCode)}')">نسخ رمز المدير</button>
+              <button class="btn btn-copy" type="button" onclick="copyText('${jsEsc(s.schoolCode)}')">نسخ رمز المدرسة</button>
+            </div>
+          </div>
+        `).join("")}
+
+        <hr style="margin:12px 0;border:0;border-top:1px solid var(--border);" />
+
+        <h2>2) تسمية صديق المدرسة وتوليد رمز دخول له</h2>
+        <label>اسم صديق المدرسة</label>
+        <input type="text" id="newFriendName" placeholder="اسم صديق المدرسة" />
+        <label>صورة صديق المدرسة (من الاستديو أو الكاميرا)</label>
+        <input type="file" id="newFriendPhoto" accept="image/*" capture="environment" />
+        <button class="btn btn-add" type="button" id="createFriendBtn">تسمية صديق المدرسة وتوليد رمز الدخول</button>
+
+        ${state.friends.map((f) => `
+          <div class="row-item">
+            <div class="profile-row">
+              ${f.photo ? `<img class="avatar-img" src="${f.photo}" alt="${esc(f.name)}" />` : ""}
+              <div>
+                <div class="row-title">صديق المدرسة: ${esc(f.name)}</div>
+                <div class="row-sub">رمز الدخول: <strong>${esc(f.code)}</strong></div>
+              </div>
+            </div>
+            <div class="row-actions">
+              <button class="btn btn-copy" type="button" onclick="copyText('${jsEsc(f.code)}')">نسخ رمز الدخول</button>
             </div>
           </div>
         `).join("")}
@@ -935,323 +890,92 @@
 
       card.querySelector("#saveDsnPhotoBtn").onclick = () => {
         readMedia(card.querySelector("#dsnPhotoInput"), (src) => {
-          if (!src) return toast("اختر صورة للمصمم");
+          if (!src) return toast("اختر صورة");
           state.designerPhoto = src;
           saveState();
-          renderApp();
+          renderWorkspace();
           toast("تم حفظ صورة المصمم");
         });
       };
 
-      card.querySelector("#savePrincipalBtn").onclick = () => {
-        const sid = card.querySelector("#dsnSchoolSelect").value;
-        const pName = card.querySelector("#dsnPrincipalName").value.trim();
-        if (!pName) return toast("أدخل اسم المدير");
-        const sc = state.schools.find((x) => x.id === sid);
-        if (!sc) return;
-        readMedia(card.querySelector("#dsnPrincipalPhoto"), (src) => {
-          sc.principalName = pName;
-          sc.principalCode = generateFiveFiveCode(pName);
-          if (src) sc.principalPhoto = src;
-          state.selectedSchoolId = sid;
+      card.querySelector("#saveAnimPhotoBtn").onclick = () => {
+        const slotIdx = Number(card.querySelector("#animSlotPick").value || 0);
+        readMedia(card.querySelector("#animPhotoInput"), (src) => {
+          if (!src) return toast("اختر صورة متحركة");
+          state.animPhotos[slotIdx] = src;
           saveState();
-          renderApp();
-          toast("تمت تسمية المدير وتوليد الرمز");
+          toast("تم حفظ الصورة المتحركة");
         });
       };
 
-      return card;
-    }
-
-    function renderPrincipalDashboardCard() {
-      const sc = currentSchool();
-      const card = document.createElement("div");
-      card.className = "card";
-      card.innerHTML = `
-        <h2>المدير (${esc(sc.principalName)}) — ملف المدير وتسمية المعلمين</h2>
-        <div class="profile-row">
-          ${sc.principalPhoto ? `<img class="avatar-img" src="${sc.principalPhoto}" alt="${esc(sc.principalName)}" />` : ""}
-          <div>
-            <div class="row-title">${esc(sc.principalName)}</div>
-            <div class="row-sub">${esc(sc.name)}</div>
-          </div>
-        </div>
-        <label style="margin-top:6px;">تحديث صورة المدير</label>
-        <input type="file" id="prnOwnPhoto" accept="image/*" capture="environment" />
-        <button class="btn btn-copy" type="button" id="savePrnOwnPhotoBtn">حفظ صورة المدير</button>
-
-        <hr style="margin:10px 0;border:0;border-top:1px solid var(--border);" />
-
-        <label>اسم المعلم</label>
-        <input type="text" id="prnTeacherName" placeholder="اسم المعلم" />
-        <label>الصف المسؤول عنه المعلم</label>
-        <input type="text" id="prnTeacherClass" placeholder="مثال: الصف السابع" />
-        <label>صورة المعلم (من الاستديو أو الكاميرا)</label>
-        <input type="file" id="prnTeacherPhoto" accept="image/*" capture="environment" />
-        <button class="btn btn-add" type="button" id="addTeacherBtn">تسمية المعلم</button>
-
-        ${state.teachers.filter((t) => t.schoolId === sc.id).map((t) => `
-          <div class="row-item">
-            <div class="profile-row">
-              ${t.photo ? `<img class="avatar-img" src="${t.photo}" alt="${esc(t.name)}" />` : ""}
-              <div>
-                <div class="row-title">${esc(t.name)} — مسؤول الصف: ${esc(t.className)}</div>
-              </div>
-            </div>
-            <div class="row-actions">
-              <button class="btn btn-copy" type="button" onclick="copyText('${jsEsc(t.name + " - " + t.className)}')">نسخ</button>
-            </div>
-          </div>
-        `).join("")}
-      `;
-
-      card.querySelector("#savePrnOwnPhotoBtn").onclick = () => {
-        readMedia(card.querySelector("#prnOwnPhoto"), (src) => {
-          if (!src) return toast("اختر صورة للمدير");
-          sc.principalPhoto = src;
+      card.querySelector("#saveWeatherBtn").onclick = () => {
+        const val = card.querySelector("#weatherInput").value.trim();
+        if (val) {
+          state.weatherBatma = val;
           saveState();
-          renderApp();
-          toast("تم حفظ صورة المدير");
-        });
-      };
-
-      card.querySelector("#addTeacherBtn").onclick = () => {
-        const name = card.querySelector("#prnTeacherName").value.trim();
-        const className = card.querySelector("#prnTeacherClass").value.trim() || "صف عام";
-        if (!name) return toast("أدخل اسم المعلم");
-        readMedia(card.querySelector("#prnTeacherPhoto"), (src) => {
-          state.teachers.unshift({
-            id: "t_" + Date.now(),
-            schoolId: sc.id,
-            name,
-            className,
-            photo: src
-          });
-          saveState();
-          renderApp();
-          toast("تمت تسمية المعلم");
-        });
-      };
-
-      return card;
-    }
-
-    function renderSchoolFriendsCard() {
-      const sc = currentSchool();
-      const card = document.createElement("div");
-      card.className = "card";
-      card.innerHTML = `
-        <h2>أصدقاء المدرسة — ${esc(sc.name)}</h2>
-        <label>اسم صديق المدرسة</label>
-        <input type="text" id="frNameInput" placeholder="اسم صديق المدرسة" />
-        <label>ملاحظة أو مساهمة</label>
-        <input type="text" id="frNoteInput" placeholder="دعم أو مبادرة" />
-        <label>صورة صديق المدرسة (من الاستديو أو الكاميرا)</label>
-        <input type="file" id="frPhotoInput" accept="image/*" capture="environment" />
-        <button class="btn btn-add" type="button" id="addFrBtn">إضافة صديق مدرسة</button>
-
-        ${state.schoolFriends.filter((f) => f.schoolId === sc.id).map((f) => `
-          <div class="row-item">
-            <div class="profile-row">
-              ${f.photo ? `<img class="avatar-img" src="${f.photo}" alt="${esc(f.name)}" />` : ""}
-              <div>
-                <div class="row-title">${esc(f.name)}</div>
-                <div class="row-sub">${esc(f.roleNote)}</div>
-              </div>
-            </div>
-            <div class="row-actions">
-              <button class="btn btn-copy" type="button" onclick="copyText('${jsEsc(f.name + " - " + f.roleNote)}')">نسخ</button>
-            </div>
-          </div>
-        `).join("")}
-      `;
-
-      card.querySelector("#addFrBtn").onclick = () => {
-        const name = card.querySelector("#frNameInput").value.trim();
-        const roleNote = card.querySelector("#frNoteInput").value.trim() || "صديق مدرسة";
-        if (!name) return toast("أدخل اسم صديق المدرسة");
-        readMedia(card.querySelector("#frPhotoInput"), (src) => {
-          state.schoolFriends.unshift({
-            id: "f_" + Date.now(),
-            schoolId: sc.id,
-            name,
-            roleNote,
-            photo: src
-          });
-          saveState();
-          renderApp();
-          toast("تمت إضافة صديق المدرسة");
-        });
-      };
-
-      return card;
-    }
-
-    function renderClassesAndSectionsCard() {
-      const sc = currentSchool();
-      const scClasses = state.classes.filter((c) => c.schoolId === sc.id);
-      const card = document.createElement("div");
-      card.className = "card";
-      card.innerHTML = `
-        <h2>الصفوف والشعب — ${esc(sc.name)}</h2>
-        <label>اسم الصف</label>
-        <input type="text" id="newClassName" placeholder="مثال: الصف الثامن" />
-        <label>المعلم مسؤول الصف</label>
-        <input type="text" id="newClassTeacher" placeholder="اسم المعلم مسؤول الصف" />
-        <button class="btn btn-add" type="button" id="addClassBtn">إضافة صف</button>
-
-        <hr style="margin:10px 0;border:0;border-top:1px solid var(--border);" />
-
-        <label>اختر الصف لإضافة شعبة</label>
-        <select id="secParentClass">
-          ${scClasses.map((c) => `<option value="${c.id}">${esc(c.grade)}</option>`).join("")}
-        </select>
-        <label>اسم الشعبة</label>
-        <input type="text" id="newSectionName" placeholder="مثال: الشعبة الثانية" />
-        <button class="btn btn-add" type="button" id="addSectionBtn">إضافة شعبة</button>
-
-        ${scClasses.map((c) => {
-          const secs = state.sections.filter((s) => s.classId === c.id);
-          return `
-            <div class="row-item">
-              <div class="row-title">صف: ${esc(c.grade)} — مسؤول الصف: ${esc(c.teacherName)}</div>
-              <div class="row-sub">الشعب: ${secs.length ? secs.map((x) => esc(x.sectionName)).join(" ، ") : "لا توجد شعب بعد"}</div>
-              <div class="row-actions">
-                <button class="btn btn-copy" type="button" onclick="copyText('${jsEsc(c.grade + " - " + c.teacherName)}')">نسخ</button>
-              </div>
-            </div>
-          `;
-        }).join("")}
-      `;
-      card.querySelector("#addClassBtn").onclick = () => {
-        const grade = card.querySelector("#newClassName").value.trim();
-        const teacherName = card.querySelector("#newClassTeacher").value.trim() || "معلم الصف";
-        if (!grade) return toast("أدخل اسم الصف");
-        state.classes.unshift({
-          id: "c_" + Date.now(),
-          schoolId: sc.id,
-          grade,
-          teacherName
-        });
-        saveState();
-        renderApp();
-        toast("تمت إضافة الصف");
-      };
-      card.querySelector("#addSectionBtn").onclick = () => {
-        const classId = card.querySelector("#secParentClass").value;
-        const sectionName = card.querySelector("#newSectionName").value.trim();
-        if (!classId || !sectionName) return toast("اختر الصف وأدخل الشعبة");
-        state.sections.unshift({
-          id: "s_" + Date.now(),
-          classId,
-          sectionName
-        });
-        saveState();
-        renderApp();
-        toast("تمت إضافة الشعبة");
-      };
-      return card;
-    }
-
-    function renderTeacherAttendanceCard() {
-      const sc = currentSchool();
-      const card = document.createElement("div");
-      card.className = "card";
-      card.innerHTML = `
-        <h2>حضور المعلمين على الخريطة وتأكيد المدير</h2>
-        <div class="row-sub">موقع المدرسة: ${SCHOOL_COORDS.lat}, ${SCHOOL_COORDS.lng} (${esc(LOCATION_TEXT)})</div>
-        <label>اسم المعلم</label>
-        <input type="text" id="attTeacherName" placeholder="اسم المعلم" />
-        <label>حالة التسجيل</label>
-        <select id="attStatusChoice">
-          <option value="حضور">تسجيل حضور على الخريطة</option>
-          <option value="انصراف">تسجيل خروج (انصراف)</option>
-          <option value="غياب مبرر">غياب مبرر</option>
-          <option value="غياب غير مبرر">غياب غير مبرر</option>
-        </select>
-        <button class="btn btn-add" type="button" id="markAttBtn">تسجيل الموقع والوقت</button>
-
-        ${state.teacherAttendance.map((rec, idx) => {
-          const badgeCls = rec.status.includes("غير مبرر") ? "b-bad" : (rec.status.includes("مبرر") ? "b-warn" : "b-ok");
-          return `
-            <div class="row-item">
-              <div class="row-title">${esc(rec.teacherName)} <span class="badge ${badgeCls}">${esc(rec.status)}</span></div>
-              <div class="row-sub">الوقت: ${esc(rec.time)} | الخريطة: ${esc(rec.mapPoint)} | المدير: ${rec.confirmedByPrincipal ? "مؤكد من المدير" : "بانتظار تأكيد المدير"}</div>
-              <div class="row-actions">
-                ${!rec.confirmedByPrincipal ? `<button class="btn btn-add" type="button" onclick="confirmAttendance(${idx})">تأكيد المدير</button>` : ""}
-                <button class="btn btn-copy" type="button" onclick="copyText('${jsEsc(rec.teacherName + " - " + rec.status + " - " + rec.time)}')">نسخ</button>
-              </div>
-            </div>
-          `;
-        }).join("")}
-      `;
-
-      card.querySelector("#markAttBtn").onclick = () => {
-        const teacherName = card.querySelector("#attTeacherName").value.trim() || "معلم";
-        const status = card.querySelector("#attStatusChoice").value;
-        const time = new Date().toTimeString().split(" ")[0];
-        const saveRec = (coordsStr) => {
-          state.teacherAttendance.unshift({
-            id: "att_" + Date.now(),
-            schoolId: sc.id,
-            teacherName,
-            status,
-            time,
-            mapPoint: coordsStr,
-            confirmedByPrincipal: false
-          });
-          saveState();
-          renderApp();
-          toast("تم تسجيل الحضور/الحالة");
-        };
-        if (navigator.geolocation) {
-          navigator.geolocation.getCurrentPosition(
-            (pos) => saveRec(`${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)}`),
-            () => saveRec(`${SCHOOL_COORDS.lat}, ${SCHOOL_COORDS.lng}`)
-          );
-        } else {
-          saveRec(`${SCHOOL_COORDS.lat}, ${SCHOOL_COORDS.lng}`);
+          toast("تم تحديث الطقس");
         }
       };
+
+      card.querySelector("#createSchoolBtn").onclick = () => {
+        const sName = card.querySelector("#newSchoolName").value.trim();
+        const pName = card.querySelector("#newPrincipalName").value.trim();
+        if (!sName || !pName) return toast("أدخل اسم المدرسة واسم المدير");
+        readMedia(card.querySelector("#newSchoolPhoto"), (sPhoto) => {
+          readMedia(card.querySelector("#newPrincipalPhoto"), (pPhoto) => {
+            state.schools.unshift({
+              id: "sch_" + Date.now(),
+              name: sName,
+              schoolPhoto: sPhoto,
+              schoolCode: generateFiveFiveCode(sName),
+              principalName: pName,
+              principalPhoto: pPhoto,
+              principalCode: generateFiveFiveCode(pName)
+            });
+            saveState();
+            renderWorkspace();
+            toast("تمت تسمية المدرسة والمدير وتوليد الرموز");
+          });
+        });
+      };
+
+      card.querySelector("#createFriendBtn").onclick = () => {
+        const fName = card.querySelector("#newFriendName").value.trim();
+        if (!fName) return toast("أدخل اسم صديق المدرسة");
+        readMedia(card.querySelector("#newFriendPhoto"), (fPhoto) => {
+          state.friends.unshift({
+            id: "fr_" + Date.now(),
+            name: fName,
+            photo: fPhoto,
+            code: generateFiveFiveCode(fName)
+          });
+          saveState();
+          renderWorkspace();
+          toast("تمت تسمية صديق المدرسة وتوليد الرمز");
+        });
+      };
+
       return card;
     }
 
-    function confirmAttendance(idx) {
-      state.teacherAttendance[idx].confirmedByPrincipal = true;
-      saveState();
-      renderApp();
-      toast("أكد المدير رفع السجل");
-    }
-
-    function renderAnnouncementsCard() {
+    function renderAnnouncementsManagerPanel() {
       const card = document.createElement("div");
       card.className = "card";
       card.innerHTML = `
-        <h2>الإعلانات (صور متحركة ومقاطع فيديو من الاستديو أو الكاميرا)</h2>
+        <h2>إضافة إعلان للصفحة الرئيسية</h2>
         <label>عنوان الإعلان</label>
-        <input type="text" id="annTitle" placeholder="عنوان الإعلان" />
+        <input type="text" id="annTitleInp" placeholder="عنوان الإعلان" />
         <label>نص الإعلان</label>
-        <input type="text" id="annBody" placeholder="تفاصيل الإعلان" />
-        <label>صورة متحركة أو مقطع فيديو</label>
-        <input type="file" id="annMedia" accept="image/*,video/*" capture="environment" />
+        <input type="text" id="annBodyInp" placeholder="نص الإعلان" />
+        <label>صورة متحركة أو فيديو من الاستديو أو الكاميرا</label>
+        <input type="file" id="annMediaInp" accept="image/*,video/*" capture="environment" />
         <button class="btn btn-add" type="button" id="addAnnBtn">نشر الإعلان</button>
-        ${state.announcements.map((a) => `
-          <div class="row-item">
-            <div class="row-title">${esc(a.title)}</div>
-            <div class="row-sub">${esc(a.body)}</div>
-            ${a.mediaType === "video" && a.mediaSrc ? `<video class="media-box" controls src="${a.mediaSrc}"></video>` : ""}
-            ${a.mediaType === "image" && a.mediaSrc ? `<img class="media-box anim-photo" src="${a.mediaSrc}" alt="${esc(a.title)}" />` : ""}
-            <div class="row-actions">
-              <button class="btn btn-copy" type="button" onclick="copyText('${jsEsc(a.title + " - " + a.body)}')">نسخ</button>
-            </div>
-          </div>
-        `).join("")}
       `;
       card.querySelector("#addAnnBtn").onclick = () => {
-        const title = card.querySelector("#annTitle").value.trim();
-        const body = card.querySelector("#annBody").value.trim() || title;
+        const title = card.querySelector("#annTitleInp").value.trim();
+        const body = card.querySelector("#annBodyInp").value.trim() || title;
         if (!title) return toast("أدخل عنوان الإعلان");
-        readMedia(card.querySelector("#annMedia"), (src, mType) => {
+        readMedia(card.querySelector("#annMediaInp"), (src, mType) => {
           state.announcements.unshift({
             id: "ann_" + Date.now(),
             title,
@@ -1260,181 +984,294 @@
             mediaType: mType
           });
           saveState();
-          renderApp();
+          renderWorkspace();
           toast("تم نشر الإعلان");
         });
       };
       return card;
     }
 
-    function renderPurchasesCard() {
+    function renderPrincipalPanel(sc) {
+      const myTeachers = state.teachers.filter((t) => t.schoolId === sc.id);
+      const myClasses = state.classes.filter((c) => c.schoolId === sc.id);
       const card = document.createElement("div");
       card.className = "card";
       card.innerHTML = `
-        <h2>قسم المشتريات</h2>
-        <label>المادة</label>
-        <input type="text" id="purItem" placeholder="اسم المادة" />
-        <label>الكمية أو القيمة</label>
-        <input type="text" id="purAmt" placeholder="الكمية" />
-        <button class="btn btn-add" type="button" id="addPurBtn">إضافة للمشتريات</button>
-        ${state.purchases.map((p) => `
-          <div class="row-item">
-            <div class="row-title">${esc(p.item)} — ${esc(p.amount)}</div>
-            <div class="row-actions">
-              <button class="btn btn-copy" type="button" onclick="copyText('${jsEsc(p.item + " - " + p.amount)}')">نسخ</button>
-            </div>
+        <h2>المدير: ${esc(sc.principalName)} — ${esc(sc.name)}</h2>
+        <div class="profile-row">
+          ${sc.principalPhoto ? `<img class="avatar-img" src="${sc.principalPhoto}" alt="${esc(sc.principalName)}" />` : ""}
+          <div>
+            <div class="row-title">${esc(sc.principalName)}</div>
+            <div class="row-sub">المدرسة: ${esc(sc.name)}</div>
           </div>
-        `).join("")}
-      `;
-      card.querySelector("#addPurBtn").onclick = () => {
-        const item = card.querySelector("#purItem").value.trim();
-        const amount = card.querySelector("#purAmt").value.trim() || "1";
-        if (!item) return toast("أدخل اسم المادة");
-        state.purchases.unshift({ id: "p_" + Date.now(), item, amount });
-        saveState();
-        renderApp();
-        toast("تمت إضافة البند");
-      };
-      return card;
-    }
+        </div>
 
-    function renderDonationsCard() {
-      const card = document.createElement("div");
-      card.className = "card";
-      card.innerHTML = `
-        <h2>قسم التبرعات</h2>
-        <label>اسم المتبرع</label>
-        <input type="text" id="donName" placeholder="اسم المتبرع" />
-        <label>قيمة أو نوع التبرع</label>
-        <input type="text" id="donAmt" placeholder="التبرع" />
-        <button class="btn btn-add" type="button" id="addDonBtn">تسجيل تبرع</button>
-        ${state.donations.map((d) => `
-          <div class="row-item">
-            <div class="row-title">${esc(d.donor)} — ${esc(d.amount)}</div>
-            <div class="row-actions">
-              <button class="btn btn-copy" type="button" onclick="copyText('${jsEsc(d.donor + " - " + d.amount)}')">نسخ</button>
-            </div>
-          </div>
-        `).join("")}
-      `;
-      card.querySelector("#addDonBtn").onclick = () => {
-        const donor = card.querySelector("#donName").value.trim() || "متبرع";
-        const amount = card.querySelector("#donAmt").value.trim();
-        if (!amount) return toast("أدخل التبرع");
-        state.donations.unshift({ id: "d_" + Date.now(), donor, amount });
-        saveState();
-        renderApp();
-        toast("تم تسجيل التبرع");
-      };
-      return card;
-    }
+        <hr style="margin:10px 0;border:0;border-top:1px solid var(--border);" />
 
-    function renderStudentsCard(fullPrincipalView) {
-      const sc = currentSchool();
-      const card = document.createElement("div");
-      card.className = "card";
-      card.innerHTML = `
-        <h2>ملف الطالب (الاسم، الصورة، الدرجات، المكافآت، الحضور، الغياب، العقوبات)</h2>
-        <label>اسم الطالب</label>
-        <input type="text" id="stName" placeholder="اسم الطالب" />
-        <label>الصف والشعبة</label>
-        <input type="text" id="stClassSec" placeholder="مثال: الصف التاسع — الشعبة الأولى" />
-        <label>صورة الطالب في ملفه (من الاستديو أو الكاميرا)</label>
-        <input type="file" id="stPhoto" accept="image/*" capture="environment" />
-        <label>الدرجات</label>
-        <input type="text" id="stGrades" placeholder="درجات الطالب" />
-        <label>المكافآت</label>
-        <input type="text" id="stRewards" placeholder="مكافأة الطالب" />
-        <label>الحضور والغياب</label>
-        <input type="text" id="stAttAbs" placeholder="حضور / غياب" />
-        <label>العقوبات</label>
-        <input type="text" id="stPenalties" placeholder="عقوبات الطالب" />
-        <button class="btn btn-add" type="button" id="addStBtn">حفظ الطالب وتوليد رمز لولي الأمر</button>
-
-        ${state.students.filter((x) => fullPrincipalView || x.schoolId === sc.id).map((s) => `
+        <h2>تسمية معلم وتوليد رمز دخول له</h2>
+        <label>اسم المعلم</label>
+        <input type="text" id="prnAddTeacherName" placeholder="اسم المعلم" />
+        <label>صورة المعلم (من الاستديو أو الكاميرا)</label>
+        <input type="file" id="prnAddTeacherPhoto" accept="image/*" capture="environment" />
+        <button class="btn btn-add" type="button" id="prnAddTeacherBtn">تسمية المعلم وتوليد رمز الدخول</button>
+        ${myTeachers.map((t) => `
           <div class="row-item">
             <div class="profile-row">
-              ${s.photo ? `<img class="avatar-img" src="${s.photo}" alt="${esc(s.name)}" />` : ""}
+              ${t.photo ? `<img class="avatar-img" src="${t.photo}" alt="${esc(t.name)}" />` : ""}
               <div>
-                <div class="row-title">${esc(s.name)} — ${esc(s.className)} (${esc(s.sectionName)})</div>
-                <div class="row-sub">رمز ولي الأمر: ${esc(s.guardianCode)}</div>
+                <div class="row-title">المعلم: ${esc(t.name)}</div>
+                <div class="row-sub">رمز الدخول: <strong>${esc(t.code)}</strong></div>
               </div>
             </div>
-            <div class="row-sub">الدرجات: ${esc(s.grades)}</div>
-            <div class="row-sub">المكافآت: ${esc(s.rewards)} | ${esc(s.attendanceSummary)}</div>
-            <div class="row-sub">العقوبات: ${esc(s.penalties)}</div>
             <div class="row-actions">
-              <button class="btn btn-copy" type="button" onclick="copyText('${jsEsc(s.guardianCode)}')">نسخ رمز ولي الأمر</button>
+              <button class="btn btn-copy" type="button" onclick="copyText('${jsEsc(t.code)}')">نسخ رمز المعلم</button>
             </div>
           </div>
         `).join("")}
-      `;
-      card.querySelector("#addStBtn").onclick = () => {
-        const name = card.querySelector("#stName").value.trim();
-        if (!name) return toast("أدخل اسم الطالب");
-        const cs = card.querySelector("#stClassSec").value.trim() || "الصف — الشعبة";
-        const parts = cs.split("—");
-        const grades = card.querySelector("#stGrades").value.trim() || "غير مسجلة";
-        const rewards = card.querySelector("#stRewards").value.trim() || "لا يوجد";
-        const attAbs = card.querySelector("#stAttAbs").value.trim() || "حضور: 1 | غياب: 0";
-        const penalties = card.querySelector("#stPenalties").value.trim() || "لا يوجد";
 
-        readMedia(card.querySelector("#stPhoto"), (src) => {
-          state.students.unshift({
-            id: "st_" + Date.now(),
+        <hr style="margin:10px 0;border:0;border-top:1px solid var(--border);" />
+
+        <h2>تسمية صف وشعبة</h2>
+        <label>اسم الصف</label>
+        <input type="text" id="prnAddClassName" placeholder="مثال: الصف السابع" />
+        <label>اسم الشعبة</label>
+        <input type="text" id="prnAddSectionName" placeholder="مثال: الشعبة الأولى" />
+        <button class="btn btn-add" type="button" id="prnAddClassBtn">إضافة الصف والشعبة</button>
+        ${myClasses.map((c) => {
+          const secs = state.sections.filter((s) => s.classId === c.id);
+          return `
+            <div class="row-item">
+              <div class="row-title">الصف: ${esc(c.grade)}</div>
+              <div class="row-sub">الشعب: ${secs.map((x) => esc(x.name)).join(" ، ") || "الشعبة الأولى"}</div>
+            </div>
+          `;
+        }).join("")}
+      `;
+
+      card.querySelector("#prnAddTeacherBtn").onclick = () => {
+        const tName = card.querySelector("#prnAddTeacherName").value.trim();
+        if (!tName) return toast("أدخل اسم المعلم");
+        readMedia(card.querySelector("#prnAddTeacherPhoto"), (tPhoto) => {
+          state.teachers.unshift({
+            id: "t_" + Date.now(),
             schoolId: sc.id,
-            className: (parts[0] || cs).trim(),
-            sectionName: (parts[1] || "الشعبة الأولى").trim(),
-            name,
-            guardianCode: generateFiveFiveCode(name),
-            photo: src,
-            grades,
-            rewards,
-            attendanceSummary: attAbs,
-            penalties
+            name: tName,
+            photo: tPhoto,
+            code: generateFiveFiveCode(tName)
           });
           saveState();
-          renderApp();
-          toast("تم حفظ الطالب");
+          renderWorkspace();
+          toast("تمت تسمية المعلم وتوليد رمز دخوله");
         });
       };
+
+      card.querySelector("#prnAddClassBtn").onclick = () => {
+        const grade = card.querySelector("#prnAddClassName").value.trim();
+        const secName = card.querySelector("#prnAddSectionName").value.trim() || "الشعبة الأولى";
+        if (!grade) return toast("أدخل اسم الصف");
+        const cid = "c_" + Date.now();
+        state.classes.unshift({ id: cid, schoolId: sc.id, grade });
+        state.sections.unshift({ id: "s_" + Date.now(), classId: cid, name: secName });
+        saveState();
+        renderWorkspace();
+        toast("تمت إضافة الصف والشعبة");
+      };
+
       return card;
     }
 
-    function renderGuardianViewCard() {
+    function renderTeacherPanel(tc) {
+      const sc = state.schools.find((s) => s.id === tc.schoolId);
+      const myClasses = state.classes.filter((c) => c.schoolId === tc.schoolId);
+      const myStudents = state.students.filter((x) => x.teacherId === tc.id);
       const card = document.createElement("div");
       card.className = "card";
       card.innerHTML = `
-        <h2>ولي الأمر — عرض بيانات الابن فقط برمزه</h2>
-        <label>رمز ولي الأمر</label>
-        <input type="text" id="gCodeInput" placeholder="مثال: GRD40-88219" />
-        <button class="btn btn-add" type="button" id="gFindBtn">عرض ملف الابن</button>
-        <div id="gResultBox"></div>
-      `;
-      card.querySelector("#gFindBtn").onclick = () => {
-        const gc = card.querySelector("#gCodeInput").value.trim().toUpperCase();
-        const found = state.students.find((x) => String(x.guardianCode || "").toUpperCase() === gc);
-        const box = card.querySelector("#gResultBox");
-        if (!found) {
-          box.innerHTML = `<div class="row-item"><div class="row-title" style="color:#991b1b;">الرمز غير مطابق</div></div>`;
-          return;
-        }
-        box.innerHTML = `
-          <div class="row-item">
-            <div class="profile-row">
-              ${found.photo ? `<img class="avatar-img" src="${found.photo}" alt="${esc(found.name)}" />` : ""}
-              <div>
-                <div class="row-title">${esc(found.name)} — ${esc(found.className)} (${esc(found.sectionName)})</div>
+        <h2>المعلم: ${esc(tc.name)} ${sc ? `— ${esc(sc.name)}` : ""}</h2>
+        <div class="profile-row">
+          ${tc.photo ? `<img class="avatar-img" src="${tc.photo}" alt="${esc(tc.name)}" />` : ""}
+          <div>
+            <div class="row-title">${esc(tc.name)}</div>
+            <div class="row-sub">الكتابة مفتوحة للمعلم بلا حد أحرف، ويرى رسالة ولي الأمر اليومية (حتى 40 حرفاً)</div>
+          </div>
+        </div>
+
+        <hr style="margin:10px 0;border:0;border-top:1px solid var(--border);" />
+
+        <label>اسم الطالب</label>
+        <input type="text" id="tchStudentName" placeholder="اسم الطالب" />
+        <label>الصف</label>
+        <select id="tchStudentClass">
+          ${myClasses.length ? myClasses.map((c) => `<option value="${esc(c.grade)}">${esc(c.grade)}</option>`).join("") : `<option value="صف عام">صف عام</option>`}
+        </select>
+        <label>صورة الطالب (من الاستديو أو الكاميرا)</label>
+        <input type="file" id="tchStudentPhoto" accept="image/*" capture="environment" />
+        <label>الدرجات (حروف مفتوحة للمعلم)</label>
+        <textarea id="tchStudentGrades" placeholder="اكتب درجات الطالب أو ملاحظاته بحرية"></textarea>
+        <label>المكافآت (حروف مفتوحة للمعلم)</label>
+        <textarea id="tchStudentRewards" placeholder="اكتب مكافآت الطالب بحرية"></textarea>
+        <label>الحضور والغياب (حروف مفتوحة للمعلم)</label>
+        <textarea id="tchStudentAtt" placeholder="اكتب سجل الحضور والغياب بحرية"></textarea>
+        <label>العقوبات (حروف مفتوحة للمعلم)</label>
+        <textarea id="tchStudentPen" placeholder="اكتب العقوبات أو التنبيهات بحرية"></textarea>
+        <button class="btn btn-add" type="button" id="tchAddStudentBtn">تسمية الطالب وتوليد رمز ولي الأمر</button>
+
+        ${myStudents.map((s) => {
+          const parentMsg = getTodayParentToTeacherMsg(s);
+          return `
+            <div class="row-item">
+              <div class="profile-row">
+                ${s.photo ? `<img class="avatar-img" src="${s.photo}" alt="${esc(s.name)}" />` : ""}
+                <div>
+                  <div class="row-title">الطالب: ${esc(s.name)} — ${esc(s.className)}</div>
+                  <div class="row-sub">رمز ولي الأمر: <strong>${esc(s.guardianCode)}</strong></div>
+                </div>
+              </div>
+              <div class="row-sub">الدرجات: ${esc(s.grades)}</div>
+              <div class="row-sub">المكافآت: ${esc(s.rewards)}</div>
+              <div class="row-sub">الحضور والغياب: ${esc(s.attendanceSummary)}</div>
+              <div class="row-sub">العقوبات: ${esc(s.penalties)}</div>
+              <div class="parent-msg-box">
+                رسالة ولي الأمر اليوم (${parentMsg.length}/${PARENT_TO_TEACHER_LIMIT} حرف): ${parentMsg ? esc(parentMsg) : "لم يرسل ولي الأمر رسالة اليوم بعد"}
+              </div>
+              <div class="row-actions">
+                <button class="btn btn-copy" type="button" onclick="copyText('${jsEsc(s.guardianCode)}')">نسخ رمز ولي الأمر</button>
               </div>
             </div>
-            <div class="row-sub">الدرجات: ${esc(found.grades)}</div>
-            <div class="row-sub">المكافآت: ${esc(found.rewards)}</div>
-            <div class="row-sub">${esc(found.attendanceSummary)}</div>
-            <div class="row-sub">العقوبات: ${esc(found.penalties)}</div>
-          </div>
-        `;
+          `;
+        }).join("")}
+      `;
+
+      card.querySelector("#tchAddStudentBtn").onclick = () => {
+        const sName = card.querySelector("#tchStudentName").value.trim();
+        if (!sName) return toast("أدخل اسم الطالب");
+        const className = card.querySelector("#tchStudentClass").value;
+        const grades = card.querySelector("#tchStudentGrades").value.trim() || "غير مسجلة";
+        const rewards = card.querySelector("#tchStudentRewards").value.trim() || "لا يوجد";
+        const attendanceSummary = card.querySelector("#tchStudentAtt").value.trim() || "حضور: 1 | غياب: 0";
+        const penalties = card.querySelector("#tchStudentPen").value.trim() || "لا يوجد";
+
+        readMedia(card.querySelector("#tchStudentPhoto"), (sPhoto) => {
+          state.students.unshift({
+            id: "st_" + Date.now(),
+            teacherId: tc.id,
+            schoolId: tc.schoolId,
+            name: sName,
+            className,
+            photo: sPhoto,
+            grades,
+            rewards,
+            attendanceSummary,
+            penalties,
+            guardianCode: generateFiveFiveCode(sName),
+            parentDailyMsg: null
+          });
+          saveState();
+          renderWorkspace();
+          toast("تمت تسمية الطالب وتوليد رمز ولي الأمر");
+        });
       };
+
       return card;
+    }
+
+    function renderFriendPanel(fr) {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <h2>صديق المدرسة: ${esc(fr.name)}</h2>
+        <div class="profile-row">
+          ${fr.photo ? `<img class="avatar-img" src="${fr.photo}" alt="${esc(fr.name)}" />` : ""}
+          <div>
+            <div class="row-title">${esc(fr.name)}</div>
+            <div class="row-sub">${esc(LOCATION_TEXT)}</div>
+          </div>
+        </div>
+      `;
+      return card;
+    }
+
+    function renderGuardianPanel(st) {
+      const parentMsg = getTodayParentToTeacherMsg(st);
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <h2>ملف الطالب — ولي الأمر</h2>
+        <div class="profile-row">
+          ${st.photo ? `<img class="avatar-img" src="${st.photo}" alt="${esc(st.name)}" />` : ""}
+          <div>
+            <div class="row-title">${esc(st.name)} — ${esc(st.className)}</div>
+            <div class="row-sub">الدرجات: ${esc(st.grades)}</div>
+            <div class="row-sub">المكافآت: ${esc(st.rewards)}</div>
+            <div class="row-sub">الحضور والغياب: ${esc(st.attendanceSummary)}</div>
+            <div class="row-sub">العقوبات: ${esc(st.penalties)}</div>
+          </div>
+        </div>
+
+        <hr style="margin:10px 0;border:0;border-top:1px solid var(--border);" />
+
+        <label>إرسال رسالة إلى المعلم اليوم (بحد أقصى ${PARENT_TO_TEACHER_LIMIT} حرفاً في اليوم)</label>
+        <input type="text" id="parentMsgInput" maxlength="${PARENT_TO_TEACHER_LIMIT}" value="${esc(parentMsg)}" placeholder="اكتب رسالتك للمعلم (حتى 40 حرفاً)" />
+        <div class="char-counter" id="parentMsgCounter">${parentMsg.length} / ${PARENT_TO_TEACHER_LIMIT} حرف</div>
+        <button class="btn btn-add" type="button" id="sendParentMsgBtn">إرسال للمعلم</button>
+      `;
+
+      const msgInp = card.querySelector("#parentMsgInput");
+      const msgCnt = card.querySelector("#parentMsgCounter");
+      msgInp.oninput = () => {
+        msgCnt.textContent = `${msgInp.value.length} / ${PARENT_TO_TEACHER_LIMIT} حرف`;
+      };
+
+      card.querySelector("#sendParentMsgBtn").onclick = () => {
+        const cleanText = String(msgInp.value || "").trim().slice(0, PARENT_TO_TEACHER_LIMIT);
+        if (!cleanText) return toast("اكتب رسالة للمعلم أولاً");
+        st.parentDailyMsg = { date: todayKey(), text: cleanText };
+        saveState();
+        renderWorkspace();
+        toast(`تم إرسال الرسالة للمعلم (${cleanText.length}/${PARENT_TO_TEACHER_LIMIT} حرف)`);
+      };
+
+      return card;
+    }
+
+    function renderSchoolInfoPanel(sc) {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <h2>المدرسة: ${esc(sc.name)}</h2>
+        <div class="row-sub">المدير: ${esc(sc.principalName)}</div>
+      `;
+      return card;
+    }
+
+    document.getElementById("enterByCodeBtn").onclick = () => {
+      const raw = document.getElementById("roleCodeInput").value;
+      const found = findSessionByCode(raw);
+      if (!found) return toast("الرمز غير مطابق");
+      currentSession = found;
+      renderWorkspace();
+    };
+
+    document.getElementById("designerLoginBtn").onclick = () => {
+      const u = document.getElementById("designerUserInput").value.trim();
+      const p = document.getElementById("designerPassInput").value;
+      if (u === DESIGNER_USER && p === DESIGNER_PASS) {
+        currentSession = { role: "designer", id: "designer" };
+        renderWorkspace();
+        toast("تم دخول المصمم");
+      } else {
+        toast("اسم المستخدم أو كلمة السر غير صحيحة");
+      }
+    };
+
+    const adhanMelodyEl = document.getElementById("adhanMelodySelect");
+    if (adhanMelodyEl) {
+      adhanMelodyEl.value = state.adhanMelody || "rast";
+      adhanMelodyEl.onchange = (e) => {
+        state.adhanMelody = e.target.value;
+        saveState();
+        toast("تم اختيار نغمة الأذان");
+      };
     }
 
     const adhanAutoEl = document.getElementById("adhanAutoCheck");
@@ -1460,13 +1297,13 @@
         }
         const srvEl = document.getElementById("srvStatus");
         if (srvEl) srvEl.textContent = "متصل بالخادم";
-        renderApp();
+        renderHomeView();
         tickClockAndAdhan();
       })
       .catch(() => {
         const srvEl = document.getElementById("srvStatus");
         if (srvEl) srvEl.textContent = "حفظ محلي";
-        renderApp();
+        renderHomeView();
         tickClockAndAdhan();
       });
 
