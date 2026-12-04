@@ -14,8 +14,6 @@
       --text: #111827;
       --muted: #4b5563;
       --border: #d1d5db;
-      --danger: #991b1b;
-      --warn: #92400e;
     }
     * { box-sizing: border-box; }
     body {
@@ -287,7 +285,6 @@
     .btn:active { transform: scale(0.97); }
     .btn-add { background: var(--primary); color: #ffffff; }
     .btn-copy { background: #e5e7eb; color: #111827; }
-    .btn-del { background: #fee2e2; color: var(--danger); }
     .row-item {
       border: 1px solid var(--border);
       border-radius: 9px;
@@ -455,7 +452,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "batma_private_designer_v3";
+    const STORAGE_KEY = "batma_private_designer_v4";
     const LOCATION_TEXT = "حمص — المخرم الفوقاني — قرية البطمة";
     const SCHOOL_COORDS = { lat: 34.815, lng: 37.095 };
 
@@ -1003,7 +1000,6 @@
             </div>
             <div class="row-actions">
               <button class="btn btn-copy" type="button" onclick="copyText('${jsEsc(t.name + " - " + t.className)}')">نسخ</button>
-              <button class="btn btn-del" type="button" onclick="removeEntry('teachers', '${t.id}')">حذف</button>
             </div>
           </div>
         `).join("")}
@@ -1065,7 +1061,6 @@
             </div>
             <div class="row-actions">
               <button class="btn btn-copy" type="button" onclick="copyText('${jsEsc(f.name + " - " + f.roleNote)}')">نسخ</button>
-              <button class="btn btn-del" type="button" onclick="removeEntry('schoolFriends', '${f.id}')">حذف</button>
             </div>
           </div>
         `).join("")}
@@ -1123,7 +1118,6 @@
               <div class="row-sub">الشعب: ${secs.length ? secs.map((x) => esc(x.sectionName)).join(" ، ") : "لا توجد شعب بعد"}</div>
               <div class="row-actions">
                 <button class="btn btn-copy" type="button" onclick="copyText('${jsEsc(c.grade + " - " + c.teacherName)}')">نسخ</button>
-                <button class="btn btn-del" type="button" onclick="removeEntry('classes', '${c.id}')">حذف</button>
               </div>
             </div>
           `;
@@ -1186,7 +1180,6 @@
               <div class="row-actions">
                 ${!rec.confirmedByPrincipal ? `<button class="btn btn-add" type="button" onclick="confirmAttendance(${idx})">تأكيد المدير</button>` : ""}
                 <button class="btn btn-copy" type="button" onclick="copyText('${jsEsc(rec.teacherName + " - " + rec.status + " - " + rec.time)}')">نسخ</button>
-                <button class="btn btn-del" type="button" onclick="removeAtt(${idx})">حذف</button>
               </div>
             </div>
           `;
@@ -1230,13 +1223,6 @@
       toast("أكد المدير رفع السجل");
     }
 
-    function removeAtt(idx) {
-      state.teacherAttendance.splice(idx, 1);
-      saveState();
-      renderApp();
-      toast("تم الحذف");
-    }
-
     function renderAnnouncementsCard() {
       const card = document.createElement("div");
       card.className = "card";
@@ -1249,7 +1235,7 @@
         <label>صورة متحركة أو مقطع فيديو</label>
         <input type="file" id="annMedia" accept="image/*,video/*" capture="environment" />
         <button class="btn btn-add" type="button" id="addAnnBtn">نشر الإعلان</button>
-        ${state.announcements.map((a, idx) => `
+        ${state.announcements.map((a) => `
           <div class="row-item">
             <div class="row-title">${esc(a.title)}</div>
             <div class="row-sub">${esc(a.body)}</div>
@@ -1257,7 +1243,6 @@
             ${a.mediaType === "image" && a.mediaSrc ? `<img class="media-box anim-photo" src="${a.mediaSrc}" alt="${esc(a.title)}" />` : ""}
             <div class="row-actions">
               <button class="btn btn-copy" type="button" onclick="copyText('${jsEsc(a.title + " - " + a.body)}')">نسخ</button>
-              <button class="btn btn-del" type="button" onclick="removeAnn(${idx})">حذف</button>
             </div>
           </div>
         `).join("")}
@@ -1282,13 +1267,6 @@
       return card;
     }
 
-    function removeAnn(idx) {
-      state.announcements.splice(idx, 1);
-      saveState();
-      renderApp();
-      toast("تم حذف الإعلان");
-    }
-
     function renderPurchasesCard() {
       const card = document.createElement("div");
       card.className = "card";
@@ -1299,12 +1277,11 @@
         <label>الكمية أو القيمة</label>
         <input type="text" id="purAmt" placeholder="الكمية" />
         <button class="btn btn-add" type="button" id="addPurBtn">إضافة للمشتريات</button>
-        ${state.purchases.map((p, idx) => `
+        ${state.purchases.map((p) => `
           <div class="row-item">
             <div class="row-title">${esc(p.item)} — ${esc(p.amount)}</div>
             <div class="row-actions">
               <button class="btn btn-copy" type="button" onclick="copyText('${jsEsc(p.item + " - " + p.amount)}')">نسخ</button>
-              <button class="btn btn-del" type="button" onclick="removePur(${idx})">حذف</button>
             </div>
           </div>
         `).join("")}
@@ -1321,13 +1298,6 @@
       return card;
     }
 
-    function removePur(idx) {
-      state.purchases.splice(idx, 1);
-      saveState();
-      renderApp();
-      toast("تم الحذف");
-    }
-
     function renderDonationsCard() {
       const card = document.createElement("div");
       card.className = "card";
@@ -1338,12 +1308,11 @@
         <label>قيمة أو نوع التبرع</label>
         <input type="text" id="donAmt" placeholder="التبرع" />
         <button class="btn btn-add" type="button" id="addDonBtn">تسجيل تبرع</button>
-        ${state.donations.map((d, idx) => `
+        ${state.donations.map((d) => `
           <div class="row-item">
             <div class="row-title">${esc(d.donor)} — ${esc(d.amount)}</div>
             <div class="row-actions">
               <button class="btn btn-copy" type="button" onclick="copyText('${jsEsc(d.donor + " - " + d.amount)}')">نسخ</button>
-              <button class="btn btn-del" type="button" onclick="removeDon(${idx})">حذف</button>
             </div>
           </div>
         `).join("")}
@@ -1358,13 +1327,6 @@
         toast("تم تسجيل التبرع");
       };
       return card;
-    }
-
-    function removeDon(idx) {
-      state.donations.splice(idx, 1);
-      saveState();
-      renderApp();
-      toast("تم الحذف");
     }
 
     function renderStudentsCard(fullPrincipalView) {
@@ -1389,7 +1351,7 @@
         <input type="text" id="stPenalties" placeholder="عقوبات الطالب" />
         <button class="btn btn-add" type="button" id="addStBtn">حفظ الطالب وتوليد رمز لولي الأمر</button>
 
-        ${state.students.filter((x) => fullPrincipalView || x.schoolId === sc.id).map((s, idx) => `
+        ${state.students.filter((x) => fullPrincipalView || x.schoolId === sc.id).map((s) => `
           <div class="row-item">
             <div class="profile-row">
               ${s.photo ? `<img class="avatar-img" src="${s.photo}" alt="${esc(s.name)}" />` : ""}
@@ -1403,7 +1365,6 @@
             <div class="row-sub">العقوبات: ${esc(s.penalties)}</div>
             <div class="row-actions">
               <button class="btn btn-copy" type="button" onclick="copyText('${jsEsc(s.guardianCode)}')">نسخ رمز ولي الأمر</button>
-              <button class="btn btn-del" type="button" onclick="removeStudent(${idx})">حذف</button>
             </div>
           </div>
         `).join("")}
@@ -1440,13 +1401,6 @@
       return card;
     }
 
-    function removeStudent(idx) {
-      state.students.splice(idx, 1);
-      saveState();
-      renderApp();
-      toast("تم حذف الطالب");
-    }
-
     function renderGuardianViewCard() {
       const card = document.createElement("div");
       card.className = "card";
@@ -1462,7 +1416,7 @@
         const found = state.students.find((x) => String(x.guardianCode || "").toUpperCase() === gc);
         const box = card.querySelector("#gResultBox");
         if (!found) {
-          box.innerHTML = `<div class="row-item"><div class="row-title" style="color:var(--danger);">الرمز غير مطابق</div></div>`;
+          box.innerHTML = `<div class="row-item"><div class="row-title" style="color:#991b1b;">الرمز غير مطابق</div></div>`;
           return;
         }
         box.innerHTML = `
@@ -1481,13 +1435,6 @@
         `;
       };
       return card;
-    }
-
-    function removeEntry(key, id) {
-      state[key] = state[key].filter((x) => x.id !== id);
-      saveState();
-      renderApp();
-      toast("تم الحذف");
     }
 
     const adhanAutoEl = document.getElementById("adhanAutoCheck");
