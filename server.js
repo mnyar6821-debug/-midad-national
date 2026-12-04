@@ -2,39 +2,53 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 5000;
 let currentServerState = null;
 
 function resolveStaticFile(urlPath) {
   const clean = (urlPath || "/").split("?")[0];
+
   if (clean === "/app.js") {
-    const p1 = path.join(__dirname, "app.js");
-    const p2 = path.join(__dirname, "public", "app.js");
-    return fs.existsSync(p1) ? p1 : p2;
+    const candidates = [
+      path.join(__dirname, "app.js"),
+      path.join(__dirname, "public", "app.js")
+    ];
+    for (const p of candidates) {
+      if (fs.existsSync(p)) return p;
+    }
+    return null;
   }
+
   const htmlCandidates = [
     path.join(__dirname, "index.html"),
     path.join(__dirname, "public", "index.html")
   ];
-  for (const candidate of htmlCandidates) {
-    if (fs.existsSync(candidate)) return candidate;
+  for (const p of htmlCandidates) {
+    if (fs.existsSync(p)) return p;
   }
+
   return null;
 }
 
 const server = http.createServer((req, res) => {
-  if (req.url === "/api/state" && req.method === "GET") {
+  const url = req.url || "/";
+
+  if (url === "/api/state" && req.method === "GET") {
     res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
     return res.end(JSON.stringify({ ok: true, state: currentServerState }));
   }
 
-  if (req.url === "/api/state" && req.method === "POST") {
+  if (url === "/api/state" && req.method === "POST") {
     let body = "";
-    req.on("data", (chunk) => { body += chunk.toString("utf8"); });
+    req.on("data", (chunk) => {
+      body += chunk.toString("utf8");
+    });
     req.on("end", () => {
       try {
         const parsed = JSON.parse(body || "{}");
-        if (parsed.state) currentServerState = parsed.state;
+        if (parsed && parsed.state) {
+          currentServerState = parsed.state;
+        }
         res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
         res.end(JSON.stringify({ ok: true }));
       } catch {
@@ -45,7 +59,7 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  const filePath = resolveStaticFile(req.url);
+  const filePath = resolveStaticFile(url);
   if (!filePath) {
     res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
     return res.end("Not found");
@@ -66,6 +80,6 @@ const server = http.createServer((req, res) => {
   });
 });
 
-server.listen(PORT, () => {
-  console.log(`Medad server running on port ${PORT}`);
+server.listen(PORT, "0.0.0.0", () => {
+  console.log(`Medad server running on 0.0.0.0:${PORT}`);
 });
