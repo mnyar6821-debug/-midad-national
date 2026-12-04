@@ -3,27 +3,27 @@ const fs = require("fs");
 const path = require("path");
 
 const PORT = process.env.PORT || 5000;
-let currentServerState = null;
+let serverState = null;
 
-function resolveStaticFile(urlPath) {
-  const clean = (urlPath || "/").split("?")[0];
+function findStaticFile(reqPath) {
+  const clean = (reqPath || "/").split("?")[0];
 
   if (clean === "/app.js") {
-    const candidates = [
+    const jsPaths = [
       path.join(__dirname, "app.js"),
       path.join(__dirname, "public", "app.js")
     ];
-    for (const p of candidates) {
+    for (const p of jsPaths) {
       if (fs.existsSync(p)) return p;
     }
     return null;
   }
 
-  const htmlCandidates = [
+  const htmlPaths = [
     path.join(__dirname, "index.html"),
     path.join(__dirname, "public", "index.html")
   ];
-  for (const p of htmlCandidates) {
+  for (const p of htmlPaths) {
     if (fs.existsSync(p)) return p;
   }
 
@@ -35,19 +35,19 @@ const server = http.createServer((req, res) => {
 
   if (url === "/api/state" && req.method === "GET") {
     res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
-    return res.end(JSON.stringify({ ok: true, state: currentServerState }));
+    return res.end(JSON.stringify({ ok: true, state: serverState }));
   }
 
   if (url === "/api/state" && req.method === "POST") {
-    let body = "";
+    let raw = "";
     req.on("data", (chunk) => {
-      body += chunk.toString("utf8");
+      raw += chunk.toString("utf8");
     });
     req.on("end", () => {
       try {
-        const parsed = JSON.parse(body || "{}");
+        const parsed = JSON.parse(raw || "{}");
         if (parsed && parsed.state) {
-          currentServerState = parsed.state;
+          serverState = parsed.state;
         }
         res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
         res.end(JSON.stringify({ ok: true }));
@@ -59,27 +59,27 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  const filePath = resolveStaticFile(url);
+  const filePath = findStaticFile(url);
   if (!filePath) {
     res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
     return res.end("Not found");
   }
 
-  const ext = path.extname(filePath);
-  const contentType = ext === ".js"
-    ? "application/javascript; charset=utf-8"
-    : "text/html; charset=utf-8";
-
+  const isJs = path.extname(filePath) === ".js";
   fs.readFile(filePath, "utf8", (err, content) => {
     if (err) {
       res.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
       return res.end("Server error");
     }
-    res.writeHead(200, { "Content-Type": contentType });
+    res.writeHead(200, {
+      "Content-Type": isJs
+        ? "application/javascript; charset=utf-8"
+        : "text/html; charset=utf-8"
+    });
     res.end(content);
   });
 });
 
 server.listen(PORT, "0.0.0.0", () => {
-  console.log(`Medad server running on 0.0.0.0:${PORT}`);
+  console.log(`Server running on 0.0.0.0:${PORT}`);
 });
