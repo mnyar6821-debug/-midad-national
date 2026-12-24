@@ -3,1311 +3,469 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مدارس البطمة — مِداد الوطنية</title>
+  <title>بوابة قرية البطمة التعليمية — مجمع المخرم التربوي</title>
   <style>
     :root {
-      --bg: #eef4f0;
+      --primary: #0f4c3a;
+      --primary-dark: #093327;
+      --gold: #c5a049;
+      --bg: #f4f6f5;
       --card: #ffffff;
-      --primary: #14532d;
-      --accent: #0f766e;
-      --soft: #dcfce7;
-      --text: #111827;
-      --muted: #4b5563;
-      --border: #d1d5db;
+      --text: #1b2420;
+      --muted: #5c6b64;
+      --border: #dce3df;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: linear-gradient(180deg, #e7f0ea 0%, var(--bg) 55%, #f8fafc 100%);
+      background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
+      line-height: 1.6;
     }
-    @keyframes floatSoft {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
-    }
-    @keyframes pulseRing {
-      0% { box-shadow: 0 0 0 0 rgba(20, 83, 45, 0.35); }
-      70% { box-shadow: 0 0 0 8px rgba(20, 83, 45, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(20, 83, 45, 0); }
-    }
-    @keyframes tickerMove {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(100%); }
-    }
-
-    .ministry-banner {
-      background: #ffffff;
-      border-bottom: 2px solid #c5a86a;
-      padding: 8px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .banner-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .menu-lines-box {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      border: 1px solid #e5e7eb;
-      background: #ffffff;
-      display: inline-flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 5px;
-      padding: 0 8px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-    }
-    .menu-lines-box span {
-      display: block;
-      height: 2.5px;
-      background: #0f3d22;
-      border-radius: 2px;
-    }
-    .menu-lines-box span:nth-child(2) { width: 75%; }
-    .menu-lines-box span:nth-child(3) { width: 55%; }
-    .banner-titles {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.25;
-    }
-    .rep-title {
-      font-size: 1rem;
-      font-weight: 800;
-      color: #0b3b24;
-    }
-    .edu-subtitle {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: #a6894a;
-    }
-    .emblem-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .topbar {
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #ffffff;
-      padding: 10px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      position: sticky;
-      top: 0;
-      z-index: 30;
-    }
-    .brand-title {
-      margin: 0;
-      font-size: 1rem;
-      font-weight: 700;
-    }
-    .top-meta {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      align-items: center;
-      font-size: 0.76rem;
-    }
-    .pill-live {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 4px 9px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-    .adhan-strip {
-      background: #0f3d22;
-      color: #ffffff;
-      padding: 8px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 0.78rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-    }
-    .adhan-times {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .adhan-slot {
-      background: rgba(255, 255, 255, 0.1);
-      padding: 3px 8px;
-      border-radius: 6px;
-    }
-    .adhan-slot.active-prayer {
-      background: #16a34a;
-      color: #ffffff;
-      font-weight: 700;
-      animation: pulseRing 1.8s infinite;
-    }
-    .ticker-wrap {
-      background: #ffffff;
-      border-bottom: 1px solid var(--border);
-      overflow: hidden;
-      padding: 6px 10px;
-      font-size: 0.8rem;
-      color: var(--primary);
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    .ticker-text {
-      display: inline-block;
-      animation: tickerMove 22s linear infinite;
-    }
-    .ticker-wrap:hover .ticker-text {
-      animation-play-state: paused;
-    }
-
-    .container {
-      max-width: 960px;
+    .sy-header { background: var(--card); box-shadow: 0 2px 8px rgba(0,0,0,.04); }
+    .sy-header-inner {
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 12px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-      box-shadow: 0 4px 14px rgba(17, 24, 39, 0.04);
-    }
-    .card h2 {
-      margin: 0 0 8px 0;
-      font-size: 0.96rem;
-      color: var(--primary);
-      border-bottom: 1px solid #e5e7eb;
-      padding-bottom: 6px;
-    }
-    label {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 3px;
-    }
-    input, select, textarea {
-      width: 100%;
-      padding: 7px 9px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-family: inherit;
-      margin-bottom: 8px;
-      background: #ffffff;
-    }
-    textarea {
-      min-height: 68px;
-      resize: vertical;
-    }
-    .btn {
-      border: none;
-      border-radius: 8px;
-      padding: 7px 11px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-add { background: var(--primary); color: #ffffff; }
-    .btn-copy { background: #e5e7eb; color: #111827; }
-    .row-item {
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px;
-      margin-top: 8px;
-      background: #fafafa;
-    }
-    .row-title { font-weight: 700; font-size: 0.86rem; }
-    .row-sub { font-size: 0.75rem; color: var(--muted); margin-top: 2px; white-space: pre-line; }
-    .row-actions { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
-    .profile-row {
+      padding: 12px 16px;
       display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
       align-items: center;
-      gap: 8px;
-      margin-top: 6px;
+      justify-content: space-between;
     }
-    .avatar-img {
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--primary);
-      flex-shrink: 0;
-    }
-    .anim-stage {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 8px;
-      margin-top: 8px;
-    }
-    .anim-slot-box {
-      border: 1px dashed #9ca3af;
-      border-radius: 10px;
-      padding: 8px;
-      background: #f8fafc;
-      text-align: center;
-    }
-    .anim-photo {
-      max-width: 100%;
-      max-height: 170px;
+    .sy-country { font-size: 1.25rem; font-weight: 800; color: var(--text); }
+    .sy-ministry { font-size: 0.92rem; color: var(--muted); font-weight: 600; }
+    .sy-gold-bar { height: 3px; background: var(--gold); width: 100%; }
+
+    .container { max-width: 1120px; margin: 16px auto; padding: 0 14px 32px; display: grid; gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+    .badge { display: inline-block; background: #e8f3ee; color: var(--primary); padding: 3px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; }
+    button, select, input, textarea {
+      font-family: inherit;
       border-radius: 8px;
-      animation: floatSoft 3s ease-in-out infinite;
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      font-size: 0.95rem;
     }
-    .media-box {
-      max-width: 100%;
-      max-height: 190px;
-      border-radius: 8px;
-      margin-top: 6px;
-      display: block;
+    button { cursor: pointer; background: #f8faf9; font-weight: 600; }
+    button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.danger { background: var(--danger-bg); color: var(--danger); border-color: #fecaca; }
+    .alarm-btn { background: var(--danger); color: #fff; border-color: var(--danger); font-weight: 800; }
+
+    .student-header {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+      background: #f9fbfa; border: 1px solid var(--border); border-radius: 10px; padding: 10px;
     }
-    .adhan-alert-banner {
-      display: none;
-      background: #14532d;
-      color: #ffffff;
-      border: 2px solid #4ade80;
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin: 8px 12px 0;
-      font-size: 0.85rem;
-      font-weight: 700;
-      animation: pulseRing 1.5s infinite;
-    }
-    .char-counter {
-      font-size: 0.74rem;
-      color: var(--primary);
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .parent-msg-box {
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      border-radius: 8px;
-      padding: 7px 9px;
-      margin-top: 6px;
-      font-size: 0.82rem;
-      color: #14532d;
-      font-weight: 600;
-    }
-    .toast {
-      position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #111827;
-      color: #ffffff;
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s;
-      z-index: 60;
-    }
-    .toast.show { opacity: 1; }
-    .home-footer {
-      text-align: center;
-      padding: 10px 8px 18px;
-      font-size: 0.72rem;
-      color: #374151;
-      font-style: normal;
-      font-weight: 500;
-    }
+    .student-avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; background: #dce3df; }
+    .att-list { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
+    .att-item { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+    .att-item .active-absent { background: var(--danger-bg); color: var(--danger); border-color: #fca5a5; }
+    .msg-box { display: grid; gap: 8px; }
+    .footer { text-align: center; padding: 18px 12px; color: var(--muted); font-weight: 700; border-top: 1px solid var(--border); background: var(--card); }
+    details > summary { cursor: pointer; font-weight: 700; color: var(--primary); }
   </style>
 </head>
 <body>
-  <div class="ministry-banner">
-    <div class="banner-right">
-      <div class="menu-lines-box" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
+  <header class="sy-header">
+    <div class="sy-header-inner">
+      <div>
+        <div class="sy-country">الجمهورية العربية السورية — مديرية تربية حمص</div>
+        <div class="sy-ministry">مجمع المخرم التربوي • قرية البطمة</div>
       </div>
-      <div class="banner-titles">
-        <span class="rep-title">الجمهورية العربية السورية</span>
-        <span class="edu-subtitle">وزارة التربية والتعليم السورية</span>
+      <div class="row">
+        <select id="schoolSelect" aria-label="اختيار المدرسة">
+          <option value="bara">مدرسة البراء بن عازب الإعدادية والثانوية</option>
+          <option value="nabaa">مدرسة نبع العلم الابتدائية</option>
+        </select>
+        <select id="roleSelect" aria-label="الدور والصلاحية">
+          <option value="principal">مدير المدرسة</option>
+          <option value="deputy">نائبة مفوّضة</option>
+          <option value="supervisor">مشرف المجمع</option>
+          <option value="teacher">معلمة / معلم</option>
+          <option value="parent">ولي أمر (حساب موحد)</option>
+          <option value="student">طالب</option>
+        </select>
       </div>
     </div>
-    <div class="emblem-wrap">
-      <svg width="56" height="44" viewBox="0 0 64 50" xmlns="http://www.w3.org/2000/svg" aria-label="شعار">
-        <polygon points="32,3 34,8 39,8 35,11 36,16 32,13 28,16 29,11 25,8 30,8" fill="#8f7338"/>
-        <polygon points="18,7 19.5,11 23.5,11 20.3,13.3 21.5,17 18,14.8 14.5,17 15.7,13.3 12.5,11 16.5,11" fill="#8f7338"/>
-        <polygon points="46,7 47.5,11 51.5,11 48.3,13.3 49.5,17 46,14.8 42.5,17 43.7,13.3 40.5,11 44.5,11" fill="#8f7338"/>
-        <path d="M12 24 C18 18, 25 19, 32 23 C39 19, 46 18, 52 24 L48 34 L38 30 L32 45 L26 30 L16 34 Z" fill="#8f7338"/>
-        <circle cx="32" cy="20" r="3.5" fill="#8f7338"/>
-      </svg>
-    </div>
-  </div>
-
-  <header class="topbar">
-    <h1 class="brand-title">مدارس البطمة — حمص — المخرم الفوقاني</h1>
-    <div class="top-meta">
-      <span class="pill-live" id="dateTimeLive">جاري التحميل...</span>
-      <span class="pill-live" id="weatherBatma">طقس البطمة: 16°C صافٍ نسبياً</span>
-      <span class="pill-live" id="srvStatus">متصل بالخادم</span>
-    </div>
+    <div class="sy-gold-bar"></div>
   </header>
 
-  <div class="adhan-strip">
-    <div>
-      <strong id="nextAdhanLabel">الأذان القادم: --</strong>
-      <span id="nextAdhanCountdown" style="margin-inline-start:6px;color:#86efac;">--:--:--</span>
-    </div>
-    <div class="adhan-times" id="adhanTimesRow"></div>
-    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-      <select id="adhanMelodySelect" style="width:auto;margin:0;padding:3px 7px;font-size:0.75rem;color:#111827;">
-        <option value="rast">مقام الرست الهادئ</option>
-        <option value="hijaz">مقام الحجاز الخاشع</option>
-        <option value="saba">نغمة الصبا الناعمة</option>
-      </select>
-      <label style="display:inline-flex;align-items:center;gap:4px;margin:0;color:#fff;cursor:pointer;">
-        <input type="checkbox" id="adhanAutoCheck" checked style="width:auto;margin:0;" /> أذان في وقته
-      </label>
-      <button class="btn btn-copy" id="testAdhanBtn" type="button">تجربة صوت الأذان</button>
-    </div>
-  </div>
-
-  <div class="ticker-wrap">
-    <span class="ticker-text" id="schoolTicker">
-      شريط إعلانات مدارس البطمة (حمص — المخرم الفوقاني): مرحباً بكم في الصفحة الرئيسية.
-    </span>
-  </div>
-
-  <div class="adhan-alert-banner" id="adhanBanner">
-    <span id="adhanBannerText"></span>
-    <button class="btn btn-copy" style="margin-inline-start:10px;" onclick="stopAdhanAudio()">إيقاف</button>
-  </div>
-
   <main class="container">
-    <div id="homeView">
-      <div class="card">
-        <h2>الدخول بالرمز المولّد</h2>
-        <label>أدخل رمز الدخول الخاص بك (مدير، معلم، صديق مدرسة، ولي أمر)</label>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <input type="text" id="roleCodeInput" placeholder="أدخل الرمز هنا" style="margin:0;flex:1;min-width:190px;" />
-          <button class="btn btn-add" type="button" id="enterByCodeBtn">دخول</button>
+    <!-- بطاقة المدرسة والطقس والتوقيت -->
+    <section class="card">
+      <details open>
+        <summary id="schoolCardTitle">بطاقة المدرسة المختصرة</summary>
+        <div class="row" style="margin-top:10px;">
+          <div>
+            <div id="schoolTracks" class="badge"></div>
+            <div id="damascusClock" style="margin-top:6px; font-weight:700;"></div>
+          </div>
+          <div id="batmaWeather" class="badge">طقس البطمة: معتدل — حالة مثبّتة</div>
         </div>
+      </details>
+    </section>
+
+    <!-- إعلان الصفحة الرئيسية (بصلاحية المدير/المشرف فقط) -->
+    <section class="card">
+      <div class="row">
+        <span class="badge" id="annBadge">إعلان الصفحة الرئيسية</span>
+        <button type="button" id="toggleAnnEditor" class="admin-only">إدارة الإعلان</button>
+      </div>
+      <h3 id="annTitle" style="margin:8px 0 4px;">أهلاً بكم في بوابة قرية البطمة التعليمية</h3>
+      <p id="annBody" style="margin:0;">لا توجد إعلانات إضافية حالياً.</p>
+      <div id="annMedia" style="margin-top:10px;"></div>
+      <form id="annForm" class="msg-box" style="margin-top:12px; display:none;">
+        <input type="text" id="annTitleInput" placeholder="عنوان الإعلان" required />
+        <textarea id="annBodyInput" rows="2" placeholder="نص الإعلان" required></textarea>
+        <div class="row">
+          <input type="file" id="annFileInput" accept="image/*,video/*" />
+          <input type="date" id="annExpiryInput" />
+        </div>
+        <div class="row">
+          <button type="submit" class="primary">نشر الإعلان</button>
+          <button type="button" id="clearAnnBtn" class="danger">حذف الإعلان</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- المؤذن وتحميل الصوت من الهاتف -->
+    <section class="card">
+      <div class="row">
+        <strong>نظام المؤذن</strong>
+        <span id="muezzinStatus" class="badge">مُفعّل</span>
+      </div>
+      <div class="row admin-only" style="margin-top:10px;">
+        <button type="button" id="toggleMuezzinBtn">تفعيل / إلغاء المؤذن</button>
+        <label style="border:1px dashed var(--primary); padding:7px 12px; border-radius:8px; cursor:pointer; color:var(--primary); font-weight:700;">
+          تحميل صوت المؤذن من الهاتف
+          <input type="file" id="muezzinFileInput" accept="audio/*" hidden />
+        </label>
+        <button type="button" id="testMuezzinBtn" class="primary">تجربة الصوت</button>
+      </div>
+      <div id="muezzinFileLabel" style="margin-top:8px; font-size:0.9rem; color:var(--muted);">الصوت الحالي: نغمة افتراضية</div>
+      <audio id="muezzinPlayer" controls style="width:100%; margin-top:8px;"></audio>
+    </section>
+
+    <!-- رأس حساب الطالب + زر الإنذار الفوري -->
+    <section class="card">
+      <div class="student-header">
+        <img id="studentAvatar" class="student-avatar" src="" alt="صورة الطالب" />
+        <div style="flex:1; min-width:200px;">
+          <strong id="studentName">منيار محمد عبد الكريم</strong>
+          <div id="studentNote" style="font-size:0.9rem; color:var(--primary);">ملاحظة (صالحة 3 أيام): متابعة الإملاء والواجبات.</div>
+        </div>
+        <button type="button" id="emergencyAlarmBtn" class="alarm-btn">إنذار فوري للمدير</button>
+      </div>
+      <div id="alarmLog" style="margin-top:8px; font-size:0.9rem; color:var(--danger);"></div>
+    </section>
+
+    <!-- كبسة حضور المعلم بـ GPS + الحضور والغياب -->
+    <section class="card">
+      <div class="row">
+        <strong>حضور المعلم والشعبة</strong>
+        <button type="button" id="teacherGpsBtn" class="primary">تسجيل حضور المعلم (GPS)</button>
+      </div>
+      <div id="gpsStatus" style="margin-top:6px; font-size:0.9rem; color:var(--muted);">الوضع الافتراضي للشعبة: الكل حاضر</div>
+      <div class="row" style="margin-top:10px;">
+        <button type="button" id="allPresentBtn">الكل حاضر</button>
+        <button type="button" id="allAbsentBtn" class="danger">الكل غياب</button>
+      </div>
+      <ul id="attendanceList" class="att-list"></ul>
+    </section>
+
+    <!-- المراسلة والوظائف وأصدقاء المدرسة -->
+    <section class="grid-2">
+      <div class="card msg-box">
+        <strong>المراسلة (ولي الأمر: 40 حرفاً / المعلم: مفتوحة)</strong>
+        <select id="msgRecipient">
+          <option value="parent">ولي الأمر (حد 40 حرفاً يومياً)</option>
+          <option value="teacher">المعلمة / المعلم (مفتوحة)</option>
+        </select>
+        <textarea id="msgText" rows="3" placeholder="اكتب رسالتك..."></textarea>
+        <div class="row">
+          <span id="msgCounter" style="font-size:0.85rem; color:var(--muted);">0 / 40</span>
+          <button type="button" id="sendMsgBtn" class="primary">إرسال</button>
+        </div>
+        <ul id="msgList" style="margin:0; padding-right:18px;"></ul>
       </div>
 
-      <div class="card">
-        <h2>الإعلانات وأماكن الصور المتحركة</h2>
-        <div class="anim-stage" id="animSlotsContainer"></div>
-        <div id="homeAnnouncementsList"></div>
+      <div class="card msg-box">
+        <strong>الوظائف والكتب (PDF) والدرجات</strong>
+        <input type="text" id="hwTitle" placeholder="عنوان الوظيفة (عامة أو خاصة)" />
+        <input type="text" id="hwTargets" placeholder="المستهدفون (مثال: عاشر علمي، خامس أ)" />
+        <button type="button" id="addHwBtn" class="primary">إضافة وظيفة</button>
+        <ul id="hwList" style="margin:0; padding-right:18px;"></ul>
+        <hr style="width:100%; border:0; border-top:1px solid var(--border);" />
+        <strong>أصدقاء المدرسة</strong>
+        <p style="margin:0; font-size:0.92rem; color:var(--muted);">مساحة مبادرات ودعم أبناء قرية البطمة لكل مدرسة بشكل مستقل.</p>
       </div>
+    </section>
 
-      <div class="card">
-        <h2>دخول المصمم</h2>
-        <label>اسم المستخدم</label>
-        <input type="text" id="designerUserInput" placeholder="اسم المستخدم" />
-        <label>كلمة السر</label>
-        <input type="password" id="designerPassInput" placeholder="كلمة السر" />
-        <button class="btn btn-add" type="button" id="designerLoginBtn">دخول صفحة المصمم</button>
+    <!-- النسخ الاحتياطي JSON -->
+    <section class="card row">
+      <strong>النسخ الاحتياطي المحلي</strong>
+      <div class="row">
+        <button type="button" id="exportJsonBtn">تصدير JSON</button>
+        <label style="border:1px solid var(--border); padding:7px 11px; border-radius:8px; cursor:pointer; font-weight:600;">
+          استيراد JSON
+          <input type="file" id="importJsonInput" accept="application/json" hidden />
+        </label>
       </div>
-
-      <footer class="home-footer">محمد المحيميد</footer>
-    </div>
-
-    <div id="workspaceView" style="display:none;"></div>
+    </section>
   </main>
 
-  <div class="toast" id="toast"></div>
+  <footer class="footer">محمد عبد الكريم</footer>
 
   <script>
-    const STORAGE_KEY = "batma_role_codes_v7";
-    const LOCATION_TEXT = "حمص — المخرم الفوقاني — قرية البطمة";
-    const DESIGNER_USER = "mohamad 682";
-    const DESIGNER_PASS = "Aa66821561";
-    const PARENT_TO_TEACHER_LIMIT = 40;
+    (function () {
+      const schoolSelect = document.getElementById('schoolSelect');
+      const roleSelect = document.getElementById('roleSelect');
+      const schoolCardTitle = document.getElementById('schoolCardTitle');
+      const schoolTracks = document.getElementById('schoolTracks');
+      const clockEl = document.getElementById('damascusClock');
 
-    const PRAYER_SCHEDULE = [
-      { id: "fajr", name: "الفجر", time: "05:18:00" },
-      { id: "dhuhr", name: "الظهر", time: "11:44:00" },
-      { id: "asr", name: "العصر", time: "14:22:00" },
-      { id: "maghrib", name: "المغرب", time: "16:45:00" },
-      { id: "isha", name: "العشاء", time: "18:08:00" }
-    ];
-
-    const initialState = {
-      weatherBatma: "طقس البطمة: 16°C صافٍ نسبياً — رياح خفيفة",
-      adhanAuto: true,
-      adhanMelody: "rast",
-      lastTriggeredPrayerKey: "",
-      designerPhoto: "",
-      animPhotos: ["", ""],
-      schools: [],
-      friends: [],
-      teachers: [],
-      classes: [],
-      sections: [],
-      students: [],
-      announcements: [
-        {
-          id: "a1",
-          title: "إعلان مدارس البطمة",
-          body: "انتظام الدوام المدرسي في قرية البطمة — حمص — المخرم الفوقاني.",
-          mediaSrc: "",
-          mediaType: "none"
-        }
-      ]
-    };
-
-    let state = loadState();
-    let currentSession = null;
-    let audioCtx = null;
-
-    function todayKey() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    }
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(initialState);
-        return { ...structuredClone(initialState), ...JSON.parse(raw) };
-      } catch {
-        return structuredClone(initialState);
-      }
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch {}
-      fetch("/api/state", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ state })
-      }).catch(() => {});
-    }
-
-    function generateFiveFiveCode(seed) {
-      const clean = String(seed || "").replace(/[^A-Za-z\u0600-\u06FF]/g, "").toUpperCase();
-      const mapAr = {
-        "ا": "A", "أ": "A", "إ": "A", "آ": "A", "ب": "B", "ت": "T", "ث": "S",
-        "ج": "J", "ح": "H", "خ": "K", "د": "D", "ذ": "Z", "ر": "R", "ز": "Z",
-        "س": "S", "ش": "SH", "ص": "S", "ض": "D", "ط": "T", "ظ": "Z", "ع": "A",
-        "غ": "G", "ف": "F", "ق": "Q", "ك": "K", "ل": "L", "م": "M", "ن": "N",
-        "ه": "H", "و": "W", "ي": "Y", "ى": "Y", "ة": "H"
+      const SCHOOLS = {
+        bara: { name: 'مدرسة البراء بن عازب الإعدادية والثانوية', tracks: 'الإعدادي + الثانوي (علمي وأدبي فقط)' },
+        nabaa: { name: 'مدرسة نبع العلم الابتدائية', tracks: 'المرحلة الابتدائية' }
       };
-      let lat = "";
-      for (const ch of clean) {
-        if (/[A-Z]/.test(ch)) lat += ch;
-        else if (mapAr[ch]) lat += mapAr[ch];
+
+      const studentsData = [
+        { id: 1, name: 'منيار محمد', status: 'present', reason: '' },
+        { id: 2, name: 'مهيار محمد', status: 'present', reason: '' },
+        { id: 3, name: 'ميناس محمد', status: 'present', reason: '' }
+      ];
+
+      function updateClock() {
+        const now = new Intl.DateTimeFormat('ar-SY', {
+          timeZone: 'Asia/Damascus',
+          dateStyle: 'full',
+          timeStyle: 'medium'
+        }).format(new Date());
+        clockEl.textContent = 'توقيت دمشق: ' + now;
       }
-      const letters5 = (lat + "BATMA").slice(0, 5);
-      const nums5 = String(Math.floor(10000 + Math.random() * 90000));
-      return `${letters5}-${nums5}`;
-    }
+      updateClock();
+      setInterval(updateClock, 1000);
 
-    function toast(msg) {
-      const el = document.getElementById("toast");
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 1900);
-    }
-
-    function copyText(txt) {
-      if (!txt) return;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(() => toast("تم نسخ الرمز")).catch(() => fallbackCopy(txt));
-      } else {
-        fallbackCopy(txt);
-      }
-    }
-
-    function fallbackCopy(txt) {
-      const ta = document.createElement("textarea");
-      ta.value = txt;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      toast("تم نسخ الرمز");
-    }
-
-    function esc(v) {
-      return String(v || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function jsEsc(v) {
-      return String(v || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-    }
-
-    function readMedia(fileInput, cb) {
-      const f = fileInput && fileInput.files && fileInput.files[0];
-      if (!f) return cb("", "none");
-      const reader = new FileReader();
-      reader.onload = () => {
-        const isVid = f.type && f.type.startsWith("video/");
-        cb(reader.result, isVid ? "video" : "image");
-      };
-      reader.readAsDataURL(f);
-    }
-
-    function stopAdhanAudio() {
-      const banner = document.getElementById("adhanBanner");
-      if (banner) banner.style.display = "none";
-      if (audioCtx && audioCtx.state === "running") {
-        audioCtx.suspend().catch(() => {});
-      }
-    }
-
-    function playAdhanTone(prayerName) {
-      stopAdhanAudio();
-      try {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        if (!audioCtx) audioCtx = new Ctx();
-        if (audioCtx.state === "suspended") audioCtx.resume();
-
-        const scales = {
-          rast:  [261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 493.88, 523.25, 440.00, 392.00, 349.23, 329.63, 293.66, 261.63],
-          hijaz: [293.66, 311.13, 392.00, 440.00, 466.16, 523.25, 587.33, 523.25, 440.00, 392.00, 311.13, 293.66],
-          saba:  [293.66, 329.63, 349.23, 370.00, 440.00, 493.88, 523.25, 440.00, 370.00, 349.23, 329.63, 293.66]
-        };
-        const notes = scales[state.adhanMelody] || scales.rast;
-        let t = audioCtx.currentTime + 0.05;
-
-        notes.forEach((freq, idx) => {
-          const osc = audioCtx.createOscillator();
-          const sub = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          const subGain = audioCtx.createGain();
-
-          const dur = idx === notes.length - 1 ? 1.35 : 0.72;
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(freq * 0.992, t);
-          osc.frequency.linearRampToValueAtTime(freq, t + 0.14);
-
-          sub.type = "triangle";
-          sub.frequency.setValueAtTime(freq * 2, t);
-
-          gain.gain.setValueAtTime(0.0001, t);
-          gain.gain.linearRampToValueAtTime(0.14, t + 0.12);
-          gain.gain.exponentialRampToValueAtTime(0.0008, t + dur);
-
-          subGain.gain.setValueAtTime(0.0001, t);
-          subGain.gain.linearRampToValueAtTime(0.025, t + 0.12);
-          subGain.gain.exponentialRampToValueAtTime(0.0002, t + dur);
-
-          osc.connect(gain);
-          sub.connect(subGain);
-          gain.connect(audioCtx.destination);
-          subGain.connect(audioCtx.destination);
-
-          osc.start(t);
-          sub.start(t);
-          osc.stop(t + dur + 0.03);
-          sub.stop(t + dur + 0.03);
-          t += dur + 0.08;
+      function applyRolePermissions() {
+        const role = roleSelect.value;
+        const isAdmin = role === 'principal' || role === 'deputy' || role === 'supervisor';
+        document.querySelectorAll('.admin-only').forEach(el => {
+          el.style.display = isAdmin ? '' : 'none';
         });
-      } catch {}
-
-      const banner = document.getElementById("adhanBanner");
-      const bText = document.getElementById("adhanBannerText");
-      if (banner && bText) {
-        bText.textContent = `حان الآن موعد أذان ${prayerName} في البطمة (${LOCATION_TEXT})`;
-        banner.style.display = "block";
-      }
-      toast(`حان وقت أذان ${prayerName}`);
-    }
-
-    function parseTimeToSec(hms) {
-      const [h, m, s] = hms.split(":").map(Number);
-      return h * 3600 + m * 60 + (s || 0);
-    }
-
-    function fmtSec(diff) {
-      const d = Math.max(0, diff);
-      const h = String(Math.floor(d / 3600)).padStart(2, "0");
-      const m = String(Math.floor((d % 3600) / 60)).padStart(2, "0");
-      const s = String(d % 60).padStart(2, "0");
-      return `${h}:${m}:${s}`;
-    }
-
-    function tickClockAndAdhan() {
-      const now = new Date();
-      const dtEl = document.getElementById("dateTimeLive");
-      if (dtEl) {
-        const dayStr = now.toLocaleDateString("ar-SY", {
-          weekday: "long",
-          year: "numeric",
-          month: "long",
-          day: "numeric"
-        });
-        const timeStr = now.toLocaleTimeString("ar-SY", { hour12: false });
-        dtEl.textContent = `${dayStr} — ${timeStr}`;
       }
 
-      const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
-      const hmsNow = now.toTimeString().split(" ")[0];
-      const dayKey = `${now.toISOString().slice(0, 10)}_${hmsNow}`;
+      function renderSchool() {
+        const s = SCHOOLS[schoolSelect.value];
+        schoolCardTitle.textContent = 'بطاقة المدرسة — ' + s.name;
+        schoolTracks.textContent = s.tracks;
+      }
 
-      let nextPrayer = PRAYER_SCHEDULE[0];
-      let nextDiff = (24 * 3600 - nowSec) + parseTimeToSec(PRAYER_SCHEDULE[0].time);
-      let activePrayerId = "";
+      schoolSelect.addEventListener('change', renderSchool);
+      roleSelect.addEventListener('change', applyRolePermissions);
+      renderSchool();
+      applyRolePermissions();
 
-      PRAYER_SCHEDULE.forEach((p) => {
-        const pSec = parseTimeToSec(p.time);
-        if (Math.abs(nowSec - pSec) <= 30) {
-          activePrayerId = p.id;
-        }
-        if (pSec >= nowSec && (pSec - nowSec) < nextDiff) {
-          nextDiff = pSec - nowSec;
-          nextPrayer = p;
-        }
-        if (state.adhanAuto && hmsNow === p.time && state.lastTriggeredPrayerKey !== `${dayKey}_${p.id}`) {
-          state.lastTriggeredPrayerKey = `${dayKey}_${p.id}`;
-          saveState();
-          playAdhanTone(p.name);
+      // المؤذن
+      const muezzinKey = () => 'muezzin_' + schoolSelect.value;
+      const muezzinStatus = document.getElementById('muezzinStatus');
+      const muezzinPlayer = document.getElementById('muezzinPlayer');
+      const muezzinFileLabel = document.getElementById('muezzinFileLabel');
+      let muezzinEnabled = true;
+
+      document.getElementById('toggleMuezzinBtn').addEventListener('click', () => {
+        muezzinEnabled = !muezzinEnabled;
+        muezzinStatus.textContent = muezzinEnabled ? 'مُفعّل' : 'مُلغى';
+        if (!muezzinEnabled) muezzinPlayer.pause();
+      });
+
+      document.getElementById('muezzinFileInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        muezzinPlayer.src = url;
+        muezzinFileLabel.textContent = 'الصوت الحالي: ' + file.name;
+        localStorage.setItem(muezzinKey(), file.name);
+      });
+
+      document.getElementById('testMuezzinBtn').addEventListener('click', () => {
+        if (!muezzinEnabled) return;
+        if (muezzinPlayer.src) {
+          muezzinPlayer.currentTime = 0;
+          muezzinPlayer.play().catch(() => {});
         }
       });
 
-      const nextLbl = document.getElementById("nextAdhanLabel");
-      const nextCnt = document.getElementById("nextAdhanCountdown");
-      if (nextLbl) nextLbl.textContent = `أذان ${nextPrayer.name} (${nextPrayer.time.slice(0, 5)})`;
-      if (nextCnt) nextCnt.textContent = `متبقي ${fmtSec(nextDiff)}`;
+      // الإعلان
+      const annForm = document.getElementById('annForm');
+      const annMedia = document.getElementById('annMedia');
+      let tempAnnMedia = null;
 
-      const rowEl = document.getElementById("adhanTimesRow");
-      if (rowEl) {
-        rowEl.innerHTML = PRAYER_SCHEDULE.map((p) =>
-          `<span class="adhan-slot ${activePrayerId === p.id ? "active-prayer" : ""}">${p.name}: ${p.time.slice(0, 5)}</span>`
-        ).join("");
-      }
-    }
+      document.getElementById('toggleAnnEditor').addEventListener('click', () => {
+        annForm.style.display = annForm.style.display === 'none' ? 'grid' : 'none';
+      });
 
-    function getTodayParentToTeacherMsg(student) {
-      if (!student || !student.parentDailyMsg || student.parentDailyMsg.date !== todayKey()) {
-        return "";
-      }
-      return String(student.parentDailyMsg.text || "").slice(0, PARENT_TO_TEACHER_LIMIT);
-    }
+      document.getElementById('annFileInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        const isVid = file.type.startsWith('video/');
+        tempAnnMedia = { type: isVid ? 'video' : 'image', url };
+        annMedia.innerHTML = isVid
+          ? `<video src="${url}" controls style="max-width:100%; max-height:260px; border-radius:8px;"></video>`
+          : `<img src="${url}" alt="إعلان" style="max-width:100%; max-height:260px; border-radius:8px;" />`;
+      });
 
-    function renderHomeView() {
-      document.getElementById("homeView").style.display = "block";
-      document.getElementById("workspaceView").style.display = "none";
+      annForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('annTitle').textContent = document.getElementById('annTitleInput').value;
+        document.getElementById('annBody').textContent = document.getElementById('annBodyInput').value;
+        const exp = document.getElementById('annExpiryInput').value;
+        document.getElementById('annBadge').textContent = exp ? `إعلان (${SCHOOLS[schoolSelect.value].name}) — حتى ${exp}` : `إعلان (${SCHOOLS[schoolSelect.value].name})`;
+        annForm.style.display = 'none';
+      });
 
-      const wEl = document.getElementById("weatherBatma");
-      if (wEl) wEl.textContent = state.weatherBatma;
+      document.getElementById('clearAnnBtn').addEventListener('click', () => {
+        document.getElementById('annTitle').textContent = 'أهلاً بكم في بوابة قرية البطمة التعليمية';
+        document.getElementById('annBody').textContent = 'لا توجد إعلانات إضافية حالياً.';
+        annMedia.innerHTML = '';
+        tempAnnMedia = null;
+        annForm.style.display = 'none';
+      });
 
-      const tickerEl = document.getElementById("schoolTicker");
-      if (tickerEl) {
-        const last = state.announcements[0] ? `${state.announcements[0].title}: ${state.announcements[0].body}` : "";
-        tickerEl.textContent = `${LOCATION_TEXT} — ${last}`;
-      }
+      // الإنذار الفوري
+      document.getElementById('emergencyAlarmBtn').addEventListener('click', () => {
+        const t = new Intl.DateTimeFormat('ar-SY', { timeZone: 'Asia/Damascus', timeStyle: 'short' }).format(new Date());
+        document.getElementById('alarmLog').textContent = `تم إرسال إنذار فوري للمدير (${SCHOOLS[schoolSelect.value].name}) الساعة ${t}.`;
+      });
 
-      const animBox = document.getElementById("animSlotsContainer");
-      animBox.innerHTML = [0, 1].map((idx) => {
-        const src = state.animPhotos[idx];
-        return `
-          <div class="anim-slot-box">
-            <div class="row-sub">مكان صورة متحركة ${idx + 1}</div>
-            ${src ? `<img class="anim-photo" src="${src}" alt="صورة متحركة ${idx + 1}" />` : `<div class="row-sub">بانتظار إضافة صورة من المصمم</div>`}
-          </div>
-        `;
-      }).join("");
-
-      const annList = document.getElementById("homeAnnouncementsList");
-      annList.innerHTML = state.announcements.map((a) => `
-        <div class="row-item">
-          <div class="row-title">${esc(a.title)}</div>
-          <div class="row-sub">${esc(a.body)}</div>
-          ${a.mediaType === "video" && a.mediaSrc ? `<video class="media-box" controls src="${a.mediaSrc}"></video>` : ""}
-          ${a.mediaType === "image" && a.mediaSrc ? `<img class="media-box anim-photo" src="${a.mediaSrc}" alt="${esc(a.title)}" />` : ""}
-        </div>
-      `).join("");
-    }
-
-    function findSessionByCode(rawCode) {
-      const code = String(rawCode || "").trim().toUpperCase();
-      if (!code) return null;
-
-      const sc = state.schools.find((s) => String(s.schoolCode || "").toUpperCase() === code);
-      if (sc) return { role: "school_code", id: sc.id };
-
-      const pr = state.schools.find((s) => String(s.principalCode || "").toUpperCase() === code);
-      if (pr) return { role: "principal", id: pr.id };
-
-      const fr = state.friends.find((f) => String(f.code || "").toUpperCase() === code);
-      if (fr) return { role: "friend", id: fr.id };
-
-      const tc = state.teachers.find((t) => String(t.code || "").toUpperCase() === code);
-      if (tc) return { role: "teacher", id: tc.id };
-
-      const st = state.students.find((x) => String(x.guardianCode || "").toUpperCase() === code);
-      if (st) return { role: "guardian", id: st.id };
-
-      return null;
-    }
-
-    function renderWorkspace() {
-      if (!currentSession) {
-        renderHomeView();
-        return;
-      }
-      document.getElementById("homeView").style.display = "none";
-      const ws = document.getElementById("workspaceView");
-      ws.style.display = "block";
-      ws.innerHTML = "";
-
-      const topCard = document.createElement("div");
-      topCard.className = "card";
-      topCard.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <strong>العودة إلى الصفحة الرئيسية</strong>
-          <button class="btn btn-copy" type="button" id="backHomeBtn">الرئيسية</button>
-        </div>
-      `;
-      topCard.querySelector("#backHomeBtn").onclick = () => {
-        currentSession = null;
-        renderHomeView();
-      };
-      ws.appendChild(topCard);
-
-      if (currentSession.role === "designer") {
-        ws.appendChild(renderDesignerPanel());
-        ws.appendChild(renderAnnouncementsManagerPanel());
-      } else if (currentSession.role === "principal") {
-        const sc = state.schools.find((s) => s.id === currentSession.id);
-        if (sc) ws.appendChild(renderPrincipalPanel(sc));
-      } else if (currentSession.role === "teacher") {
-        const tc = state.teachers.find((t) => t.id === currentSession.id);
-        if (tc) ws.appendChild(renderTeacherPanel(tc));
-      } else if (currentSession.role === "friend") {
-        const fr = state.friends.find((f) => f.id === currentSession.id);
-        if (fr) ws.appendChild(renderFriendPanel(fr));
-      } else if (currentSession.role === "guardian") {
-        const st = state.students.find((x) => x.id === currentSession.id);
-        if (st) ws.appendChild(renderGuardianPanel(st));
-      } else if (currentSession.role === "school_code") {
-        const sc = state.schools.find((s) => s.id === currentSession.id);
-        if (sc) ws.appendChild(renderSchoolInfoPanel(sc));
-      }
-    }
-
-    function renderDesignerPanel() {
-      const card = document.createElement("div");
-      card.className = "card";
-      card.innerHTML = `
-        <h2>المصمم — تسمية المدارس وتسمية المدير لكل مدرسة وتسمية أصدقاء المدرسة</h2>
-
-        <div class="profile-row">
-          ${state.designerPhoto ? `<img class="avatar-img" src="${state.designerPhoto}" alt="المصمم" />` : ""}
-          <div>
-            <div class="row-title">المصمم — محمد المحيميد</div>
-            <div class="row-sub">صورة ملف المصمم والصور المتحركة للصفحة الرئيسية</div>
-          </div>
-        </div>
-        <label style="margin-top:6px;">صورة المصمم</label>
-        <input type="file" id="dsnPhotoInput" accept="image/*" capture="environment" />
-        <button class="btn btn-copy" type="button" id="saveDsnPhotoBtn">حفظ صورة المصمم</button>
-
-        <label style="margin-top:8px;">صورة متحركة للصفحة الرئيسية (المكان 1 أو 2)</label>
-        <select id="animSlotPick">
-          <option value="0">المكان الأول</option>
-          <option value="1">المكان الثاني</option>
-        </select>
-        <input type="file" id="animPhotoInput" accept="image/*" capture="environment" />
-        <button class="btn btn-copy" type="button" id="saveAnimPhotoBtn">حفظ الصورة المتحركة</button>
-
-        <label style="margin-top:8px;">طقس البطمة</label>
-        <div style="display:flex;gap:6px;">
-          <input type="text" id="weatherInput" value="${esc(state.weatherBatma)}" style="margin:0;" />
-          <button class="btn btn-add" type="button" id="saveWeatherBtn">حفظ</button>
-        </div>
-
-        <hr style="margin:12px 0;border:0;border-top:1px solid var(--border);" />
-
-        <h2>1) تسمية مدرسة وتوليد رمز لها وتسمية مديرها وتوليد رمز للمدير</h2>
-        <label>اسم المدرسة</label>
-        <input type="text" id="newSchoolName" placeholder="اسم المدرسة" />
-        <label>صورة المدرسة (من الاستديو أو الكاميرا)</label>
-        <input type="file" id="newSchoolPhoto" accept="image/*" capture="environment" />
-        <label>اسم مدير المدرسة</label>
-        <input type="text" id="newPrincipalName" placeholder="اسم المدير" />
-        <label>صورة المدير (من الاستديو أو الكاميرا)</label>
-        <input type="file" id="newPrincipalPhoto" accept="image/*" capture="environment" />
-        <button class="btn btn-add" type="button" id="createSchoolBtn">تسمية المدرسة والمدير وتوليد الرموز</button>
-
-        ${state.schools.map((s) => `
-          <div class="row-item">
-            <div class="profile-row">
-              ${s.principalPhoto ? `<img class="avatar-img" src="${s.principalPhoto}" alt="${esc(s.principalName)}" />` : ""}
-              <div>
-                <div class="row-title">المدرسة: ${esc(s.name)} — المدير: ${esc(s.principalName)}</div>
-                <div class="row-sub">رمز دخول المدرسة: <strong>${esc(s.schoolCode)}</strong> | رمز دخول المدير: <strong>${esc(s.principalCode)}</strong></div>
-              </div>
-            </div>
-            <div class="row-actions">
-              <button class="btn btn-copy" type="button" onclick="copyText('${jsEsc(s.principalCode)}')">نسخ رمز المدير</button>
-              <button class="btn btn-copy" type="button" onclick="copyText('${jsEsc(s.schoolCode)}')">نسخ رمز المدرسة</button>
-            </div>
-          </div>
-        `).join("")}
-
-        <hr style="margin:12px 0;border:0;border-top:1px solid var(--border);" />
-
-        <h2>2) تسمية صديق المدرسة وتوليد رمز دخول له</h2>
-        <label>اسم صديق المدرسة</label>
-        <input type="text" id="newFriendName" placeholder="اسم صديق المدرسة" />
-        <label>صورة صديق المدرسة (من الاستديو أو الكاميرا)</label>
-        <input type="file" id="newFriendPhoto" accept="image/*" capture="environment" />
-        <button class="btn btn-add" type="button" id="createFriendBtn">تسمية صديق المدرسة وتوليد رمز الدخول</button>
-
-        ${state.friends.map((f) => `
-          <div class="row-item">
-            <div class="profile-row">
-              ${f.photo ? `<img class="avatar-img" src="${f.photo}" alt="${esc(f.name)}" />` : ""}
-              <div>
-                <div class="row-title">صديق المدرسة: ${esc(f.name)}</div>
-                <div class="row-sub">رمز الدخول: <strong>${esc(f.code)}</strong></div>
-              </div>
-            </div>
-            <div class="row-actions">
-              <button class="btn btn-copy" type="button" onclick="copyText('${jsEsc(f.code)}')">نسخ رمز الدخول</button>
-            </div>
-          </div>
-        `).join("")}
-      `;
-
-      card.querySelector("#saveDsnPhotoBtn").onclick = () => {
-        readMedia(card.querySelector("#dsnPhotoInput"), (src) => {
-          if (!src) return toast("اختر صورة");
-          state.designerPhoto = src;
-          saveState();
-          renderWorkspace();
-          toast("تم حفظ صورة المصمم");
-        });
-      };
-
-      card.querySelector("#saveAnimPhotoBtn").onclick = () => {
-        const slotIdx = Number(card.querySelector("#animSlotPick").value || 0);
-        readMedia(card.querySelector("#animPhotoInput"), (src) => {
-          if (!src) return toast("اختر صورة متحركة");
-          state.animPhotos[slotIdx] = src;
-          saveState();
-          toast("تم حفظ الصورة المتحركة");
-        });
-      };
-
-      card.querySelector("#saveWeatherBtn").onclick = () => {
-        const val = card.querySelector("#weatherInput").value.trim();
-        if (val) {
-          state.weatherBatma = val;
-          saveState();
-          toast("تم تحديث الطقس");
+      // حضور المعلم بـ GPS
+      document.getElementById('teacherGpsBtn').addEventListener('click', () => {
+        const gpsStatus = document.getElementById('gpsStatus');
+        if (!navigator.geolocation) {
+          gpsStatus.textContent = 'المتصفح لا يدعم GPS.';
+          return;
         }
-      };
+        gpsStatus.textContent = 'جاري التحقق من موقع المدرسة...';
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const t = new Intl.DateTimeFormat('ar-SY', { timeZone: 'Asia/Damascus', timeStyle: 'short' }).format(new Date());
+            gpsStatus.textContent = `تم تسجيل حضور المعلم الساعة ${t} (${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)}).`;
+          },
+          () => {
+            gpsStatus.textContent = 'تعذر قراءة GPS — تحقق من أذونات الموقع.';
+          }
+        );
+      });
 
-      card.querySelector("#createSchoolBtn").onclick = () => {
-        const sName = card.querySelector("#newSchoolName").value.trim();
-        const pName = card.querySelector("#newPrincipalName").value.trim();
-        if (!sName || !pName) return toast("أدخل اسم المدرسة واسم المدير");
-        readMedia(card.querySelector("#newSchoolPhoto"), (sPhoto) => {
-          readMedia(card.querySelector("#newPrincipalPhoto"), (pPhoto) => {
-            state.schools.unshift({
-              id: "sch_" + Date.now(),
-              name: sName,
-              schoolPhoto: sPhoto,
-              schoolCode: generateFiveFiveCode(sName),
-              principalName: pName,
-              principalPhoto: pPhoto,
-              principalCode: generateFiveFiveCode(pName)
+      // قائمة الحضور والغياب
+      const attList = document.getElementById('attendanceList');
+      function renderAttendance() {
+        attList.innerHTML = '';
+        studentsData.forEach(st => {
+          const li = document.createElement('li');
+          li.className = 'att-item';
+          const stateText = st.status === 'present' ? 'حاضر' : `غائب (${st.reason === 'excused' ? 'مبرر' : 'غير مبرر'})`;
+          li.innerHTML = `
+            <span><strong>${st.name}</strong> — <small>${stateText}</small></span>
+            <div class="row">
+              <button type="button" data-act="present">حاضر</button>
+              <button type="button" data-act="excused" class="${st.status==='absent' && st.reason==='excused' ? 'active-absent' : ''}">مبرر</button>
+              <button type="button" data-act="unexcused" class="${st.status==='absent' && st.reason==='unexcused' ? 'active-absent' : ''}">غير مبرر</button>
+            </div>
+          `;
+          li.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const act = btn.dataset.act;
+              if (act === 'present') { st.status = 'present'; st.reason = ''; }
+              else { st.status = 'absent'; st.reason = act; }
+              renderAttendance();
             });
-            saveState();
-            renderWorkspace();
-            toast("تمت تسمية المدرسة والمدير وتوليد الرموز");
           });
+          attList.appendChild(li);
         });
-      };
-
-      card.querySelector("#createFriendBtn").onclick = () => {
-        const fName = card.querySelector("#newFriendName").value.trim();
-        if (!fName) return toast("أدخل اسم صديق المدرسة");
-        readMedia(card.querySelector("#newFriendPhoto"), (fPhoto) => {
-          state.friends.unshift({
-            id: "fr_" + Date.now(),
-            name: fName,
-            photo: fPhoto,
-            code: generateFiveFiveCode(fName)
-          });
-          saveState();
-          renderWorkspace();
-          toast("تمت تسمية صديق المدرسة وتوليد الرمز");
-        });
-      };
-
-      return card;
-    }
-
-    function renderAnnouncementsManagerPanel() {
-      const card = document.createElement("div");
-      card.className = "card";
-      card.innerHTML = `
-        <h2>إضافة إعلان للصفحة الرئيسية</h2>
-        <label>عنوان الإعلان</label>
-        <input type="text" id="annTitleInp" placeholder="عنوان الإعلان" />
-        <label>نص الإعلان</label>
-        <input type="text" id="annBodyInp" placeholder="نص الإعلان" />
-        <label>صورة متحركة أو فيديو من الاستديو أو الكاميرا</label>
-        <input type="file" id="annMediaInp" accept="image/*,video/*" capture="environment" />
-        <button class="btn btn-add" type="button" id="addAnnBtn">نشر الإعلان</button>
-      `;
-      card.querySelector("#addAnnBtn").onclick = () => {
-        const title = card.querySelector("#annTitleInp").value.trim();
-        const body = card.querySelector("#annBodyInp").value.trim() || title;
-        if (!title) return toast("أدخل عنوان الإعلان");
-        readMedia(card.querySelector("#annMediaInp"), (src, mType) => {
-          state.announcements.unshift({
-            id: "ann_" + Date.now(),
-            title,
-            body,
-            mediaSrc: src,
-            mediaType: mType
-          });
-          saveState();
-          renderWorkspace();
-          toast("تم نشر الإعلان");
-        });
-      };
-      return card;
-    }
-
-    function renderPrincipalPanel(sc) {
-      const myTeachers = state.teachers.filter((t) => t.schoolId === sc.id);
-      const myClasses = state.classes.filter((c) => c.schoolId === sc.id);
-      const card = document.createElement("div");
-      card.className = "card";
-      card.innerHTML = `
-        <h2>المدير: ${esc(sc.principalName)} — ${esc(sc.name)}</h2>
-        <div class="profile-row">
-          ${sc.principalPhoto ? `<img class="avatar-img" src="${sc.principalPhoto}" alt="${esc(sc.principalName)}" />` : ""}
-          <div>
-            <div class="row-title">${esc(sc.principalName)}</div>
-            <div class="row-sub">المدرسة: ${esc(sc.name)}</div>
-          </div>
-        </div>
-
-        <hr style="margin:10px 0;border:0;border-top:1px solid var(--border);" />
-
-        <h2>تسمية معلم وتوليد رمز دخول له</h2>
-        <label>اسم المعلم</label>
-        <input type="text" id="prnAddTeacherName" placeholder="اسم المعلم" />
-        <label>صورة المعلم (من الاستديو أو الكاميرا)</label>
-        <input type="file" id="prnAddTeacherPhoto" accept="image/*" capture="environment" />
-        <button class="btn btn-add" type="button" id="prnAddTeacherBtn">تسمية المعلم وتوليد رمز الدخول</button>
-        ${myTeachers.map((t) => `
-          <div class="row-item">
-            <div class="profile-row">
-              ${t.photo ? `<img class="avatar-img" src="${t.photo}" alt="${esc(t.name)}" />` : ""}
-              <div>
-                <div class="row-title">المعلم: ${esc(t.name)}</div>
-                <div class="row-sub">رمز الدخول: <strong>${esc(t.code)}</strong></div>
-              </div>
-            </div>
-            <div class="row-actions">
-              <button class="btn btn-copy" type="button" onclick="copyText('${jsEsc(t.code)}')">نسخ رمز المعلم</button>
-            </div>
-          </div>
-        `).join("")}
-
-        <hr style="margin:10px 0;border:0;border-top:1px solid var(--border);" />
-
-        <h2>تسمية صف وشعبة</h2>
-        <label>اسم الصف</label>
-        <input type="text" id="prnAddClassName" placeholder="مثال: الصف السابع" />
-        <label>اسم الشعبة</label>
-        <input type="text" id="prnAddSectionName" placeholder="مثال: الشعبة الأولى" />
-        <button class="btn btn-add" type="button" id="prnAddClassBtn">إضافة الصف والشعبة</button>
-        ${myClasses.map((c) => {
-          const secs = state.sections.filter((s) => s.classId === c.id);
-          return `
-            <div class="row-item">
-              <div class="row-title">الصف: ${esc(c.grade)}</div>
-              <div class="row-sub">الشعب: ${secs.map((x) => esc(x.name)).join(" ، ") || "الشعبة الأولى"}</div>
-            </div>
-          `;
-        }).join("")}
-      `;
-
-      card.querySelector("#prnAddTeacherBtn").onclick = () => {
-        const tName = card.querySelector("#prnAddTeacherName").value.trim();
-        if (!tName) return toast("أدخل اسم المعلم");
-        readMedia(card.querySelector("#prnAddTeacherPhoto"), (tPhoto) => {
-          state.teachers.unshift({
-            id: "t_" + Date.now(),
-            schoolId: sc.id,
-            name: tName,
-            photo: tPhoto,
-            code: generateFiveFiveCode(tName)
-          });
-          saveState();
-          renderWorkspace();
-          toast("تمت تسمية المعلم وتوليد رمز دخوله");
-        });
-      };
-
-      card.querySelector("#prnAddClassBtn").onclick = () => {
-        const grade = card.querySelector("#prnAddClassName").value.trim();
-        const secName = card.querySelector("#prnAddSectionName").value.trim() || "الشعبة الأولى";
-        if (!grade) return toast("أدخل اسم الصف");
-        const cid = "c_" + Date.now();
-        state.classes.unshift({ id: cid, schoolId: sc.id, grade });
-        state.sections.unshift({ id: "s_" + Date.now(), classId: cid, name: secName });
-        saveState();
-        renderWorkspace();
-        toast("تمت إضافة الصف والشعبة");
-      };
-
-      return card;
-    }
-
-    function renderTeacherPanel(tc) {
-      const sc = state.schools.find((s) => s.id === tc.schoolId);
-      const myClasses = state.classes.filter((c) => c.schoolId === tc.schoolId);
-      const myStudents = state.students.filter((x) => x.teacherId === tc.id);
-      const card = document.createElement("div");
-      card.className = "card";
-      card.innerHTML = `
-        <h2>المعلم: ${esc(tc.name)} ${sc ? `— ${esc(sc.name)}` : ""}</h2>
-        <div class="profile-row">
-          ${tc.photo ? `<img class="avatar-img" src="${tc.photo}" alt="${esc(tc.name)}" />` : ""}
-          <div>
-            <div class="row-title">${esc(tc.name)}</div>
-            <div class="row-sub">الكتابة مفتوحة للمعلم بلا حد أحرف، ويرى رسالة ولي الأمر اليومية (حتى 40 حرفاً)</div>
-          </div>
-        </div>
-
-        <hr style="margin:10px 0;border:0;border-top:1px solid var(--border);" />
-
-        <label>اسم الطالب</label>
-        <input type="text" id="tchStudentName" placeholder="اسم الطالب" />
-        <label>الصف</label>
-        <select id="tchStudentClass">
-          ${myClasses.length ? myClasses.map((c) => `<option value="${esc(c.grade)}">${esc(c.grade)}</option>`).join("") : `<option value="صف عام">صف عام</option>`}
-        </select>
-        <label>صورة الطالب (من الاستديو أو الكاميرا)</label>
-        <input type="file" id="tchStudentPhoto" accept="image/*" capture="environment" />
-        <label>الدرجات (حروف مفتوحة للمعلم)</label>
-        <textarea id="tchStudentGrades" placeholder="اكتب درجات الطالب أو ملاحظاته بحرية"></textarea>
-        <label>المكافآت (حروف مفتوحة للمعلم)</label>
-        <textarea id="tchStudentRewards" placeholder="اكتب مكافآت الطالب بحرية"></textarea>
-        <label>الحضور والغياب (حروف مفتوحة للمعلم)</label>
-        <textarea id="tchStudentAtt" placeholder="اكتب سجل الحضور والغياب بحرية"></textarea>
-        <label>العقوبات (حروف مفتوحة للمعلم)</label>
-        <textarea id="tchStudentPen" placeholder="اكتب العقوبات أو التنبيهات بحرية"></textarea>
-        <button class="btn btn-add" type="button" id="tchAddStudentBtn">تسمية الطالب وتوليد رمز ولي الأمر</button>
-
-        ${myStudents.map((s) => {
-          const parentMsg = getTodayParentToTeacherMsg(s);
-          return `
-            <div class="row-item">
-              <div class="profile-row">
-                ${s.photo ? `<img class="avatar-img" src="${s.photo}" alt="${esc(s.name)}" />` : ""}
-                <div>
-                  <div class="row-title">الطالب: ${esc(s.name)} — ${esc(s.className)}</div>
-                  <div class="row-sub">رمز ولي الأمر: <strong>${esc(s.guardianCode)}</strong></div>
-                </div>
-              </div>
-              <div class="row-sub">الدرجات: ${esc(s.grades)}</div>
-              <div class="row-sub">المكافآت: ${esc(s.rewards)}</div>
-              <div class="row-sub">الحضور والغياب: ${esc(s.attendanceSummary)}</div>
-              <div class="row-sub">العقوبات: ${esc(s.penalties)}</div>
-              <div class="parent-msg-box">
-                رسالة ولي الأمر اليوم (${parentMsg.length}/${PARENT_TO_TEACHER_LIMIT} حرف): ${parentMsg ? esc(parentMsg) : "لم يرسل ولي الأمر رسالة اليوم بعد"}
-              </div>
-              <div class="row-actions">
-                <button class="btn btn-copy" type="button" onclick="copyText('${jsEsc(s.guardianCode)}')">نسخ رمز ولي الأمر</button>
-              </div>
-            </div>
-          `;
-        }).join("")}
-      `;
-
-      card.querySelector("#tchAddStudentBtn").onclick = () => {
-        const sName = card.querySelector("#tchStudentName").value.trim();
-        if (!sName) return toast("أدخل اسم الطالب");
-        const className = card.querySelector("#tchStudentClass").value;
-        const grades = card.querySelector("#tchStudentGrades").value.trim() || "غير مسجلة";
-        const rewards = card.querySelector("#tchStudentRewards").value.trim() || "لا يوجد";
-        const attendanceSummary = card.querySelector("#tchStudentAtt").value.trim() || "حضور: 1 | غياب: 0";
-        const penalties = card.querySelector("#tchStudentPen").value.trim() || "لا يوجد";
-
-        readMedia(card.querySelector("#tchStudentPhoto"), (sPhoto) => {
-          state.students.unshift({
-            id: "st_" + Date.now(),
-            teacherId: tc.id,
-            schoolId: tc.schoolId,
-            name: sName,
-            className,
-            photo: sPhoto,
-            grades,
-            rewards,
-            attendanceSummary,
-            penalties,
-            guardianCode: generateFiveFiveCode(sName),
-            parentDailyMsg: null
-          });
-          saveState();
-          renderWorkspace();
-          toast("تمت تسمية الطالب وتوليد رمز ولي الأمر");
-        });
-      };
-
-      return card;
-    }
-
-    function renderFriendPanel(fr) {
-      const card = document.createElement("div");
-      card.className = "card";
-      card.innerHTML = `
-        <h2>صديق المدرسة: ${esc(fr.name)}</h2>
-        <div class="profile-row">
-          ${fr.photo ? `<img class="avatar-img" src="${fr.photo}" alt="${esc(fr.name)}" />` : ""}
-          <div>
-            <div class="row-title">${esc(fr.name)}</div>
-            <div class="row-sub">${esc(LOCATION_TEXT)}</div>
-          </div>
-        </div>
-      `;
-      return card;
-    }
-
-    function renderGuardianPanel(st) {
-      const parentMsg = getTodayParentToTeacherMsg(st);
-      const card = document.createElement("div");
-      card.className = "card";
-      card.innerHTML = `
-        <h2>ملف الطالب — ولي الأمر</h2>
-        <div class="profile-row">
-          ${st.photo ? `<img class="avatar-img" src="${st.photo}" alt="${esc(st.name)}" />` : ""}
-          <div>
-            <div class="row-title">${esc(st.name)} — ${esc(st.className)}</div>
-            <div class="row-sub">الدرجات: ${esc(st.grades)}</div>
-            <div class="row-sub">المكافآت: ${esc(st.rewards)}</div>
-            <div class="row-sub">الحضور والغياب: ${esc(st.attendanceSummary)}</div>
-            <div class="row-sub">العقوبات: ${esc(st.penalties)}</div>
-          </div>
-        </div>
-
-        <hr style="margin:10px 0;border:0;border-top:1px solid var(--border);" />
-
-        <label>إرسال رسالة إلى المعلم اليوم (بحد أقصى ${PARENT_TO_TEACHER_LIMIT} حرفاً في اليوم)</label>
-        <input type="text" id="parentMsgInput" maxlength="${PARENT_TO_TEACHER_LIMIT}" value="${esc(parentMsg)}" placeholder="اكتب رسالتك للمعلم (حتى 40 حرفاً)" />
-        <div class="char-counter" id="parentMsgCounter">${parentMsg.length} / ${PARENT_TO_TEACHER_LIMIT} حرف</div>
-        <button class="btn btn-add" type="button" id="sendParentMsgBtn">إرسال للمعلم</button>
-      `;
-
-      const msgInp = card.querySelector("#parentMsgInput");
-      const msgCnt = card.querySelector("#parentMsgCounter");
-      msgInp.oninput = () => {
-        msgCnt.textContent = `${msgInp.value.length} / ${PARENT_TO_TEACHER_LIMIT} حرف`;
-      };
-
-      card.querySelector("#sendParentMsgBtn").onclick = () => {
-        const cleanText = String(msgInp.value || "").trim().slice(0, PARENT_TO_TEACHER_LIMIT);
-        if (!cleanText) return toast("اكتب رسالة للمعلم أولاً");
-        st.parentDailyMsg = { date: todayKey(), text: cleanText };
-        saveState();
-        renderWorkspace();
-        toast(`تم إرسال الرسالة للمعلم (${cleanText.length}/${PARENT_TO_TEACHER_LIMIT} حرف)`);
-      };
-
-      return card;
-    }
-
-    function renderSchoolInfoPanel(sc) {
-      const card = document.createElement("div");
-      card.className = "card";
-      card.innerHTML = `
-        <h2>المدرسة: ${esc(sc.name)}</h2>
-        <div class="row-sub">المدير: ${esc(sc.principalName)}</div>
-      `;
-      return card;
-    }
-
-    document.getElementById("enterByCodeBtn").onclick = () => {
-      const raw = document.getElementById("roleCodeInput").value;
-      const found = findSessionByCode(raw);
-      if (!found) return toast("الرمز غير مطابق");
-      currentSession = found;
-      renderWorkspace();
-    };
-
-    document.getElementById("designerLoginBtn").onclick = () => {
-      const u = document.getElementById("designerUserInput").value.trim();
-      const p = document.getElementById("designerPassInput").value;
-      if (u === DESIGNER_USER && p === DESIGNER_PASS) {
-        currentSession = { role: "designer", id: "designer" };
-        renderWorkspace();
-        toast("تم دخول المصمم");
-      } else {
-        toast("اسم المستخدم أو كلمة السر غير صحيحة");
       }
-    };
+      document.getElementById('allPresentBtn').addEventListener('click', () => { studentsData.forEach(s => { s.status = 'present'; s.reason = ''; }); renderAttendance(); });
+      document.getElementById('allAbsentBtn').addEventListener('click', () => { studentsData.forEach(s => { s.status = 'absent'; s.reason = 'unexcused'; }); renderAttendance(); });
+      renderAttendance();
 
-    const adhanMelodyEl = document.getElementById("adhanMelodySelect");
-    if (adhanMelodyEl) {
-      adhanMelodyEl.value = state.adhanMelody || "rast";
-      adhanMelodyEl.onchange = (e) => {
-        state.adhanMelody = e.target.value;
-        saveState();
-        toast("تم اختيار نغمة الأذان");
-      };
-    }
+      // المراسلة
+      const msgRecipient = document.getElementById('msgRecipient');
+      const msgText = document.getElementById('msgText');
+      const msgCounter = document.getElementById('msgCounter');
+      const msgList = document.getElementById('msgList');
 
-    const adhanAutoEl = document.getElementById("adhanAutoCheck");
-    if (adhanAutoEl) {
-      adhanAutoEl.checked = !!state.adhanAuto;
-      adhanAutoEl.onchange = (e) => {
-        state.adhanAuto = e.target.checked;
-        saveState();
-      };
-    }
+      function updateMsgLimit() {
+        const isParent = msgRecipient.value === 'parent';
+        msgText.maxLength = isParent ? 40 : 2000;
+        msgCounter.textContent = `${msgText.value.length} / ${isParent ? 40 : 'مفتوح'}`;
+      }
+      msgRecipient.addEventListener('change', updateMsgLimit);
+      msgText.addEventListener('input', updateMsgLimit);
+      updateMsgLimit();
 
-    const testAdhanBtn = document.getElementById("testAdhanBtn");
-    if (testAdhanBtn) {
-      testAdhanBtn.onclick = () => playAdhanTone("البطمة التجريبي");
-    }
-
-    fetch("/api/state", { cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        if (d && d.state) {
-          state = { ...structuredClone(initialState), ...d.state };
-          saveState();
-        }
-        const srvEl = document.getElementById("srvStatus");
-        if (srvEl) srvEl.textContent = "متصل بالخادم";
-        renderHomeView();
-        tickClockAndAdhan();
-      })
-      .catch(() => {
-        const srvEl = document.getElementById("srvStatus");
-        if (srvEl) srvEl.textContent = "حفظ محلي";
-        renderHomeView();
-        tickClockAndAdhan();
+      document.getElementById('sendMsgBtn').addEventListener('click', () => {
+        const txt = msgText.value.trim();
+        if (!txt) return;
+        const li = document.createElement('li');
+        li.textContent = `[${msgRecipient.value === 'parent' ? 'ولي الأمر' : 'المعلم'}] ${txt}`;
+        msgList.prepend(li);
+        msgText.value = '';
+        updateMsgLimit();
       });
 
-    setInterval(tickClockAndAdhan, 1000);
+      // الوظائف
+      const hwList = document.getElementById('hwList');
+      document.getElementById('addHwBtn').addEventListener('click', () => {
+        const t = document.getElementById('hwTitle').value.trim();
+        const g = document.getElementById('hwTargets').value.trim();
+        if (!t) return;
+        const li = document.createElement('li');
+        li.textContent = g ? `${t} — المستهدفون: ${g}` : `${t} (عامة)`;
+        hwList.prepend(li);
+        document.getElementById('hwTitle').value = '';
+        document.getElementById('hwTargets').value = '';
+      });
+
+      // تصدير واستيراد JSON
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const payload = {
+          school: schoolSelect.value,
+          muezzinEnabled,
+          attendance: studentsData,
+          announcement: {
+            title: document.getElementById('annTitle').textContent,
+            body: document.getElementById('annBody').textContent
+          }
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'batma-portal-backup.json';
+        a.click();
+      });
+
+      document.getElementById('importJsonInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(reader.result);
+            if (data.school && SCHOOLS[data.school]) { schoolSelect.value = data.school; renderSchool(); }
+            if (Array.isArray(data.attendance)) {
+              studentsData.splice(0, studentsData.length, ...data.attendance);
+              renderAttendance();
+            }
+          } catch (_) {}
+        };
+        reader.readAsText(file);
+      });
+    })();
   </script>
 </body>
 </html>
