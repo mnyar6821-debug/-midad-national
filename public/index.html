@@ -7,16 +7,18 @@
   <title>بوابة قرية البطمة التعليمية — مجمع المخرم التربوي</title>
   <style>
     :root {
-      --ink: #13221d;
-      --muted: #55665f;
-      --bg: #edf2ef;
-      --card: #ffffff;
-      --pine: #0c4736;
-      --pine-2: #16634d;
-      --pine-soft: #e4f0ea;
-      --gold: #c2983b;
-      --gold-soft: #fbf5e6;
-      --line: #d4dfd9;
+      --ink: #12211c;
+      --muted: #4f635c;
+      --bg-grad: linear-gradient(135deg, #e7f6f1 0%, #f9f3e3 50%, #e7f1fa 100%);
+      --card: rgba(255, 255, 255, 0.94);
+      --pine: #0a5c46;
+      --pine-2: #128061;
+      --teal: #0e7490;
+      --gold: #d4a024;
+      --gold-soft: #fff8e6;
+      --coral: #c2410c;
+      --coral-soft: #fff1eb;
+      --line: #d4e3dc;
       --danger: #b42318;
       --danger-soft: #fef3f2;
     }
@@ -24,19 +26,21 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: var(--bg);
+      background: var(--bg-grad);
+      background-attachment: fixed;
       color: var(--ink);
       line-height: 1.7;
     }
 
     /* الترويسة */
     .site-head {
-      background: var(--card);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
       position: sticky;
       top: 0;
       z-index: 30;
-      box-shadow: 0 2px 10px rgba(12, 71, 54, 0.05);
+      box-shadow: 0 4px 18px rgba(10, 92, 70, 0.08);
     }
     .head-wrap {
       max-width: 1180px;
@@ -50,23 +54,27 @@
     }
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-badge {
-      width: 46px; height: 46px; border-radius: 14px;
-      background: linear-gradient(155deg, var(--pine), var(--pine-2));
-      border: 1.5px solid var(--gold);
-      color: #fff; font-weight: 900; font-size: 1.15rem;
+      width: 48px; height: 48px; border-radius: 15px;
+      background: linear-gradient(135deg, #0a5c46, #0e7490);
+      border: 2px solid var(--gold);
+      color: #fff; font-weight: 900; font-size: 1.25rem;
       display: grid; place-items: center;
+      box-shadow: 0 4px 12px rgba(14, 116, 144, 0.25);
     }
-    .brand-title { font-weight: 900; font-size: 1.06rem; }
-    .brand-sub { font-size: 0.86rem; color: var(--muted); font-weight: 600; }
-    .gold-divider { height: 3px; background: linear-gradient(90deg, var(--gold), #e8cb80, var(--gold)); }
+    .brand-title { font-weight: 900; font-size: 1.08rem; color: var(--pine); }
+    .brand-sub { font-size: 0.86rem; color: var(--muted); font-weight: 700; }
+    .rainbow-bar {
+      height: 4px;
+      background: linear-gradient(90deg, #0a5c46, #0e7490, #d4a024, #0a5c46);
+    }
 
     /* الشريط المتحرك */
     .marquee-bar {
-      background: var(--pine);
+      background: linear-gradient(90deg, #084a38, #0e7490, #084a38);
       color: #fff;
       overflow: hidden;
       padding: 8px 0;
-      border-bottom: 1px solid rgba(194, 152, 59, 0.55);
+      border-bottom: 2px solid var(--gold);
     }
     .marquee-text {
       display: inline-block;
@@ -74,7 +82,7 @@
       padding-right: 100%;
       animation: marqueeRun 26s linear infinite;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.93rem;
     }
     .marquee-bar:hover .marquee-text { animation-play-state: paused; }
     @keyframes marqueeRun {
@@ -82,81 +90,95 @@
       100% { transform: translateX(100%); }
     }
 
-    .page { max-width: 1180px; margin: 20px auto; padding: 0 16px 48px; display: grid; gap: 18px; }
+    .page { max-width: 1180px; margin: 22px auto; padding: 0 16px 48px; display: grid; gap: 18px; }
 
-    /* الواجهة الرئيسية المحدّثة */
+    /* الواجهة الافتتاحية الملونة */
     .hero {
-      background: linear-gradient(135deg, #0c4736 0%, #155c47 62%, #1d493c 100%);
+      background: linear-gradient(135deg, #0a5c46 0%, #0e7490 55%, #164e63 100%);
       color: #fff;
-      border-radius: 22px;
-      padding: 24px;
-      border: 1px solid rgba(232, 203, 128, 0.55);
+      border-radius: 24px;
+      padding: 26px;
+      border: 2px solid rgba(244, 208, 111, 0.7);
       display: grid;
       grid-template-columns: 1.45fr 0.9fr;
       gap: 18px;
       align-items: center;
-      box-shadow: 0 10px 26px rgba(12, 71, 54, 0.14);
+      box-shadow: 0 14px 32px rgba(10, 92, 70, 0.2);
     }
     @media (max-width: 840px) { .hero { grid-template-columns: 1fr; } }
     .hero-tag {
       display: inline-block;
-      background: rgba(251, 245, 230, 0.16);
-      border: 1px solid rgba(232, 203, 128, 0.6);
-      color: #fff6dc;
-      padding: 4px 12px;
+      background: linear-gradient(90deg, #d4a024, #f5c956);
+      color: #18221e;
+      padding: 4px 14px;
       border-radius: 999px;
       font-size: 0.82rem;
-      font-weight: 800;
+      font-weight: 900;
     }
-    .hero h1 { margin: 10px 0 6px; font-size: 1.52rem; font-weight: 900; }
-    .hero p { margin: 0; color: #e2f0e9; font-size: 0.95rem; }
+    .hero h1 { margin: 12px 0 6px; font-size: 1.56rem; font-weight: 900; }
+    .hero p { margin: 0; color: #e4f7f2; font-size: 0.96rem; }
 
     .hero-meta {
-      background: rgba(255, 255, 255, 0.11);
-      border: 1px solid rgba(232, 203, 128, 0.45);
-      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(244, 208, 111, 0.55);
+      border-radius: 18px;
       padding: 16px;
       display: grid;
-      gap: 8px;
+      gap: 10px;
     }
-    .meta-row { display: flex; justify-content: space-between; gap: 10px; font-size: 0.92rem; }
+    .meta-row { display: flex; justify-content: space-between; gap: 10px; font-size: 0.94rem; padding-bottom: 6px; border-bottom: 1px dashed rgba(255,255,255,0.22); }
+    .meta-row:last-child { border-bottom: 0; padding-bottom: 0; }
 
-    .school-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+    /* بطاقتا المدرستين الملونتان */
+    .school-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
     .school-tab {
       background: var(--card);
-      border: 1.5px solid var(--line);
-      border-radius: 16px;
-      padding: 16px;
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
       text-align: right;
       cursor: pointer;
-      transition: 0.2s ease;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
     }
-    .school-tab.active {
-      background: var(--gold-soft);
+    .school-tab:hover { transform: translateY(-2px); }
+    .school-tab[data-school="bara"].active {
+      background: linear-gradient(135deg, #e6f7f1, #ffffff);
+      border-color: var(--pine);
+      box-shadow: 0 8px 20px rgba(10, 92, 70, 0.14);
+    }
+    .school-tab[data-school="nabaa"].active {
+      background: linear-gradient(135deg, #fff6df, #ffffff);
       border-color: var(--gold);
-      box-shadow: 0 4px 14px rgba(194, 152, 59, 0.14);
+      box-shadow: 0 8px 20px rgba(212, 160, 36, 0.18);
     }
-    .school-tab strong { display: block; color: var(--pine); font-size: 1.04rem; margin-bottom: 4px; }
-    .school-tab small { color: var(--muted); font-size: 0.88rem; }
+    .school-tab strong { display: block; color: var(--pine); font-size: 1.06rem; margin-bottom: 4px; }
+    .school-tab small { color: var(--muted); font-size: 0.88rem; font-weight: 600; }
 
     .grid-main { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 16px; }
     @media (max-width: 880px) { .grid-main { grid-template-columns: 1fr; } }
 
     .box {
       background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 18px;
+      border: 1.5px solid var(--line);
+      border-radius: 20px;
       padding: 18px;
-      box-shadow: 0 2px 10px rgba(12, 71, 54, 0.03);
+      box-shadow: 0 6px 18px rgba(14, 116, 144, 0.06);
     }
+    .box-accent-pine { border-top: 5px solid var(--pine); }
+    .box-accent-gold { border-top: 5px solid var(--gold); }
+    .box-accent-teal { border-top: 5px solid var(--teal); }
+    .box-accent-coral { border-top: 5px solid var(--coral); }
+
     .box-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
-    .box-head h2, .box-head h3, .box-head strong { margin: 0; font-size: 1.04rem; color: var(--pine); }
+    .box-head h2, .box-head h3, .box-head strong { margin: 0; font-size: 1.06rem; color: var(--pine); }
 
     .pill {
       display: inline-block;
-      background: var(--pine-soft);
-      color: var(--pine);
-      padding: 3px 11px;
+      background: linear-gradient(135deg, #e0f2fe, #e6f7f1);
+      color: var(--teal);
+      border: 1px solid rgba(14, 116, 144, 0.25);
+      padding: 3px 12px;
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 800;
@@ -164,12 +186,12 @@
     .code-badge {
       display: inline-block;
       background: var(--gold-soft);
-      border: 1px solid var(--gold);
-      color: #5a4308;
-      padding: 2px 8px;
-      border-radius: 6px;
+      border: 1.5px solid var(--gold);
+      color: #5c4306;
+      padding: 2px 9px;
+      border-radius: 7px;
       font-family: monospace;
-      font-weight: 800;
+      font-weight: 900;
       direction: ltr;
       unicode-bidi: isolate;
     }
@@ -184,48 +206,61 @@
 
     .media-box {
       min-height: 270px;
-      border-radius: 14px;
-      border: 1.5px dashed rgba(12, 71, 54, 0.28);
-      background: linear-gradient(180deg, #f5f9f7 0%, #e7f0eb 100%);
+      border-radius: 16px;
+      border: 2px dashed rgba(14, 116, 144, 0.35);
+      background: linear-gradient(135deg, #f0f9ff 0%, #ecfbf5 55%, #fef9ec 100%);
       display: grid;
       place-content: center;
       text-align: center;
-      padding: 18px;
+      padding: 20px;
       color: var(--muted);
       gap: 6px;
       overflow: hidden;
     }
-    .media-box img, .media-box video { width: 100%; max-height: 360px; object-fit: contain; border-radius: 10px; display: block; }
+    .media-box img, .media-box video { width: 100%; max-height: 360px; object-fit: contain; border-radius: 12px; display: block; }
 
     .stack { display: grid; gap: 14px; }
     .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     input, select, textarea {
       flex: 1; min-width: 140px;
-      border: 1px solid var(--line); border-radius: 10px;
+      border: 1.5px solid var(--line); border-radius: 11px;
       padding: 9px 12px; font-family: inherit; font-size: 0.93rem;
-      background: #f8faf9; color: var(--ink);
+      background: #f8fcfb; color: var(--ink);
     }
+    input:focus, select:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(14, 116, 144, 0.12); }
     .btn {
-      border: 1px solid var(--line); border-radius: 10px; padding: 9px 15px;
+      border: 1px solid var(--line); border-radius: 11px; padding: 9px 16px;
       font-family: inherit; font-weight: 800; cursor: pointer;
-      background: #f4f7f5; color: var(--ink);
+      background: #f0f7f4; color: var(--ink);
     }
-    .btn-pine { background: var(--pine); color: #fff; border-color: var(--pine); }
-    .btn-gold { background: var(--gold); color: var(--ink); border-color: var(--gold); }
-    .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .btn-pine { background: linear-gradient(135deg, #0a5c46, #128061); color: #fff; border: 0; }
+    .btn-teal { background: linear-gradient(135deg, #0e7490, #0284c7); color: #fff; border: 0; }
+    .btn-gold { background: linear-gradient(135deg, #d4a024, #eab308); color: #1a241f; border: 0; }
+    .btn-danger { background: linear-gradient(135deg, #b42318, #dc2626); color: #fff; border: 0; }
 
     .list { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
     .list-row {
       display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
-      border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; background: #fcfefd;
+      border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #fcfffe;
     }
-    .avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); background: var(--pine-soft); }
+    .avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); background: #e6f7f1; }
     .honor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 8px; }
-    .honor-card { border: 1px solid rgba(194, 152, 59, 0.55); background: var(--gold-soft); border-radius: 14px; padding: 10px; text-align: center; }
+    .honor-card {
+      border: 1.5px solid rgba(212, 160, 36, 0.65);
+      background: linear-gradient(180deg, #fffdf5 0%, #fef3d1 100%);
+      border-radius: 16px;
+      padding: 10px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(212, 160, 36, 0.12);
+    }
     .honor-card img { width: 100%; height: 104px; object-fit: cover; border-radius: 10px; margin-bottom: 6px; }
-    .file-btn { border: 1px dashed var(--pine); padding: 8px 12px; border-radius: 10px; cursor: pointer; color: var(--pine); font-weight: 700; font-size: 0.9rem; background: #fff; }
+    .file-btn { border: 1.5px dashed var(--teal); padding: 8px 12px; border-radius: 10px; cursor: pointer; color: var(--teal); font-weight: 800; font-size: 0.9rem; background: #f0f9ff; }
     .hidden { display: none !important; }
-    .site-foot { text-align: center; padding: 20px 14px; background: var(--card); border-top: 1px solid var(--line); color: var(--muted); font-weight: 800; }
+    .site-foot {
+      text-align: center; padding: 20px 14px;
+      background: linear-gradient(90deg, #084a38, #0e7490, #084a38);
+      color: #fff; font-weight: 900; border-top: 3px solid var(--gold);
+    }
   </style>
 </head>
 <body class="notranslate" translate="no">
@@ -244,7 +279,7 @@
         <button type="button" class="btn btn-danger hidden" id="logoutBtn">خروج</button>
       </div>
     </div>
-    <div class="gold-divider"></div>
+    <div class="rainbow-bar"></div>
   </header>
 
   <div class="marquee-bar">
@@ -279,19 +314,19 @@
     </section>
 
     <section class="grid-main">
-      <div class="box">
+      <div class="box box-accent-teal">
         <div class="box-head">
           <h2>الركن المرئي للمدرسة</h2>
           <span class="pill" id="mediaCaption">بانتظار نشر الإدارة</span>
         </div>
         <div class="media-box" id="mediaStage">
-          <strong style="color:var(--pine);">صور وفيديوهات المدرسة</strong>
+          <strong style="color:var(--teal);">صور وفيديوهات المدرسة</strong>
           <span>تُعرض هنا منشورات المدير الخاصة بالمدرسة المختارة.</span>
         </div>
       </div>
 
       <div class="stack">
-        <div class="box" id="loginBox">
+        <div class="box box-accent-gold" id="loginBox">
           <div class="box-head">
             <h3>الدخول بالرمز السري</h3>
             <span class="pill">عزل كامل</span>
@@ -311,7 +346,7 @@
           <div id="loginError" class="alert-note hidden" style="margin-top:8px;"></div>
         </div>
 
-        <div class="box">
+        <div class="box box-accent-pine">
           <div class="box-head">
             <h3>التبرعات وأصدقاء المدرسة</h3>
             <span class="pill">دعم مستقل</span>
@@ -326,7 +361,7 @@
       </div>
     </section>
 
-    <section class="box">
+    <section class="box box-accent-coral">
       <div class="box-head">
         <h2>متفوقو المدرسة</h2>
         <span class="pill" id="honorSchoolLabel">البراء بن عازب</span>
@@ -335,7 +370,7 @@
     </section>
 
     <!-- 1) لوحة المصمم -->
-    <section class="box hidden" id="designerPanel" style="border-color:var(--gold);">
+    <section class="box box-accent-gold hidden" id="designerPanel">
       <div class="box-head">
         <strong>لوحة المصمم (محمد عبد الكريم) — تعيين المدراء وتوليد رموزهم</strong>
         <span class="pill">المصمم</span>
@@ -353,16 +388,16 @@
     </section>
 
     <!-- 2) لوحة المدير -->
-    <section class="box hidden" id="principalPanel">
+    <section class="box box-accent-teal hidden" id="principalPanel">
       <div class="box-head">
         <strong>لوحة المدير — تثبيت الحرم وإشراف الغرف ونشر المحتوى</strong>
         <span class="pill">المدير</span>
       </div>
 
-      <div class="box" style="background:#f9fbfa; margin-bottom:12px;">
+      <div class="box" style="background:#f4fbf8; margin-bottom:12px;">
         <div class="box-head"><strong>تثبيت حرم المدرسة على الخريطة (GPS)</strong></div>
         <div class="controls">
-          <button type="button" class="btn btn-pine" id="captureCampusBtn">التقاط موقعي الحالي كحرم</button>
+          <button type="button" class="btn btn-teal" id="captureCampusBtn">التقاط موقعي الحالي كحرم</button>
           <input type="number" id="campusRadiusInput" value="250" min="30" max="5000" style="max-width:130px;" />
           <span class="brand-sub">متر</span>
         </div>
@@ -376,7 +411,7 @@
         <input type="text" id="teacherSubjectInput" placeholder="المادة أو الشعبة" />
         <button type="button" class="btn btn-pine" id="createTeacherBtn">تسمية وتوليد رمز المعلمة</button>
       </div>
-      <div id="generatedTeacherBox" class="hidden" style="margin-top:10px; padding:10px; background:var(--pine-soft); border:1px solid var(--pine); border-radius:10px;"></div>
+      <div id="generatedTeacherBox" class="hidden" style="margin-top:10px; padding:10px; background:#e6f7f1; border:1px solid var(--pine); border-radius:10px;"></div>
       <ul class="list" id="teachersList"></ul>
 
       <div class="box hidden" id="principalRoomInspection" style="margin-top:12px; background:var(--gold-soft); border-color:var(--gold);">
@@ -395,7 +430,7 @@
         <div class="controls">
           <input type="file" id="mediaUploadInput" accept="image/*,video/*" />
           <input type="text" id="mediaCaptionInput" placeholder="تعليق الصورة أو الفيديو" />
-          <button type="button" class="btn btn-pine" id="publishAnnBtn">نشر الإعلان والوسائط</button>
+          <button type="button" class="btn btn-teal" id="publishAnnBtn">نشر الإعلان والوسائط</button>
         </div>
         <div class="controls">
           <input type="text" id="principalHonorNameInput" placeholder="اسم الطالب المتفوق على مستوى المدرسة" />
@@ -412,7 +447,7 @@
     </section>
 
     <!-- 3) الصفحة المستقلة للمعلمة -->
-    <section class="box hidden" id="teacherPanel" style="border-color:var(--pine);">
+    <section class="box box-accent-pine hidden" id="teacherPanel">
       <div class="box-head">
         <div>
           <h3 id="teacherPageTitle">صفحة المعلمة المستقلة</h3>
@@ -424,7 +459,7 @@
         </div>
       </div>
 
-      <div class="box" style="background:#f9fbfa; margin-bottom:12px;">
+      <div class="box" style="background:#f4fbf8; margin-bottom:12px;">
         <div class="box-head">
           <strong>حضور المعلمة على الخريطة (ضمن حرم المدرسة)</strong>
           <div class="controls">
@@ -440,7 +475,7 @@
         <label class="file-btn">صورة الطالب <input type="file" id="studentPhotoInput" accept="image/*" hidden /></label>
         <button type="button" class="btn btn-pine" id="createStudentBtn">تسجيل الطالب وتوليد الرمز</button>
       </div>
-      <div id="generatedStudentBox" class="hidden" style="margin-top:10px; padding:10px; background:var(--pine-soft); border:1px solid var(--pine); border-radius:10px;"></div>
+      <div id="generatedStudentBox" class="hidden" style="margin-top:10px; padding:10px; background:#e6f7f1; border:1px solid var(--pine); border-radius:10px;"></div>
       <ul class="list" id="studentsList"></ul>
 
       <div class="box" style="margin-top:12px;">
@@ -448,7 +483,7 @@
         <div class="controls">
           <input type="text" id="lessonTitleInput" placeholder="عنوان الدرس أو الوظيفة" />
           <input type="text" id="lessonDescInput" placeholder="تفاصيل الدرس أو الواجب" />
-          <button type="button" class="btn btn-pine" id="addLessonBtn">نشر الدرس</button>
+          <button type="button" class="btn btn-teal" id="addLessonBtn">نشر الدرس</button>
         </div>
         <ul class="list" id="teacherLessonsList"></ul>
       </div>
@@ -467,7 +502,7 @@
         <div class="box-head"><strong>المتفوقون في صفي (صور)</strong></div>
         <div class="controls">
           <input type="text" id="honorNameInput" placeholder="اسم الطالب المتفوق" />
-          <label class="file-btn" style="border-color:var(--gold); color:#5a4308;">صورة المتفوق <input type="file" id="honorPhotoInput" accept="image/*" hidden /></label>
+          <label class="file-btn" style="border-color:var(--gold); color:#5c4306; background:var(--gold-soft);">صورة المتفوق <input type="file" id="honorPhotoInput" accept="image/*" hidden /></label>
           <button type="button" class="btn btn-gold" id="addHonorBtn">إضافة لصفحة المتفوقين</button>
         </div>
         <div class="honor-grid" id="teacherHonorGrid"></div>
@@ -475,7 +510,7 @@
     </section>
 
     <!-- 4) صفحة الطالب المستقلة -->
-    <section class="box hidden" id="studentPagePanel" style="border-color:var(--pine);">
+    <section class="box box-accent-teal hidden" id="studentPagePanel">
       <div class="box-head">
         <div class="controls">
           <img id="spAvatar" class="avatar" src="" alt="صورة الطالب" />
@@ -491,13 +526,13 @@
       </div>
 
       <div class="grid-main">
-        <div class="box" style="background:#f9fbfa;">
+        <div class="box" style="background:#f4fbf8;">
           <strong>كفاءة الطالب والملاحظة (3 أيام)</strong>
           <div id="spEfficiency" style="margin-top:6px; font-weight:800; color:var(--pine);"></div>
           <div id="spNote" style="margin-top:6px;"></div>
           <div id="spPunishments" style="margin-top:8px;"></div>
         </div>
-        <div class="box" style="background:#f9fbfa;">
+        <div class="box" style="background:#f0f9ff;">
           <strong>الدروس والوظائف التي أعطتها المعلمة</strong>
           <ul class="list" id="spLessonsList"></ul>
         </div>
@@ -522,7 +557,7 @@
     /* تصميم وتطوير: محمد عبد الكريم */
     (function () {
       const DESIGNER_KEY = 'MAK-DESIGNER-99';
-      const DB_KEY = 'batma_portal_clean_v2';
+      const DB_KEY = 'batma_portal_colorful_v1';
       const SCHOOLS = {
         bara: {
           pill: 'مدرسة البراء بن عازب',
@@ -612,7 +647,7 @@
         document.getElementById('mediaCaption').textContent = m.caption || 'بانتظار نشر الإدارة';
         document.getElementById('mediaStage').innerHTML = m.html
           ? m.html
-          : '<strong style="color:var(--pine);">صور وفيديوهات المدرسة</strong><span>تُعرض هنا منشورات المدير الخاصة بالمدرسة المختارة.</span>';
+          : '<strong style="color:var(--teal);">صور وفيديوهات المدرسة</strong><span>تُعرض هنا منشورات المدير الخاصة بالمدرسة المختارة.</span>';
 
         const state = db.muezzinEnabled ? 'مُفعّل' : 'مُلغى';
         document.getElementById('muezzinState').textContent = state;
