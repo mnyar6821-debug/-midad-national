@@ -10,14 +10,13 @@
       --ink: #12211c;
       --muted: #4f635c;
       --bg-grad: linear-gradient(135deg, #e7f6f1 0%, #f9f3e3 50%, #e7f1fa 100%);
-      --card: rgba(255, 255, 255, 0.94);
+      --card: rgba(255, 255, 255, 0.96);
       --pine: #0a5c46;
       --pine-2: #128061;
       --teal: #0e7490;
       --gold: #d4a024;
       --gold-soft: #fff8e6;
       --coral: #c2410c;
-      --coral-soft: #fff1eb;
       --line: #d4e3dc;
       --danger: #b42318;
       --danger-soft: #fef3f2;
@@ -34,8 +33,7 @@
 
     /* الترويسة */
     .site-head {
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.98);
       border-bottom: 1px solid var(--line);
       position: sticky;
       top: 0;
@@ -43,7 +41,7 @@
       box-shadow: 0 4px 18px rgba(10, 92, 70, 0.08);
     }
     .head-wrap {
-      max-width: 1180px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 12px 16px;
       display: flex;
@@ -59,21 +57,17 @@
       border: 2px solid var(--gold);
       color: #fff; font-weight: 900; font-size: 1.25rem;
       display: grid; place-items: center;
-      box-shadow: 0 4px 12px rgba(14, 116, 144, 0.25);
     }
     .brand-title { font-weight: 900; font-size: 1.08rem; color: var(--pine); }
     .brand-sub { font-size: 0.86rem; color: var(--muted); font-weight: 700; }
-    .rainbow-bar {
-      height: 4px;
-      background: linear-gradient(90deg, #0a5c46, #0e7490, #d4a024, #0a5c46);
-    }
+    .rainbow-bar { height: 4px; background: linear-gradient(90deg, #0a5c46, #0e7490, #d4a024, #0a5c46); }
 
-    /* الشريط المتحرك */
+    /* الشريط الإخباري المتحرك */
     .marquee-bar {
       background: linear-gradient(90deg, #084a38, #0e7490, #084a38);
       color: #fff;
       overflow: hidden;
-      padding: 8px 0;
+      padding: 9px 0;
       border-bottom: 2px solid var(--gold);
     }
     .marquee-text {
@@ -81,8 +75,8 @@
       white-space: nowrap;
       padding-right: 100%;
       animation: marqueeRun 26s linear infinite;
-      font-weight: 700;
-      font-size: 0.93rem;
+      font-weight: 800;
+      font-size: 0.94rem;
     }
     .marquee-bar:hover .marquee-text { animation-play-state: paused; }
     @keyframes marqueeRun {
@@ -90,73 +84,24 @@
       100% { transform: translateX(100%); }
     }
 
-    .page { max-width: 1180px; margin: 22px auto; padding: 0 16px 48px; display: grid; gap: 18px; }
-
-    /* الواجهة الافتتاحية الملونة */
-    .hero {
-      background: linear-gradient(135deg, #0a5c46 0%, #0e7490 55%, #164e63 100%);
-      color: #fff;
-      border-radius: 24px;
-      padding: 26px;
-      border: 2px solid rgba(244, 208, 111, 0.7);
+    /* التخطيط العام: عمود أيمن لخيارات الدخول + عمود أيسر للمحتوى */
+    .page {
+      max-width: 1240px;
+      margin: 20px auto;
+      padding: 0 16px 48px;
       display: grid;
-      grid-template-columns: 1.45fr 0.9fr;
+      grid-template-columns: 340px minmax(0, 1fr);
       gap: 18px;
-      align-items: center;
-      box-shadow: 0 14px 32px rgba(10, 92, 70, 0.2);
+      align-items: start;
     }
-    @media (max-width: 840px) { .hero { grid-template-columns: 1fr; } }
-    .hero-tag {
-      display: inline-block;
-      background: linear-gradient(90deg, #d4a024, #f5c956);
-      color: #18221e;
-      padding: 4px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 900;
+    @media (max-width: 960px) {
+      .page { grid-template-columns: 1fr; }
     }
-    .hero h1 { margin: 12px 0 6px; font-size: 1.56rem; font-weight: 900; }
-    .hero p { margin: 0; color: #e4f7f2; font-size: 0.96rem; }
 
-    .hero-meta {
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(244, 208, 111, 0.55);
-      border-radius: 18px;
-      padding: 16px;
-      display: grid;
-      gap: 10px;
-    }
-    .meta-row { display: flex; justify-content: space-between; gap: 10px; font-size: 0.94rem; padding-bottom: 6px; border-bottom: 1px dashed rgba(255,255,255,0.22); }
-    .meta-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .right-rail { display: grid; gap: 14px; position: sticky; top: 82px; }
+    @media (max-width: 960px) { .right-rail { position: static; } }
 
-    /* بطاقتا المدرستين الملونتان */
-    .school-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
-    .school-tab {
-      background: var(--card);
-      border: 2px solid var(--line);
-      border-radius: 18px;
-      padding: 18px;
-      text-align: right;
-      cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-    }
-    .school-tab:hover { transform: translateY(-2px); }
-    .school-tab[data-school="bara"].active {
-      background: linear-gradient(135deg, #e6f7f1, #ffffff);
-      border-color: var(--pine);
-      box-shadow: 0 8px 20px rgba(10, 92, 70, 0.14);
-    }
-    .school-tab[data-school="nabaa"].active {
-      background: linear-gradient(135deg, #fff6df, #ffffff);
-      border-color: var(--gold);
-      box-shadow: 0 8px 20px rgba(212, 160, 36, 0.18);
-    }
-    .school-tab strong { display: block; color: var(--pine); font-size: 1.06rem; margin-bottom: 4px; }
-    .school-tab small { color: var(--muted); font-size: 0.88rem; font-weight: 600; }
-
-    .grid-main { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 16px; }
-    @media (max-width: 880px) { .grid-main { grid-template-columns: 1fr; } }
+    .left-main { display: grid; gap: 16px; }
 
     .box {
       background: var(--card);
@@ -170,15 +115,15 @@
     .box-accent-teal { border-top: 5px solid var(--teal); }
     .box-accent-coral { border-top: 5px solid var(--coral); }
 
-    .box-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
-    .box-head h2, .box-head h3, .box-head strong { margin: 0; font-size: 1.06rem; color: var(--pine); }
+    .box-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .box-head h2, .box-head h3, .box-head strong { margin: 0; font-size: 1.04rem; color: var(--pine); }
 
     .pill {
       display: inline-block;
       background: linear-gradient(135deg, #e0f2fe, #e6f7f1);
       color: var(--teal);
       border: 1px solid rgba(14, 116, 144, 0.25);
-      padding: 3px 12px;
+      padding: 3px 11px;
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 800;
@@ -204,32 +149,117 @@
       font-weight: 700;
     }
 
+    /* خيارات الدخول لكل مدرسة على اليمين */
+    .school-switcher { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .school-btn {
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 10px;
+      background: #f8fcfb;
+      text-align: right;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .school-btn strong { display: block; font-size: 0.88rem; color: var(--pine); }
+    .school-btn small { color: var(--muted); font-size: 0.76rem; }
+    .school-btn.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      box-shadow: 0 4px 12px rgba(212, 160, 36, 0.16);
+    }
+
+    .entry-grid { display: grid; gap: 8px; }
+    .entry-option {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 13px;
+      border-radius: 13px;
+      border: 1.5px solid var(--line);
+      background: #fcfefd;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--ink);
+      transition: 0.15s ease;
+    }
+    .entry-option:hover, .entry-option.active {
+      border-color: var(--pine);
+      background: #e6f7f1;
+      color: var(--pine);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0a5c46 0%, #0e7490 55%, #164e63 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 22px;
+      border: 2px solid rgba(244, 208, 111, 0.7);
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr;
+      gap: 16px;
+      align-items: center;
+    }
+    @media (max-width: 740px) { .hero { grid-template-columns: 1fr; } }
+    .hero-tag {
+      display: inline-block;
+      background: linear-gradient(90deg, #d4a024, #f5c956);
+      color: #18221e;
+      padding: 3px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 900;
+    }
+    .hero h1 { margin: 10px 0 4px; font-size: 1.42rem; font-weight: 900; }
+    .hero p { margin: 0; color: #e4f7f2; font-size: 0.93rem; }
+    .hero-meta {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(244, 208, 111, 0.55);
+      border-radius: 16px;
+      padding: 14px;
+      display: grid;
+      gap: 8px;
+    }
+    .meta-row { display: flex; justify-content: space-between; gap: 8px; font-size: 0.9rem; }
+
+    .notice-card {
+      background: linear-gradient(135deg, #fffdf5, #f4fbf8);
+      border: 1.5px solid rgba(212, 160, 36, 0.55);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .notice-title { font-weight: 900; color: var(--pine); margin-bottom: 4px; }
+    .notice-body { color: var(--ink); font-size: 0.94rem; white-space: pre-line; }
+
     .media-box {
-      min-height: 270px;
+      min-height: 250px;
       border-radius: 16px;
       border: 2px dashed rgba(14, 116, 144, 0.35);
       background: linear-gradient(135deg, #f0f9ff 0%, #ecfbf5 55%, #fef9ec 100%);
       display: grid;
       place-content: center;
       text-align: center;
-      padding: 20px;
+      padding: 18px;
       color: var(--muted);
       gap: 6px;
       overflow: hidden;
     }
     .media-box img, .media-box video { width: 100%; max-height: 360px; object-fit: contain; border-radius: 12px; display: block; }
 
-    .stack { display: grid; gap: 14px; }
+    .stack { display: grid; gap: 12px; }
     .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     input, select, textarea {
       flex: 1; min-width: 140px;
       border: 1.5px solid var(--line); border-radius: 11px;
-      padding: 9px 12px; font-family: inherit; font-size: 0.93rem;
+      padding: 9px 12px; font-family: inherit; font-size: 0.92rem;
       background: #f8fcfb; color: var(--ink);
     }
-    input:focus, select:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(14, 116, 144, 0.12); }
+    textarea { min-height: 84px; resize: vertical; }
     .btn {
-      border: 1px solid var(--line); border-radius: 11px; padding: 9px 16px;
+      border: 1px solid var(--line); border-radius: 11px; padding: 9px 15px;
       font-family: inherit; font-weight: 800; cursor: pointer;
       background: #f0f7f4; color: var(--ink);
     }
@@ -244,17 +274,10 @@
       border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #fcfffe;
     }
     .avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); background: #e6f7f1; }
-    .honor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 8px; }
-    .honor-card {
-      border: 1.5px solid rgba(212, 160, 36, 0.65);
-      background: linear-gradient(180deg, #fffdf5 0%, #fef3d1 100%);
-      border-radius: 16px;
-      padding: 10px;
-      text-align: center;
-      box-shadow: 0 4px 12px rgba(212, 160, 36, 0.12);
-    }
-    .honor-card img { width: 100%; height: 104px; object-fit: cover; border-radius: 10px; margin-bottom: 6px; }
-    .file-btn { border: 1.5px dashed var(--teal); padding: 8px 12px; border-radius: 10px; cursor: pointer; color: var(--teal); font-weight: 800; font-size: 0.9rem; background: #f0f9ff; }
+    .honor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 12px; margin-top: 8px; }
+    .honor-card { border: 1.5px solid rgba(212, 160, 36, 0.65); background: linear-gradient(180deg, #fffdf5 0%, #fef3d1 100%); border-radius: 16px; padding: 10px; text-align: center; }
+    .honor-card img { width: 100%; height: 102px; object-fit: cover; border-radius: 10px; margin-bottom: 6px; }
+    .file-btn { border: 1.5px dashed var(--teal); padding: 8px 12px; border-radius: 10px; cursor: pointer; color: var(--teal); font-weight: 800; font-size: 0.88rem; background: #f0f9ff; }
     .hidden { display: none !important; }
     .site-foot {
       text-align: center; padding: 20px 14px;
@@ -274,7 +297,6 @@
         </div>
       </div>
       <div class="controls">
-        <span class="pill" id="activeSchoolPill">مدرسة البراء بن عازب</span>
         <span class="pill" id="sessionPill">زائر</span>
         <button type="button" class="btn btn-danger hidden" id="logoutBtn">خروج</button>
       </div>
@@ -289,265 +311,303 @@
   </div>
 
   <main class="page">
-    <section class="hero">
-      <div>
-        <span class="hero-tag">بوابة تعليمية رسمية</span>
-        <h1 id="bannerTitle">مدرسة البراء بن عازب الإعدادية والثانوية</h1>
-        <p id="bannerDesc">المرحلة الإعدادية والثانوية (علمي وأدبي فقط) — متابعة الإعلانات والوسائط والمتفوقين بخصوصية كاملة.</p>
-      </div>
-      <div class="hero-meta">
-        <div class="meta-row"><span>طقس البطمة (مثبّت)</span><strong>معتدل</strong></div>
-        <div class="meta-row"><span>توقيت دمشق</span><strong id="damascusClock">--:--</strong></div>
-        <div class="meta-row"><span>الأذان</span><strong id="muezzinState">مُفعّل</strong></div>
-      </div>
-    </section>
-
-    <section class="school-tabs">
-      <button type="button" class="school-tab active" data-school="bara">
-        <strong>مدرسة البراء بن عازب الإعدادية والثانوية</strong>
-        <small>علمي وأدبي فقط — قسم مستقل</small>
-      </button>
-      <button type="button" class="school-tab" data-school="nabaa">
-        <strong>مدرسة نبع العلم الابتدائية</strong>
-        <small>المرحلة الابتدائية — قسم مستقل</small>
-      </button>
-    </section>
-
-    <section class="grid-main">
-      <div class="box box-accent-teal">
+    <!-- العمود الأيمن: خيارات دخول كل مدرسة على حدة -->
+    <aside class="right-rail">
+      <div class="box box-accent-gold">
         <div class="box-head">
-          <h2>الركن المرئي للمدرسة</h2>
-          <span class="pill" id="mediaCaption">بانتظار نشر الإدارة</span>
+          <strong>خيارات الدخول لكل مدرسة</strong>
+          <span class="pill" id="railSchoolBadge">البراء بن عازب</span>
         </div>
+
+        <div class="school-switcher">
+          <button type="button" class="school-btn active" data-school="bara">
+            <strong>البراء بن عازب</strong>
+            <small>إعدادي وثانوي</small>
+          </button>
+          <button type="button" class="school-btn" data-school="nabaa">
+            <strong>نبع العلم</strong>
+            <small>ابتدائية</small>
+          </button>
+        </div>
+
+        <div class="entry-grid" id="entryOptions">
+          <button type="button" class="entry-option active" data-mode="friends">
+            <span>أصدقاء المدرسة</span>
+            <small>تبرعات ودعم</small>
+          </button>
+          <button type="button" class="entry-option" data-mode="parent">
+            <span>ولي الأمر</span>
+            <small>صفحة الطالب</small>
+          </button>
+          <button type="button" class="entry-option" data-mode="teacher">
+            <span>المعلم / المعلمة</span>
+            <small>غرفة الصف</small>
+          </button>
+          <button type="button" class="entry-option" data-mode="admin">
+            <span>الإدارة / المصمم</span>
+            <small>المدير أو المفتاح</small>
+          </button>
+        </div>
+
+        <div id="entryLoginForm" class="stack hidden" style="margin-top:12px;">
+          <div id="entryHint" class="brand-sub" style="font-weight:700; color:var(--pine);"></div>
+          <input
+            type="password"
+            id="loginCodeInput"
+            dir="ltr"
+            translate="no"
+            placeholder="أدخل الرمز السري"
+            autocomplete="off"
+            style="text-align:center; font-family:monospace; letter-spacing:0.5px;"
+          />
+          <button type="button" class="btn btn-gold" id="loginBtn">دخول</button>
+          <div id="loginError" class="alert-note hidden"></div>
+        </div>
+      </div>
+
+      <div class="box box-accent-pine" id="friendsRailBox">
+        <div class="box-head">
+          <strong>أصدقاء المدرسة</strong>
+          <span class="pill" id="friendsSchoolTag">البراء بن عازب</span>
+        </div>
+        <div class="stack">
+          <input type="text" id="donorName" placeholder="اسم الصديق أو المبادرة" />
+          <input type="text" id="donorSupport" placeholder="نوع الدعم أو المبلغ" />
+          <button type="button" class="btn btn-pine" id="addDonorBtn">تسجيل الدعم</button>
+        </div>
+        <ul class="list" id="donorList"></ul>
+      </div>
+    </aside>
+
+    <!-- العمود الأيسر: الواجهة الكاملة للإعلان والشريط الإخباري والوسائط والمتفوقين -->
+    <section class="left-main">
+      <section class="hero">
+        <div>
+          <span class="hero-tag">بوابة تعليمية رسمية</span>
+          <h1 id="bannerTitle">مدرسة البراء بن عازب الإعدادية والثانوية</h1>
+          <p id="bannerDesc">المرحلة الإعدادية والثانوية (علمي وأدبي فقط) — قسم مستقل.</p>
+        </div>
+        <div class="hero-meta">
+          <div class="meta-row"><span>طقس البطمة (مثبّت)</span><strong>معتدل</strong></div>
+          <div class="meta-row"><span>توقيت دمشق</span><strong id="damascusClock">--:--</strong></div>
+          <div class="meta-row"><span>الأذان</span><strong id="muezzinState">مُفعّل</strong></div>
+        </div>
+      </section>
+
+      <!-- الصفحة الكاملة للإعلان والشريط الإخباري -->
+      <section class="box box-accent-teal">
+        <div class="box-head">
+          <h2>الإعلان الرسمي والشريط الإخباري</h2>
+          <span class="pill" id="announcementSchoolLabel">البراء بن عازب</span>
+        </div>
+
+        <div class="notice-card">
+          <div class="notice-title" id="noticeTitle">تعميم الدوام والمتابعة</div>
+          <div class="notice-body" id="noticeBody">يرجى الالتزام بالدوام المدرسي ومتابعة التحديثات اليومية الخاصة بالمدرسة.</div>
+        </div>
+
         <div class="media-box" id="mediaStage">
           <strong style="color:var(--teal);">صور وفيديوهات المدرسة</strong>
-          <span>تُعرض هنا منشورات المدير الخاصة بالمدرسة المختارة.</span>
+          <span id="mediaCaption">بانتظار نشر الإدارة</span>
         </div>
-      </div>
+      </section>
 
-      <div class="stack">
-        <div class="box box-accent-gold" id="loginBox">
-          <div class="box-head">
-            <h3>الدخول بالرمز السري</h3>
-            <span class="pill">عزل كامل</span>
-          </div>
-          <div class="controls">
-            <input
-              type="password"
-              id="loginCodeInput"
-              dir="ltr"
-              translate="no"
-              placeholder="MAK-DESIGNER-99"
-              autocomplete="off"
-              style="text-align:center; font-family:monospace; letter-spacing:0.5px;"
-            />
-            <button type="button" class="btn btn-gold" id="loginBtn">دخول</button>
-          </div>
-          <div id="loginError" class="alert-note hidden" style="margin-top:8px;"></div>
-        </div>
-
-        <div class="box box-accent-pine">
-          <div class="box-head">
-            <h3>التبرعات وأصدقاء المدرسة</h3>
-            <span class="pill">دعم مستقل</span>
-          </div>
-          <div class="controls">
-            <input type="text" id="donorName" placeholder="اسم المتبرع أو المبادرة" />
-            <input type="text" id="donorSupport" placeholder="نوع الدعم أو المبلغ" />
-            <button type="button" class="btn btn-pine" id="addDonorBtn">تسجيل</button>
-          </div>
-          <ul class="list" id="donorList"></ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="box box-accent-coral">
-      <div class="box-head">
-        <h2>متفوقو المدرسة</h2>
-        <span class="pill" id="honorSchoolLabel">البراء بن عازب</span>
-      </div>
-      <div class="honor-grid" id="schoolHonorGrid"></div>
-    </section>
-
-    <!-- 1) لوحة المصمم -->
-    <section class="box box-accent-gold hidden" id="designerPanel">
-      <div class="box-head">
-        <strong>لوحة المصمم (محمد عبد الكريم) — تعيين المدراء وتوليد رموزهم</strong>
-        <span class="pill">المصمم</span>
-      </div>
-      <div class="controls">
-        <select id="principalSchoolSelect">
-          <option value="bara">مدرسة البراء بن عازب الإعدادية والثانوية</option>
-          <option value="nabaa">مدرسة نبع العلم الابتدائية</option>
-        </select>
-        <input type="text" id="principalNameInput" placeholder="اسم المدير أو المديرة" />
-        <button type="button" class="btn btn-gold" id="createPrincipalBtn">تعيين وتوليد رمز</button>
-      </div>
-      <div id="generatedPrincipalBox" class="hidden" style="margin-top:10px; padding:10px; background:var(--gold-soft); border:1px solid var(--gold); border-radius:10px;"></div>
-      <ul class="list" id="principalsList"></ul>
-    </section>
-
-    <!-- 2) لوحة المدير -->
-    <section class="box box-accent-teal hidden" id="principalPanel">
-      <div class="box-head">
-        <strong>لوحة المدير — تثبيت الحرم وإشراف الغرف ونشر المحتوى</strong>
-        <span class="pill">المدير</span>
-      </div>
-
-      <div class="box" style="background:#f4fbf8; margin-bottom:12px;">
-        <div class="box-head"><strong>تثبيت حرم المدرسة على الخريطة (GPS)</strong></div>
-        <div class="controls">
-          <button type="button" class="btn btn-teal" id="captureCampusBtn">التقاط موقعي الحالي كحرم</button>
-          <input type="number" id="campusRadiusInput" value="250" min="30" max="5000" style="max-width:130px;" />
-          <span class="brand-sub">متر</span>
-        </div>
-        <div id="campusStatus" class="brand-sub" style="margin-top:6px; color:var(--pine); font-weight:700;"></div>
-      </div>
-
-      <div id="principalAlertsBox" class="stack" style="margin-bottom:12px;"></div>
-
-      <div class="controls">
-        <input type="text" id="teacherNameInput" placeholder="اسم المعلم أو المعلمة" />
-        <input type="text" id="teacherSubjectInput" placeholder="المادة أو الشعبة" />
-        <button type="button" class="btn btn-pine" id="createTeacherBtn">تسمية وتوليد رمز المعلمة</button>
-      </div>
-      <div id="generatedTeacherBox" class="hidden" style="margin-top:10px; padding:10px; background:#e6f7f1; border:1px solid var(--pine); border-radius:10px;"></div>
-      <ul class="list" id="teachersList"></ul>
-
-      <div class="box hidden" id="principalRoomInspection" style="margin-top:12px; background:var(--gold-soft); border-color:var(--gold);">
+      <section class="box box-accent-coral">
         <div class="box-head">
-          <strong id="inspectRoomTitle"></strong>
-          <button type="button" class="btn" id="closeInspectRoomBtn">إغلاق المعاينة</button>
+          <h2>متفوقو المدرسة</h2>
+          <span class="pill" id="honorSchoolLabel">البراء بن عازب</span>
         </div>
-        <div id="inspectRoomSummary" class="brand-sub"></div>
-        <ul class="list" id="inspectRoomStudents"></ul>
-      </div>
+        <div class="honor-grid" id="schoolHonorGrid"></div>
+      </section>
 
-      <hr style="border:0; border-top:1px solid var(--line); margin:16px 0;" />
-      <div class="stack">
-        <strong>نشر إعلانات المدرسة، الصور، مقاطع الفيديو، متفوقي المدرسة + الأذان</strong>
-        <input type="text" id="tickerInput" placeholder="نص الإعلان الكتابي المتحرك للمدرسة" />
-        <div class="controls">
-          <input type="file" id="mediaUploadInput" accept="image/*,video/*" />
-          <input type="text" id="mediaCaptionInput" placeholder="تعليق الصورة أو الفيديو" />
-          <button type="button" class="btn btn-teal" id="publishAnnBtn">نشر الإعلان والوسائط</button>
-        </div>
-        <div class="controls">
-          <input type="text" id="principalHonorNameInput" placeholder="اسم الطالب المتفوق على مستوى المدرسة" />
-          <label class="file-btn">صورة المتفوق <input type="file" id="principalHonorPhotoInput" accept="image/*" hidden /></label>
-          <button type="button" class="btn btn-gold" id="addPrincipalHonorBtn">نشر صورة متفوق المدرسة</button>
-        </div>
-        <div class="controls">
-          <label class="file-btn">رفع صوت الأذان من الهاتف <input type="file" id="muezzinInput" accept="audio/*" hidden /></label>
-          <button type="button" class="btn" id="toggleMuezzinBtn">تفعيل أو إلغاء الأذان</button>
-          <span class="pill" id="muezzinBadge">مُفعّل</span>
-        </div>
-        <audio id="muezzinPlayer" controls style="width:100%;"></audio>
-      </div>
-    </section>
-
-    <!-- 3) الصفحة المستقلة للمعلمة -->
-    <section class="box box-accent-pine hidden" id="teacherPanel">
-      <div class="box-head">
-        <div>
-          <h3 id="teacherPageTitle">صفحة المعلمة المستقلة</h3>
-          <div id="teacherPageMeta" class="brand-sub"></div>
-        </div>
-        <div class="controls">
-          <span class="pill" id="teacherStudentCount">عدد الطلاب: 0</span>
-          <button type="button" class="btn btn-danger" id="teacherEmergencyBtn">إنذار طوارئ للمدير</button>
-        </div>
-      </div>
-
-      <div class="box" style="background:#f4fbf8; margin-bottom:12px;">
+      <!-- 1) لوحة المصمم -->
+      <section class="box box-accent-gold hidden" id="designerPanel">
         <div class="box-head">
-          <strong>حضور المعلمة على الخريطة (ضمن حرم المدرسة)</strong>
-          <div class="controls">
-            <button type="button" class="btn btn-pine" id="teacherPresentGpsBtn">تسجيل حضوري (GPS)</button>
-            <button type="button" class="btn" id="teacherAbsentBtn">تسجيل غياب</button>
+          <strong>لوحة المصمم (محمد عبد الكريم) — تعيين المدراء وتوليد رموزهم</strong>
+          <span class="pill">المصمم</span>
+        </div>
+        <div class="controls">
+          <select id="principalSchoolSelect">
+            <option value="bara">مدرسة البراء بن عازب الإعدادية والثانوية</option>
+            <option value="nabaa">مدرسة نبع العلم الابتدائية</option>
+          </select>
+          <input type="text" id="principalNameInput" placeholder="اسم المدير أو المديرة" />
+          <button type="button" class="btn btn-gold" id="createPrincipalBtn">تعيين وتوليد رمز</button>
+        </div>
+        <div id="generatedPrincipalBox" class="hidden" style="margin-top:10px; padding:10px; background:var(--gold-soft); border:1px solid var(--gold); border-radius:10px;"></div>
+        <ul class="list" id="principalsList"></ul>
+      </section>
+
+      <!-- 2) لوحة المدير (إدارة كاملة للإعلان والشريط الإخباري + الحرم + المعلمين + الأذان) -->
+      <section class="box box-accent-teal hidden" id="principalPanel">
+        <div class="box-head">
+          <strong>لوحة المدير — تحرير الإعلان والشريط الإخباري والحرم والغرف</strong>
+          <span class="pill">المدير</span>
+        </div>
+
+        <div class="box" style="background:#f4fbf8; margin-bottom:12px;">
+          <div class="box-head"><strong>الإدارة الكاملة للإعلان والشريط الإخباري</strong></div>
+          <div class="stack">
+            <input type="text" id="tickerInput" placeholder="نص الشريط الإخباري المتحرك" />
+            <input type="text" id="noticeTitleInput" placeholder="عنوان الإعلان الرسمي" />
+            <textarea id="noticeBodyInput" placeholder="النص الكامل للإعلان الرسمي للمدرسة"></textarea>
+            <div class="controls">
+              <input type="file" id="mediaUploadInput" accept="image/*,video/*" />
+              <input type="text" id="mediaCaptionInput" placeholder="تعليق الصورة أو الفيديو" />
+              <button type="button" class="btn btn-teal" id="publishAnnBtn">حفظ ونشر الإعلان الكامل</button>
+            </div>
           </div>
         </div>
-        <div id="teacherGpsResult" class="brand-sub" style="font-weight:700;"></div>
-      </div>
 
-      <div class="controls">
-        <input type="text" id="studentNameInput" placeholder="اسم الطالب أو الطالبة" />
-        <label class="file-btn">صورة الطالب <input type="file" id="studentPhotoInput" accept="image/*" hidden /></label>
-        <button type="button" class="btn btn-pine" id="createStudentBtn">تسجيل الطالب وتوليد الرمز</button>
-      </div>
-      <div id="generatedStudentBox" class="hidden" style="margin-top:10px; padding:10px; background:#e6f7f1; border:1px solid var(--pine); border-radius:10px;"></div>
-      <ul class="list" id="studentsList"></ul>
-
-      <div class="box" style="margin-top:12px;">
-        <div class="box-head"><strong>الدروس والوظائف المرسلة للطلاب</strong></div>
-        <div class="controls">
-          <input type="text" id="lessonTitleInput" placeholder="عنوان الدرس أو الوظيفة" />
-          <input type="text" id="lessonDescInput" placeholder="تفاصيل الدرس أو الواجب" />
-          <button type="button" class="btn btn-teal" id="addLessonBtn">نشر الدرس</button>
+        <div class="box" style="background:#f4fbf8; margin-bottom:12px;">
+          <div class="box-head"><strong>تثبيت حرم المدرسة على الخريطة (GPS)</strong></div>
+          <div class="controls">
+            <button type="button" class="btn btn-pine" id="captureCampusBtn">التقاط موقعي الحالي كحرم</button>
+            <input type="number" id="campusRadiusInput" value="250" min="30" max="5000" style="max-width:130px;" />
+            <span class="brand-sub">متر</span>
+          </div>
+          <div id="campusStatus" class="brand-sub" style="margin-top:6px; color:var(--pine); font-weight:700;"></div>
         </div>
-        <ul class="list" id="teacherLessonsList"></ul>
-      </div>
 
-      <div class="box" style="margin-top:12px;">
-        <div class="box-head"><strong>تثبيت عقوبة على طالب واحد أو طالبين</strong></div>
+        <div id="principalAlertsBox" class="stack" style="margin-bottom:12px;"></div>
+
         <div class="controls">
-          <select id="punishStudent1"><option value="">اختر الطالب الأول</option></select>
-          <select id="punishStudent2"><option value="">طالب ثانٍ (اختياري)</option></select>
-          <input type="text" id="punishTextInput" placeholder="نص العقوبة أو التنبيه" />
-          <button type="button" class="btn btn-danger" id="applyPunishmentBtn">تثبيت العقوبة</button>
+          <input type="text" id="teacherNameInput" placeholder="اسم المعلم أو المعلمة" />
+          <input type="text" id="teacherSubjectInput" placeholder="المادة أو الشعبة" />
+          <button type="button" class="btn btn-pine" id="createTeacherBtn">تسمية وتوليد رمز المعلمة</button>
         </div>
-      </div>
+        <div id="generatedTeacherBox" class="hidden" style="margin-top:10px; padding:10px; background:#e6f7f1; border:1px solid var(--pine); border-radius:10px;"></div>
+        <ul class="list" id="teachersList"></ul>
 
-      <div class="box" style="margin-top:12px;">
-        <div class="box-head"><strong>المتفوقون في صفي (صور)</strong></div>
-        <div class="controls">
-          <input type="text" id="honorNameInput" placeholder="اسم الطالب المتفوق" />
-          <label class="file-btn" style="border-color:var(--gold); color:#5c4306; background:var(--gold-soft);">صورة المتفوق <input type="file" id="honorPhotoInput" accept="image/*" hidden /></label>
-          <button type="button" class="btn btn-gold" id="addHonorBtn">إضافة لصفحة المتفوقين</button>
+        <div class="box hidden" id="principalRoomInspection" style="margin-top:12px; background:var(--gold-soft); border-color:var(--gold);">
+          <div class="box-head">
+            <strong id="inspectRoomTitle"></strong>
+            <button type="button" class="btn" id="closeInspectRoomBtn">إغلاق المعاينة</button>
+          </div>
+          <div id="inspectRoomSummary" class="brand-sub"></div>
+          <ul class="list" id="inspectRoomStudents"></ul>
         </div>
-        <div class="honor-grid" id="teacherHonorGrid"></div>
-      </div>
-    </section>
 
-    <!-- 4) صفحة الطالب المستقلة -->
-    <section class="box box-accent-teal hidden" id="studentPagePanel">
-      <div class="box-head">
-        <div class="controls">
-          <img id="spAvatar" class="avatar" src="" alt="صورة الطالب" />
+        <hr style="border:0; border-top:1px solid var(--line); margin:16px 0;" />
+        <div class="stack">
+          <strong>متفوقو المدرسة + الأذان</strong>
+          <div class="controls">
+            <input type="text" id="principalHonorNameInput" placeholder="اسم الطالب المتفوق على مستوى المدرسة" />
+            <label class="file-btn">صورة المتفوق <input type="file" id="principalHonorPhotoInput" accept="image/*" hidden /></label>
+            <button type="button" class="btn btn-gold" id="addPrincipalHonorBtn">نشر صورة متفوق المدرسة</button>
+          </div>
+          <div class="controls">
+            <label class="file-btn">رفع صوت الأذان من الهاتف <input type="file" id="muezzinInput" accept="audio/*" hidden /></label>
+            <button type="button" class="btn" id="toggleMuezzinBtn">تفعيل أو إلغاء الأذان</button>
+            <span class="pill" id="muezzinBadge">مُفعّل</span>
+          </div>
+          <audio id="muezzinPlayer" controls style="width:100%;"></audio>
+        </div>
+      </section>
+
+      <!-- 3) الصفحة المستقلة للمعلمة -->
+      <section class="box box-accent-pine hidden" id="teacherPanel">
+        <div class="box-head">
           <div>
-            <h3 id="spName"></h3>
-            <div id="spMeta" class="brand-sub"></div>
+            <h3 id="teacherPageTitle">صفحة المعلمة المستقلة</h3>
+            <div id="teacherPageMeta" class="brand-sub"></div>
+          </div>
+          <div class="controls">
+            <span class="pill" id="teacherStudentCount">عدد الطلاب: 0</span>
+            <button type="button" class="btn btn-danger" id="teacherEmergencyBtn">إنذار طوارئ للمدير</button>
           </div>
         </div>
+
+        <div class="box" style="background:#f4fbf8; margin-bottom:12px;">
+          <div class="box-head">
+            <strong>حضور المعلمة على الخريطة (ضمن حرم المدرسة)</strong>
+            <div class="controls">
+              <button type="button" class="btn btn-pine" id="teacherPresentGpsBtn">تسجيل حضوري (GPS)</button>
+              <button type="button" class="btn" id="teacherAbsentBtn">تسجيل غياب</button>
+            </div>
+          </div>
+          <div id="teacherGpsResult" class="brand-sub" style="font-weight:700;"></div>
+        </div>
+
         <div class="controls">
-          <span class="code-badge" id="spCode" dir="ltr" translate="no"></span>
-          <button type="button" class="btn hidden" id="closeStudentPageBtn">العودة لصفحة المعلمة</button>
+          <input type="text" id="studentNameInput" placeholder="اسم الطالب أو الطالبة" />
+          <label class="file-btn">صورة الطالب <input type="file" id="studentPhotoInput" accept="image/*" hidden /></label>
+          <button type="button" class="btn btn-pine" id="createStudentBtn">تسجيل الطالب وتوليد الرمز</button>
         </div>
-      </div>
+        <div id="generatedStudentBox" class="hidden" style="margin-top:10px; padding:10px; background:#e6f7f1; border:1px solid var(--pine); border-radius:10px;"></div>
+        <ul class="list" id="studentsList"></ul>
 
-      <div class="grid-main">
-        <div class="box" style="background:#f4fbf8;">
-          <strong>كفاءة الطالب والملاحظة (3 أيام)</strong>
-          <div id="spEfficiency" style="margin-top:6px; font-weight:800; color:var(--pine);"></div>
-          <div id="spNote" style="margin-top:6px;"></div>
-          <div id="spPunishments" style="margin-top:8px;"></div>
+        <div class="box" style="margin-top:12px;">
+          <div class="box-head"><strong>الدروس والوظائف المرسلة للطلاب</strong></div>
+          <div class="controls">
+            <input type="text" id="lessonTitleInput" placeholder="عنوان الدرس أو الوظيفة" />
+            <input type="text" id="lessonDescInput" placeholder="تفاصيل الدرس أو الواجب" />
+            <button type="button" class="btn btn-teal" id="addLessonBtn">نشر الدرس</button>
+          </div>
+          <ul class="list" id="teacherLessonsList"></ul>
         </div>
-        <div class="box" style="background:#f0f9ff;">
-          <strong>الدروس والوظائف التي أعطتها المعلمة</strong>
-          <ul class="list" id="spLessonsList"></ul>
+
+        <div class="box" style="margin-top:12px;">
+          <div class="box-head"><strong>تثبيت عقوبة على طالب واحد أو طالبين</strong></div>
+          <div class="controls">
+            <select id="punishStudent1"><option value="">اختر الطالب الأول</option></select>
+            <select id="punishStudent2"><option value="">طالب ثانٍ (اختياري)</option></select>
+            <input type="text" id="punishTextInput" placeholder="نص العقوبة أو التنبيه" />
+            <button type="button" class="btn btn-danger" id="applyPunishmentBtn">تثبيت العقوبة</button>
+          </div>
         </div>
-      </div>
 
-      <div class="box" style="margin-top:12px;">
-        <strong>المتفوقون في صف المعلمة</strong>
-        <div class="honor-grid" id="spHonorGrid"></div>
-      </div>
+        <div class="box" style="margin-top:12px;">
+          <div class="box-head"><strong>المتفوقون في صفي (صور)</strong></div>
+          <div class="controls">
+            <input type="text" id="honorNameInput" placeholder="اسم الطالب المتفوق" />
+            <label class="file-btn" style="border-color:var(--gold); color:#5c4306; background:var(--gold-soft);">صورة المتفوق <input type="file" id="honorPhotoInput" accept="image/*" hidden /></label>
+            <button type="button" class="btn btn-gold" id="addHonorBtn">إضافة لصفحة المتفوقين</button>
+          </div>
+          <div class="honor-grid" id="teacherHonorGrid"></div>
+        </div>
+      </section>
 
-      <div class="controls" style="margin-top:12px;">
-        <input type="text" id="parentNoteInput" maxlength="40" placeholder="رسالة ولي الأمر للمعلمة (حد 40 حرفاً)" />
-        <button type="button" class="btn btn-pine" id="sendParentNoteBtn">إرسال</button>
-      </div>
-      <ul class="list" id="parentNotesList"></ul>
+      <!-- 4) صفحة الطالب المستقلة -->
+      <section class="box box-accent-teal hidden" id="studentPagePanel">
+        <div class="box-head">
+          <div class="controls">
+            <img id="spAvatar" class="avatar" src="" alt="صورة الطالب" />
+            <div>
+              <h3 id="spName"></h3>
+              <div id="spMeta" class="brand-sub"></div>
+            </div>
+          </div>
+          <div class="controls">
+            <span class="code-badge" id="spCode" dir="ltr" translate="no"></span>
+            <button type="button" class="btn hidden" id="closeStudentPageBtn">العودة لصفحة المعلمة</button>
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="box" style="background:#f4fbf8;">
+            <strong>كفاءة الطالب والملاحظة (3 أيام)</strong>
+            <div id="spEfficiency" style="margin-top:6px; font-weight:800; color:var(--pine);"></div>
+            <div id="spNote" style="margin-top:6px;"></div>
+            <div id="spPunishments" style="margin-top:8px;"></div>
+          </div>
+          <div class="box" style="background:#f0f9ff;">
+            <strong>الدروس والوظائف التي أعطتها المعلمة</strong>
+            <ul class="list" id="spLessonsList"></ul>
+          </div>
+        </div>
+
+        <div class="box" style="margin-top:12px;">
+          <strong>المتفوقون في صف المعلمة</strong>
+          <div class="honor-grid" id="spHonorGrid"></div>
+        </div>
+
+        <div class="controls" style="margin-top:12px;">
+          <input type="text" id="parentNoteInput" maxlength="40" placeholder="رسالة ولي الأمر للمعلمة (حد 40 حرفاً)" />
+          <button type="button" class="btn btn-pine" id="sendParentNoteBtn">إرسال</button>
+        </div>
+        <ul class="list" id="parentNotesList"></ul>
+      </section>
     </section>
   </main>
 
@@ -557,19 +617,17 @@
     /* تصميم وتطوير: محمد عبد الكريم */
     (function () {
       const DESIGNER_KEY = 'MAK-DESIGNER-99';
-      const DB_KEY = 'batma_portal_colorful_v1';
+      const DB_KEY = 'batma_portal_right_rail_v1';
       const SCHOOLS = {
         bara: {
-          pill: 'مدرسة البراء بن عازب',
+          short: 'البراء بن عازب',
           title: 'مدرسة البراء بن عازب الإعدادية والثانوية',
-          desc: 'المرحلة الإعدادية والثانوية (علمي وأدبي فقط) — متابعة الإعلانات والوسائط والمتفوقين بخصوصية كاملة.',
-          honor: 'البراء بن عازب'
+          desc: 'المرحلة الإعدادية والثانوية (علمي وأدبي فقط) — قسم مستقل.'
         },
         nabaa: {
-          pill: 'مدرسة نبع العلم الابتدائية',
+          short: 'نبع العلم',
           title: 'مدرسة نبع العلم الابتدائية',
-          desc: 'المرحلة الابتدائية — متابعة الإعلانات والوسائط والمتفوقين بخصوصية كاملة.',
-          honor: 'نبع العلم الابتدائية'
+          desc: 'المرحلة الابتدائية — قسم مستقل.'
         }
       };
 
@@ -580,8 +638,20 @@
         ],
         campuses: { bara: null, nabaa: null },
         schoolMedia: {
-          bara: { ticker: 'إعلان مدرسة البراء بن عازب — قرية البطمة: متابعة الدوام والتعاميم الرسمية.', caption: 'بانتظار نشر الإدارة', html: '' },
-          nabaa: { ticker: 'إعلان مدرسة نبع العلم الابتدائية — قرية البطمة: متابعة الدوام والتعاميم الرسمية.', caption: 'بانتظار نشر الإدارة', html: '' }
+          bara: {
+            ticker: 'إعلان مدرسة البراء بن عازب — قرية البطمة: متابعة الدوام والتعاميم الرسمية.',
+            noticeTitle: 'تعميم مدرسة البراء بن عازب',
+            noticeBody: 'يرجى الالتزام بالدوام المدرسي ومتابعة التحديثات اليومية للفرعين العلمي والأدبي.',
+            caption: 'بانتظار نشر الإدارة',
+            html: ''
+          },
+          nabaa: {
+            ticker: 'إعلان مدرسة نبع العلم الابتدائية — قرية البطمة: متابعة الدوام والتعاميم الرسمية.',
+            noticeTitle: 'تعميم مدرسة نبع العلم الابتدائية',
+            noticeBody: 'يرجى الالتزام بالدوام المدرسي ومتابعة التحديثات اليومية للمرحلة الابتدائية.',
+            caption: 'بانتظار نشر الإدارة',
+            html: ''
+          }
         },
         schoolHonors: { bara: [], nabaa: [] },
         teachers: [],
@@ -596,6 +666,7 @@
 
       let db = loadDb();
       let currentSchool = 'bara';
+      let currentMode = 'friends';
       let session = null;
       let activeStudentCode = null;
       let stagedMediaHtml = '';
@@ -631,23 +702,58 @@
       updateClock();
       setInterval(updateClock, 1000);
 
+      function syncEntryMode() {
+        const form = document.getElementById('entryLoginForm');
+        const hint = document.getElementById('entryHint');
+        const input = document.getElementById('loginCodeInput');
+        document.querySelectorAll('.entry-option').forEach(b => b.classList.toggle('active', b.dataset.mode === currentMode));
+
+        if (currentMode === 'friends') {
+          form.classList.add('hidden');
+          document.getElementById('friendsRailBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          return;
+        }
+        form.classList.remove('hidden');
+        if (currentMode === 'parent') {
+          hint.textContent = 'دخول ولي الأمر لصفحة الطالب الخاصة به فقط';
+          input.placeholder = 'STU-XXXX';
+        } else if (currentMode === 'teacher') {
+          hint.textContent = 'دخول المعلم أو المعلمة إلى غرفة الصف المستقلة';
+          input.placeholder = 'TCH-XXXX';
+        } else {
+          hint.textContent = 'دخول المدير برمزه أو المصمم بمفتاح MAK-DESIGNER-99';
+          input.placeholder = 'DIR-... / MAK-DESIGNER-99';
+        }
+      }
+
+      document.querySelectorAll('.entry-option').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentMode = btn.dataset.mode;
+          syncEntryMode();
+        });
+      });
+
       function renderSchool() {
         const s = SCHOOLS[currentSchool];
-        document.querySelectorAll('.school-tab').forEach(btn => {
+        document.querySelectorAll('.school-btn').forEach(btn => {
           btn.classList.toggle('active', btn.dataset.school === currentSchool);
           btn.disabled = Boolean(session && session.role !== 'designer');
         });
-        document.getElementById('activeSchoolPill').textContent = s.pill;
+        document.getElementById('railSchoolBadge').textContent = s.short;
+        document.getElementById('friendsSchoolTag').textContent = s.short;
+        document.getElementById('announcementSchoolLabel').textContent = s.short;
+        document.getElementById('honorSchoolLabel').textContent = s.short;
         document.getElementById('bannerTitle').textContent = s.title;
         document.getElementById('bannerDesc').textContent = s.desc;
-        document.getElementById('honorSchoolLabel').textContent = s.honor;
 
         const m = (db.schoolMedia && db.schoolMedia[currentSchool]) || defaultDb.schoolMedia[currentSchool];
         document.getElementById('marqueeText').textContent = m.ticker + '   ✦   ' + m.ticker;
+        document.getElementById('noticeTitle').textContent = m.noticeTitle || 'تعميم المدرسة';
+        document.getElementById('noticeBody').textContent = m.noticeBody || '';
         document.getElementById('mediaCaption').textContent = m.caption || 'بانتظار نشر الإدارة';
         document.getElementById('mediaStage').innerHTML = m.html
-          ? m.html
-          : '<strong style="color:var(--teal);">صور وفيديوهات المدرسة</strong><span>تُعرض هنا منشورات المدير الخاصة بالمدرسة المختارة.</span>';
+          ? `${m.html}<span id="mediaCaption">${m.caption || ''}</span>`
+          : `<strong style="color:var(--teal);">صور وفيديوهات المدرسة</strong><span id="mediaCaption">${m.caption || 'بانتظار نشر الإدارة'}</span>`;
 
         const state = db.muezzinEnabled ? 'مُفعّل' : 'مُلغى';
         document.getElementById('muezzinState').textContent = state;
@@ -658,7 +764,7 @@
         renderCampusStatus();
       }
 
-      document.querySelectorAll('.school-tab').forEach(btn => {
+      document.querySelectorAll('.school-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           if (session && session.role !== 'designer') return;
           currentSchool = btn.dataset.school;
@@ -726,6 +832,11 @@
         } else if (session.role === 'principal') {
           currentSchool = session.ref.school;
           pill.textContent = 'المدير: ' + session.ref.name;
+          const m = db.schoolMedia[currentSchool] || {};
+          document.getElementById('tickerInput').value = m.ticker || '';
+          document.getElementById('noticeTitleInput').value = m.noticeTitle || '';
+          document.getElementById('noticeBodyInput').value = m.noticeBody || '';
+          document.getElementById('mediaCaptionInput').value = m.caption || '';
           document.getElementById('principalPanel').classList.remove('hidden');
           renderTeachers();
           renderAlerts();
@@ -888,10 +999,14 @@
       document.getElementById('publishAnnBtn').addEventListener('click', () => {
         if (!session || session.role !== 'principal') return;
         const school = session.ref.school;
-        const cur = db.schoolMedia[school] || { ticker: '', caption: '', html: '' };
+        const cur = db.schoolMedia[school] || defaultDb.schoolMedia[school];
         const t = document.getElementById('tickerInput').value.trim();
+        const nt = document.getElementById('noticeTitleInput').value.trim();
+        const nb = document.getElementById('noticeBodyInput').value.trim();
         const cap = document.getElementById('mediaCaptionInput').value.trim();
         if (t) cur.ticker = t;
+        if (nt) cur.noticeTitle = nt;
+        if (nb) cur.noticeBody = nb;
         if (cap) cur.caption = cap;
         if (stagedMediaHtml) cur.html = stagedMediaHtml;
         db.schoolMedia[school] = cur;
