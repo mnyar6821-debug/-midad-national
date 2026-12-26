@@ -1,50 +1,300 @@
-<div class="steps-cards" dir="rtl" translate="no">
-  <button type="button" class="step-card" data-target="designer">
-    <span class="step-num">1</span>
-    <span class="step-label">المصمم</span>
-  </button>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
+  <title>بوابة قرية البطمة التعليمية</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: #eef3f7;
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .top-bar {
+      background: #0b2d8a;
+      color: #fff;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-gold { background: #eab308; color: #0f172a; }
+    .btn-blue { background: #1d4ed8; color: #fff; }
+    .btn-light { background: #fff; color: #0b2d8a; }
 
-  <button type="button" class="step-card" data-target="bara">
-    <span class="step-num">2</span>
-    <span class="step-label">مدرسة البراء بن عازب</span>
-  </button>
+    .container {
+      max-width: 1000px;
+      width: 100%;
+      margin: 26px auto;
+      padding: 0 16px;
+      flex: 1;
+    }
+    .schools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .school-card {
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .school-card:hover { transform: translateY(-4px); border-color: #1d4ed8; }
 
-  <button type="button" class="step-card" data-target="nabaa">
-    <span class="step-num">3</span>
-    <span class="step-label">مدرسة نبع العلم الابتدائية</span>
-  </button>
-</div>
+    .sy-flag {
+      width: 100%;
+      height: 66px;
+      display: grid;
+      grid-template-rows: 1fr 1fr 1fr;
+    }
+    .sy-g { background: #0f7a3e; }
+    .sy-w {
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+    }
+    .sy-b { background: #111827; }
+    .sy-w svg { width: 18px; height: 18px; fill: #dc2626; }
 
-<style>
-  .steps-cards {
-    display: grid;
-    gap: 10px;
-    max-width: 320px;
-  }
-  .step-card {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 14px;
-    border-radius: 16px;
-    border: 1.5px solid #bfdbfe;
-    background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
-    color: #0b2d8a;
-    font-family: inherit;
-    font-weight: 800;
-    font-size: 0.95rem;
-    text-align: right;
-    cursor: pointer;
-    box-shadow: 0 8px 20px rgba(11, 45, 138, 0.12);
-  }
-  .step-num {
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #0b2d8a, #2563eb);
-    color: #fff;
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-  }
-</style>
+    .school-img {
+      height: 170px;
+      background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .school-name {
+      padding: 16px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #0b2d8a;
+    }
+
+    .panel {
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+      display: grid;
+      gap: 14px;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    input {
+      width: 100%;
+      border: 1.5px solid #94a3b8;
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+    .msg { font-weight: 800; color: #0f7a3e; }
+    .err { font-weight: 800; color: #b42318; }
+    .hidden { display: none !important; }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      background: #0b2d8a;
+      color: #fff;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body translate="no">
+  <header class="top-bar">
+    <strong>بوابة قرية البطمة التعليمية</strong>
+    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+      <button type="button" class="btn btn-gold" id="openDesignerBtn">دخول المصمم</button>
+      <button type="button" class="btn btn-light hidden" id="backHomeBtn">الرئيسية</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- الواجهة الرئيسية: صورتا المدرستين مع علم سورية -->
+    <section class="schools-grid" id="homeView">
+      <div class="school-card" data-school="bara">
+        <div class="sy-flag">
+          <div class="sy-g"></div>
+          <div class="sy-w">
+            <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+            <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+            <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+          </div>
+          <div class="sy-b"></div>
+        </div>
+        <div class="school-img">
+          <svg width="130" height="105" viewBox="0 0 130 105">
+            <polygon points="65,8 12,44 118,44" fill="#0b2d8a"/>
+            <rect x="22" y="44" width="86" height="52" fill="#fff" stroke="#0b2d8a" stroke-width="3"/>
+            <rect x="55" y="64" width="20" height="32" fill="#1d4ed8"/>
+          </svg>
+        </div>
+        <div class="school-name">البراء بن عازب</div>
+      </div>
+
+      <div class="school-card" data-school="nabaa">
+        <div class="sy-flag">
+          <div class="sy-g"></div>
+          <div class="sy-w">
+            <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+            <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+            <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+          </div>
+          <div class="sy-b"></div>
+        </div>
+        <div class="school-img">
+          <svg width="130" height="105" viewBox="0 0 130 105">
+            <polygon points="65,8 12,44 118,44" fill="#0f7a3e"/>
+            <rect x="22" y="44" width="86" height="52" fill="#fff" stroke="#0f7a3e" stroke-width="3"/>
+            <rect x="55" y="64" width="20" height="32" fill="#15803d"/>
+          </svg>
+        </div>
+        <div class="school-name">نبع العلم</div>
+      </div>
+    </section>
+
+    <!-- الصفحة الثانية: دخول المدير بالرقم السري -->
+    <section class="panel hidden" id="schoolLoginView">
+      <h2 id="selectedSchoolTitle" style="margin:0; color:#0b2d8a;"></h2>
+      <label for="principalPassInput">الرقم السري للمدير</label>
+      <input type="password" id="principalPassInput" dir="ltr" placeholder="أدخل الرقم السري" />
+      <button type="button" class="btn btn-blue" id="principalLoginBtn">دخول المدير</button>
+      <div id="principalFeedback"></div>
+    </section>
+
+    <!-- لوحة دخول المصمم -->
+    <section class="panel hidden" id="designerView">
+      <h2 style="margin:0; color:#0b2d8a;">دخول المصمم</h2>
+      <input type="password" id="designerPassInput" dir="ltr" placeholder="MAK-DESIGNER-99" />
+      <button type="button" class="btn btn-gold" id="designerLoginBtn">تأكيد</button>
+      <div id="designerFeedback"></div>
+
+      <div class="hidden" id="designerControls" style="display:grid; gap:10px; margin-top:8px;">
+        <strong>تعيين رقم سري للمدير</strong>
+        <select id="targetSchoolSelect" style="padding:10px; border-radius:10px; border:1.5px solid #94a3b8;">
+          <option value="bara">البراء بن عازب</option>
+          <option value="nabaa">نبع العلم</option>
+        </select>
+        <input type="text" id="newPrincipalPassInput" dir="ltr" placeholder="اكتب الرقم السري الجديد للمدير" />
+        <button type="button" class="btn btn-blue" id="savePrincipalPassBtn">حفظ الرقم السري</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>محمد عبد الكريم</footer>
+
+  <script>
+    (function () {
+      const DESIGNER_KEY = 'MAK-DESIGNER-99';
+      const STORAGE_KEY = 'batma_simple_auth_v1';
+      const NAMES = { bara: 'البراء بن عازب', nabaa: 'نبع العلم' };
+
+      const state = Object.assign(
+        { passwords: { bara: '', nabaa: '' } },
+        JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}')
+      );
+      let currentSchool = null;
+
+      function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+      function showView(viewId) {
+        ['homeView', 'schoolLoginView', 'designerView'].forEach(id => {
+          document.getElementById(id).classList.toggle('hidden', id !== viewId);
+        });
+        document.getElementById('backHomeBtn').classList.toggle('hidden', viewId === 'homeView');
+      }
+
+      document.querySelectorAll('.school-card').forEach(card => {
+        card.addEventListener('click', () => {
+          currentSchool = card.dataset.school;
+          document.getElementById('selectedSchoolTitle').textContent = 'دخول مدير ' + NAMES[currentSchool];
+          document.getElementById('principalPassInput').value = '';
+          document.getElementById('principalFeedback').textContent = '';
+          showView('schoolLoginView');
+        });
+      });
+
+      document.getElementById('openDesignerBtn').addEventListener('click', () => {
+        document.getElementById('designerPassInput').value = '';
+        document.getElementById('designerFeedback').textContent = '';
+        showView('designerView');
+      });
+
+      document.getElementById('backHomeBtn').addEventListener('click', () => showView('homeView'));
+
+      document.getElementById('designerLoginBtn').addEventListener('click', () => {
+        const val = document.getElementById('designerPassInput').value.trim();
+        const fb = document.getElementById('designerFeedback');
+        if (val === DESIGNER_KEY) {
+          fb.className = 'msg';
+          fb.textContent = 'تم دخول المصمم.';
+          document.getElementById('designerControls').classList.remove('hidden');
+        } else {
+          fb.className = 'err';
+          fb.textContent = 'رمز المصمم غير صحيح.';
+        }
+      });
+
+      document.getElementById('savePrincipalPassBtn').addEventListener('click', () => {
+        const school = document.getElementById('targetSchoolSelect').value;
+        const pass = document.getElementById('newPrincipalPassInput').value.trim();
+        const fb = document.getElementById('designerFeedback');
+        if (!pass) {
+          fb.className = 'err';
+          fb.textContent = 'اكتب رقماً سرياً أولاً.';
+          return;
+        }
+        state.passwords[school] = pass;
+        save();
+        document.getElementById('newPrincipalPassInput').value = '';
+        fb.className = 'msg';
+        fb.textContent = 'تم حفظ الرقم السري لمدير ' + NAMES[school];
+      });
+
+      document.getElementById('principalLoginBtn').addEventListener('click', () => {
+        const val = document.getElementById('principalPassInput').value.trim();
+        const fb = document.getElementById('principalFeedback');
+        const saved = state.passwords[currentSchool];
+        if (!saved) {
+          fb.className = 'err';
+          fb.textContent = 'لم يتم تعيين رقم سري لهذا المدير بعد من المصمم.';
+          return;
+        }
+        if (val === saved) {
+          fb.className = 'msg';
+          fb.textContent = 'تم الدخول إلى حساب مدير ' + NAMES[currentSchool];
+        } else {
+          fb.className = 'err';
+          fb.textContent = 'الرقم السري غير صحيح.';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
