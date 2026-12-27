@@ -41,7 +41,7 @@
     /* 1) الترويسة العليا */
     .top-header {
       display: grid;
-      grid-template-columns: 220px 1fr 230px;
+      grid-template-columns: 230px 1fr 240px;
       gap: 12px;
       align-items: center;
     }
@@ -102,14 +102,16 @@
     .donor-box {
       background: linear-gradient(135deg, #0a2a66, #14408f);
       border: 2.5px solid var(--gold-light);
-      border-radius: 999px;
-      padding: 10px 16px;
+      border-radius: 20px;
+      padding: 8px 14px;
       color: #fff;
       text-align: center;
       box-shadow: 0 6px 16px rgba(10, 42, 102, 0.2);
+      display: grid;
+      gap: 4px;
     }
-    .donor-box small { display: block; color: #fde68a; font-size: 0.78rem; font-weight: 700; }
-    .donor-box strong { font-size: 0.95rem; font-weight: 900; }
+    .donor-box small { display: block; color: #fde68a; font-size: 0.76rem; font-weight: 700; }
+    .donor-box strong { font-size: 0.92rem; font-weight: 900; }
 
     /* 2) الشريط الثاني: 5 بطاقات */
     .stats-row {
@@ -154,7 +156,7 @@
     .school-click { cursor: pointer; transition: transform 0.15s; }
     .school-click:hover { transform: translateY(-2px); }
 
-    /* 3) المنطقة الوسطى: 3 أعمدة */
+    /* 3) المنطقة الوسطى */
     .mid-grid {
       display: grid;
       grid-template-columns: 270px minmax(0, 1fr) 235px;
@@ -184,147 +186,164 @@
     .panel-body { padding: 12px; }
 
     .att-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 10px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: #f8fbff;
-      margin-bottom: 8px;
-      font-weight: 800;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line);
+      background: #f8fbff; margin-bottom: 8px; font-weight: 800;
     }
     .att-row:last-child { margin-bottom: 0; }
     .att-badge {
-      width: 24px; height: 24px; border-radius: 50%;
-      color: #fff; display: grid; place-items: center; font-size: 0.85rem; flex-shrink: 0;
+      width: 24px; height: 24px; border-radius: 50%; color: #fff;
+      display: grid; place-items: center; font-size: 0.85rem; flex-shrink: 0;
     }
     .bg-g { background: var(--green); }
     .bg-a { background: var(--amber); }
     .bg-r { background: var(--red); }
 
-    .msg-box {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      font-size: 0.88rem;
-      font-weight: 700;
-    }
+    .msg-box { display: flex; gap: 10px; align-items: center; font-size: 0.88rem; font-weight: 700; }
     .msg-avatar {
-      width: 58px; height: 58px; border-radius: 50%;
-      background: #dbeafe; border: 2px solid var(--navy);
-      display: grid; place-items: center; color: var(--navy);
+      width: 58px; height: 58px; border-radius: 50%; background: #dbeafe;
+      border: 2px solid var(--navy); display: grid; place-items: center; color: var(--navy);
       font-size: 1.5rem; flex-shrink: 0;
     }
 
-    /* شبكة الطلاب */
     .students-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 12px;
-      text-align: center;
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px; text-align: center;
     }
     @media (max-width: 780px) { .students-grid { grid-template-columns: repeat(2, 1fr); } }
 
     .student-item { display: grid; justify-items: center; gap: 6px; }
     .wreath {
-      width: 76px; height: 76px; border-radius: 50%;
-      border: 4px solid var(--gold);
+      width: 76px; height: 76px; border-radius: 50%; border: 4px solid var(--gold);
       background: radial-gradient(circle, #fff 55%, #fef3c7 100%);
       box-shadow: 0 0 0 2px #fff, 0 4px 10px rgba(212, 160, 36, 0.35);
       display: grid; place-items: center; font-size: 1.9rem;
     }
     .wreath-red {
-      border-color: var(--red);
-      background: radial-gradient(circle, #fff 55%, #fee2e2 100%);
+      border-color: var(--red); background: radial-gradient(circle, #fff 55%, #fee2e2 100%);
       box-shadow: 0 0 0 2px #fff, 0 4px 10px rgba(220, 38, 38, 0.3);
     }
     .name-pill {
-      background: var(--navy);
-      color: #fff;
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 999px;
-      width: 100%;
+      background: var(--navy); color: #fff; font-size: 0.78rem;
+      font-weight: 800; padding: 3px 10px; border-radius: 999px; width: 100%;
     }
     .name-pill-red { background: var(--red); }
 
-    /* قائمة الوظائف الرئيسية */
     .menu-list { display: grid; gap: 7px; }
     .menu-btn {
-      width: 100%;
-      border: 1.5px solid var(--line);
-      background: #f8fbff;
-      color: var(--navy);
-      border-radius: 11px;
-      padding: 8px 12px;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 0.88rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      width: 100%; border: 1.5px solid var(--line); background: #f8fbff; color: var(--navy);
+      border-radius: 11px; padding: 8px 12px; font-family: inherit; font-weight: 800;
+      font-size: 0.88rem; display: flex; justify-content: space-between; align-items: center;
       cursor: pointer;
     }
     .menu-btn:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
 
-    /* 4) الشريط السفلي: 4 أقسام */
     .bottom-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1.1fr 1.1fr;
-      gap: 12px;
+      display: grid; grid-template-columns: 1fr 1fr 1.1fr 1.1fr; gap: 12px;
     }
     @media (max-width: 1060px) { .bottom-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 600px) { .bottom-grid { grid-template-columns: 1fr; } }
 
     .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .quick-btn {
-      border: 1.5px solid var(--line);
-      background: #f8fbff;
-      border-radius: 12px;
-      padding: 10px 8px;
-      text-align: center;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 0.82rem;
-      color: var(--navy);
-      cursor: pointer;
+      border: 1.5px solid var(--line); background: #f8fbff; border-radius: 12px;
+      padding: 10px 8px; text-align: center; font-family: inherit; font-weight: 800;
+      font-size: 0.82rem; color: var(--navy); cursor: pointer;
     }
     .quick-btn:hover { background: #dbeafe; }
 
-    .trio-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      text-align: center;
-    }
+    .trio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
 
-    /* التذييل */
     .site-foot {
       background: linear-gradient(90deg, #072052, #0c357d, #072052);
-      border-top: 3px solid var(--gold);
-      color: #fff;
-      padding: 12px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 0.9rem;
+      border-top: 3px solid var(--gold); color: #fff; padding: 12px 18px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; font-weight: 800; font-size: 0.9rem;
     }
     .btn-gold {
-      background: linear-gradient(90deg, #d4a024, #f4d06f);
-      color: #0f172a;
-      border: 0;
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-family: inherit;
-      font-weight: 900;
-      font-size: 0.8rem;
-      cursor: pointer;
+      background: linear-gradient(90deg, #d4a024, #f4d06f); color: #0f172a;
+      border: 0; border-radius: 999px; padding: 5px 13px; font-family: inherit;
+      font-weight: 900; font-size: 0.82rem; cursor: pointer;
     }
+
+    /* النوافذ وصفحة الكادر التعليمي للمدير */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(7, 32, 82, 0.65);
+      display: grid; place-items: center; padding: 14px; z-index: 60;
+    }
+    .modal-card {
+      width: 100%; max-width: 480px; background: #fff; border: 3px solid var(--gold);
+      border-radius: 22px; padding: 18px; display: grid; gap: 10px;
+      box-shadow: 0 20px 44px rgba(0,0,0,0.35);
+    }
+    .modal-card input, .modal-card select {
+      width: 100%; border: 1.5px solid #94a3b8; border-radius: 10px;
+      padding: 9px 12px; font-family: inherit; font-size: 0.95rem;
+    }
+    .btn-navy {
+      background: var(--navy); color: #fff; border: 0; border-radius: 10px;
+      padding: 9px 14px; font-family: inherit; font-weight: 800; cursor: pointer;
+    }
+    .btn-ghost {
+      background: #e2e8f0; color: #0f172a; border: 0; border-radius: 10px;
+      padding: 9px 14px; font-family: inherit; font-weight: 800; cursor: pointer;
+    }
+    .code-pill {
+      display: inline-block; background: #fef9c3; border: 1.5px solid var(--gold);
+      color: #713f12; padding: 2px 9px; border-radius: 7px; font-family: monospace;
+      font-weight: 900; direction: ltr; unicode-bidi: isolate;
+    }
+
+    .staff-page {
+      background: linear-gradient(180deg, #b8d8f8 0%, #e7f2fc 42%, #cfe3f7 100%);
+      border: 3px solid var(--gold);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 18px 40px rgba(10, 42, 102, 0.22);
+      display: grid;
+      gap: 16px;
+    }
+    .staff-banner {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .staff-title-box {
+      background: linear-gradient(180deg, #0c357d, #072052);
+      border: 3px solid var(--gold-light);
+      color: #fff; border-radius: 22px; padding: 10px 28px; text-align: center;
+    }
+    .staff-title-box h2 { margin: 0; font-size: 1.55rem; font-weight: 900; }
+    .staff-title-box small { color: var(--gold-light); font-weight: 800; }
+    .staff-form {
+      background: rgba(255, 255, 255, 0.94); border: 2px solid var(--gold);
+      border-radius: 18px; padding: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    }
+    .staff-form input {
+      flex: 1; min-width: 150px; border: 1.5px solid #94a3b8; border-radius: 10px;
+      padding: 8px 11px; font-family: inherit;
+    }
+    .staff-grid {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px 12px;
+    }
+    @media (max-width: 980px) { .staff-grid { grid-template-columns: repeat(2, 1fr); } }
+    .staff-slot {
+      display: grid; justify-items: center; text-align: center; position: relative;
+    }
+    .staff-circle {
+      width: 112px; height: 112px; border-radius: 50%; border: 5px solid var(--gold);
+      background: #fff; box-shadow: 0 6px 16px rgba(10, 42, 102, 0.16);
+      display: grid; place-items: center; overflow: hidden; font-size: 2.3rem;
+    }
+    .staff-circle img { width: 100%; height: 100%; object-fit: cover; }
+    .staff-ribbon {
+      margin-top: -12px;
+      background: linear-gradient(180deg, #0c357d, #072052);
+      border: 2.5px solid var(--gold-light);
+      color: #fff; border-radius: 16px; padding: 5px 12px; width: 100%;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .staff-ribbon strong { display: block; font-size: 0.88rem; }
+    .staff-ribbon small { display: block; color: var(--gold-light); font-size: 0.76rem; font-weight: 700; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body translate="no">
@@ -358,212 +377,465 @@
       <div class="donor-box">
         <small>متبرع المدرسة</small>
         <strong>أبو محمد المحيميد</strong>
+        <button type="button" class="btn-gold" id="openDesignerBtn">دخول المصمم</button>
       </div>
     </header>
 
-    <!-- 2) شريط البطاقات الخمس -->
-    <section class="stats-row">
-      <div class="stat-card">
-        <div class="stat-head">الساعة الآن</div>
-        <div class="stat-body stat-dark">
-          <div>
-            <div class="big-num" id="clockTime">--:--</div>
-            <div style="font-size:0.78rem; color:#dbeafe;" id="clockDate">قرية البطمة — دمشق</div>
-          </div>
-          <span style="font-size:1.8rem;">🕒</span>
-        </div>
-      </div>
-
-      <div class="stat-card school-click" onclick="alert('تم اختيار مدرسة البراء بن عازب')">
-        <div class="stat-head">مدرسة البراء بن عازب</div>
-        <div class="stat-body">
-          <div>
-            <small style="color:var(--muted); font-weight:700;">عدد الطلاب</small>
-            <div class="big-num">512</div>
-          </div>
-          <span style="font-size:2rem;">🏫</span>
-        </div>
-      </div>
-
-      <div class="stat-card">
-        <div class="stat-head">الطقس الآن</div>
-        <div class="stat-body" style="justify-content:center; text-align:center;">
-          <span style="font-size:2.1rem;">☀️</span>
-          <div>
-            <div class="big-num">24°C</div>
-            <small style="font-weight:800; color:var(--muted);">مشمس</small>
-          </div>
-        </div>
-      </div>
-
-      <div class="stat-card school-click" onclick="alert('تم اختيار مدرسة نبع العلم الابتدائية')">
-        <div class="stat-head">مدرسة نبع العلم</div>
-        <div class="stat-body">
-          <div>
-            <small style="color:var(--muted); font-weight:700;">عدد الطلاب</small>
-            <div class="big-num">428</div>
-          </div>
-          <span style="font-size:2rem;">🏫</span>
-        </div>
-      </div>
-
-      <div class="stat-card">
-        <div class="stat-head">مواقيت الصلاة — البطمة</div>
-        <div class="stat-body stat-dark">
-          <div>
-            <div style="color:#fde68a; font-weight:900;">العصر</div>
-            <div class="big-num" style="font-size:1.25rem;">3:24 PM</div>
-          </div>
-          <span style="font-size:1.9rem;">🕌</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3) المنطقة الوسطى -->
-    <section class="mid-grid">
-      <!-- العمود الأيمن: الحضور والرسائل -->
-      <div style="display:grid; gap:12px;">
-        <div class="panel">
-          <div class="panel-head"><span>الحضور والغياب</span><span>👥</span></div>
-          <div class="panel-body">
-            <div class="att-row">
-              <span style="display:flex; align-items:center; gap:8px;"><span class="att-badge bg-g">✓</span> حاضر</span>
-              <strong style="color:var(--green);">480</strong>
+    <!-- الواجهة الرئيسية الكاملة -->
+    <div id="mainDashboard">
+      <!-- 2) شريط البطاقات الخمس -->
+      <section class="stats-row" style="margin-bottom:12px;">
+        <div class="stat-card">
+          <div class="stat-head">الساعة الآن</div>
+          <div class="stat-body stat-dark">
+            <div>
+              <div class="big-num" id="clockTime">--:--</div>
+              <div style="font-size:0.78rem; color:#dbeafe;" id="clockDate">قرية البطمة — دمشق</div>
             </div>
-            <div class="att-row">
-              <span style="display:flex; align-items:center; gap:8px;"><span class="att-badge bg-a">!</span> غياب مبرر</span>
-              <strong style="color:var(--amber);">32</strong>
+            <span style="font-size:1.8rem;">🕒</span>
+          </div>
+        </div>
+
+        <div class="stat-card school-click" data-open-school="bara">
+          <div class="stat-head">مدرسة البراء بن عازب</div>
+          <div class="stat-body">
+            <div>
+              <small style="color:var(--muted); font-weight:700;">عدد الطلاب</small>
+              <div class="big-num" id="countBara">512</div>
+              <small style="color:var(--navy); font-weight:800;" id="principalLabelBara">دخول المدير</small>
             </div>
-            <div class="att-row">
-              <span style="display:flex; align-items:center; gap:8px;"><span class="att-badge bg-r">✕</span> غياب غير مبرر</span>
-              <strong style="color:var(--red);">24</strong>
+            <span style="font-size:2rem;">🏫</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-head">الطقس الآن</div>
+          <div class="stat-body" style="justify-content:center; text-align:center;">
+            <span style="font-size:2.1rem;">☀️</span>
+            <div>
+              <div class="big-num">24°C</div>
+              <small style="font-weight:800; color:var(--muted);">مشمس</small>
             </div>
           </div>
         </div>
 
-        <div class="panel">
-          <div class="panel-head"><span>الرسائل بين ولي الأمر والمعلم</span><span>✉️</span></div>
-          <div class="panel-body">
-            <div class="msg-box">
-              <div class="msg-avatar">👤</div>
-              <div>
-                <div>أهلاً وسهلاً، نود إعلامكم بأن ابنكم يشارك بفعالية في درس اليوم.</div>
-                <small style="color:var(--muted);">أ. محمود العلي</small>
+        <div class="stat-card school-click" data-open-school="nabaa">
+          <div class="stat-head">مدرسة نبع العلم</div>
+          <div class="stat-body">
+            <div>
+              <small style="color:var(--muted); font-weight:700;">عدد الطلاب</small>
+              <div class="big-num" id="countNabaa">428</div>
+              <small style="color:var(--navy); font-weight:800;" id="principalLabelNabaa">دخول المدير</small>
+            </div>
+            <span style="font-size:2rem;">🏫</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-head">مواقيت الصلاة — البطمة</div>
+          <div class="stat-body stat-dark">
+            <div>
+              <div style="color:#fde68a; font-weight:900;">العصر</div>
+              <div class="big-num" style="font-size:1.25rem;">3:24 PM</div>
+            </div>
+            <span style="font-size:1.9rem;">🕌</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3) المنطقة الوسطى -->
+      <section class="mid-grid" style="margin-bottom:12px;">
+        <div style="display:grid; gap:12px;">
+          <div class="panel">
+            <div class="panel-head"><span>الحضور والغياب</span><span>👥</span></div>
+            <div class="panel-body">
+              <div class="att-row">
+                <span style="display:flex; align-items:center; gap:8px;"><span class="att-badge bg-g">✓</span> حاضر</span>
+                <strong style="color:var(--green);">480</strong>
+              </div>
+              <div class="att-row">
+                <span style="display:flex; align-items:center; gap:8px;"><span class="att-badge bg-a">!</span> غياب مبرر</span>
+                <strong style="color:var(--amber);">32</strong>
+              </div>
+              <div class="att-row">
+                <span style="display:flex; align-items:center; gap:8px;"><span class="att-badge bg-r">✕</span> غياب غير مبرر</span>
+                <strong style="color:var(--red);">24</strong>
               </div>
             </div>
-            <button type="button" class="btn-gold" style="width:100%; margin-top:10px;">قراءة الرسالة</button>
           </div>
+
+          <div class="panel">
+            <div class="panel-head"><span>الرسائل بين ولي الأمر والمعلم</span><span>✉️</span></div>
+            <div class="panel-body">
+              <div class="msg-box">
+                <div class="msg-avatar">👤</div>
+                <div>
+                  <div>أهلاً وسهلاً، نود إعلامكم بأن ابنكم يشارك بفعالية في درس اليوم.</div>
+                  <small style="color:var(--muted);">أ. محمود العلي</small>
+                </div>
+              </div>
+              <button type="button" class="btn-gold" style="width:100%; margin-top:10px;">قراءة الرسالة</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <span>🎓 أسماء الطلاب</span>
+            <button type="button" class="btn-gold">عرض الكل ←</button>
+          </div>
+          <div class="panel-body">
+            <div class="students-grid">
+              <div class="student-item"><div class="wreath">👦</div><div class="name-pill">سامي أحمد</div></div>
+              <div class="student-item"><div class="wreath">👦</div><div class="name-pill">ياسين محمد</div></div>
+              <div class="student-item"><div class="wreath">👦</div><div class="name-pill">عمر يوسف</div></div>
+              <div class="student-item"><div class="wreath">👦</div><div class="name-pill">محمد علي</div></div>
+              <div class="student-item"><div class="wreath">👦</div><div class="name-pill">أحمد خالد</div></div>
+              <div class="student-item"><div class="wreath">👦</div><div class="name-pill">زيد أحمد</div></div>
+              <div class="student-item"><div class="wreath">👦</div><div class="name-pill">مازن محمد</div></div>
+              <div class="student-item"><div class="wreath">👦</div><div class="name-pill">عبدالله علي</div></div>
+              <div class="student-item"><div class="wreath">👦</div><div class="name-pill">خالد محمود</div></div>
+              <div class="student-item"><div class="wreath">👦</div><div class="name-pill">طلال حسن</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><span>الوظائف الرئيسية</span><span>▦</span></div>
+          <div class="panel-body">
+            <div class="menu-list">
+              <button type="button" class="menu-btn" onclick="showMainDashboard()"><span>لوحة التحكم</span><span>🏠</span></button>
+              <button type="button" class="menu-btn" data-open-school="bara"><span>إدارة البراء بن عازب</span><span>⚙️</span></button>
+              <button type="button" class="menu-btn" data-open-school="nabaa"><span>إدارة نبع العلم</span><span>⚙️</span></button>
+              <button type="button" class="menu-btn"><span>الطلاب</span><span>👥</span></button>
+              <button type="button" class="menu-btn"><span>المعلمين</span><span>🧑‍🏫</span></button>
+              <button type="button" class="menu-btn"><span>الأنشطة والفعاليات</span><span>🏆</span></button>
+              <button type="button" class="menu-btn"><span>الرسائل والإشعارات</span><span>✉️</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4) الشريط السفلي -->
+      <section class="bottom-grid">
+        <div class="panel">
+          <div class="panel-head"><span>خدمات سريعة</span><span>⚡</span></div>
+          <div class="panel-body">
+            <div class="quick-grid">
+              <button type="button" class="quick-btn" onclick="alert('تم تفعيل زر الإنذار!')">🚨<br/>زر الإنذار</button>
+              <button type="button" class="quick-btn">📍<br/>الخريطة (GPS)</button>
+              <button type="button" class="quick-btn">📊<br/>الملفات والتقارير</button>
+              <button type="button" class="quick-btn">📅<br/>الجدول المدرسي</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><span>الأنشطة والدروس</span><span>📚</span></div>
+          <div class="panel-body">
+            <div class="menu-list">
+              <div class="menu-btn"><span>الواجبات المدرسية</span><span>📝</span></div>
+              <div class="menu-btn"><span>الدروس اليومية</span><span>📘</span></div>
+              <div class="menu-btn"><span>الأنشطة الرياضية</span><span>⚽</span></div>
+              <div class="menu-btn"><span>الأنشطة الثقافية</span><span>🎨</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><span>⚠️ المعاقبون</span></div>
+          <div class="panel-body">
+            <div class="trio-grid">
+              <div class="student-item"><div class="wreath wreath-red">👦</div><div class="name-pill name-pill-red">يزن علي</div></div>
+              <div class="student-item"><div class="wreath wreath-red">👦</div><div class="name-pill name-pill-red">سامي محمد</div></div>
+              <div class="student-item"><div class="wreath wreath-red">👦</div><div class="name-pill name-pill-red">خالد أحمد</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><span>⭐ المتفوقون</span></div>
+          <div class="panel-body">
+            <div class="trio-grid">
+              <div class="student-item"><div class="wreath">👦</div><div class="name-pill">عمر يوسف</div></div>
+              <div class="student-item"><div class="wreath">👦</div><div class="name-pill">محمد علي</div></div>
+              <div class="student-item"><div class="wreath">👦</div><div class="name-pill">أحمد خالد</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- صفحة المدير المستقلة (الكادر التعليمي — 20 بطاقة دائرية) -->
+    <section class="staff-page hidden" id="principalStaffView">
+      <div class="staff-banner">
+        <div class="staff-title-box">
+          <h2 id="staffSchoolTitle">مدرسة البراء بن عازب</h2>
+          <small id="staffPrincipalInfo">معاً .. نحو تعليم أفضل</small>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-ghost" id="backToDashBtn">العودة للواجهة</button>
+          <button type="button" class="btn-navy" id="principalLogoutBtn">خروج المدير</button>
         </div>
       </div>
 
-      <!-- الوسط: أسماء الطلاب -->
-      <div class="panel">
-        <div class="panel-head">
-          <span>🎓 أسماء الطلاب</span>
-          <button type="button" class="btn-gold">عرض الكل ←</button>
-        </div>
-        <div class="panel-body">
-          <div class="students-grid">
-            <div class="student-item"><div class="wreath">👦</div><div class="name-pill">سامي أحمد</div></div>
-            <div class="student-item"><div class="wreath">👦</div><div class="name-pill">ياسين محمد</div></div>
-            <div class="student-item"><div class="wreath">👦</div><div class="name-pill">عمر يوسف</div></div>
-            <div class="student-item"><div class="wreath">👦</div><div class="name-pill">محمد علي</div></div>
-            <div class="student-item"><div class="wreath">👦</div><div class="name-pill">أحمد خالد</div></div>
-            <div class="student-item"><div class="wreath">👦</div><div class="name-pill">زيد أحمد</div></div>
-            <div class="student-item"><div class="wreath">👦</div><div class="name-pill">مازن محمد</div></div>
-            <div class="student-item"><div class="wreath">👦</div><div class="name-pill">عبدالله علي</div></div>
-            <div class="student-item"><div class="wreath">👦</div><div class="name-pill">خالد محمود</div></div>
-            <div class="student-item"><div class="wreath">👦</div><div class="name-pill">طلال حسن</div></div>
-          </div>
-        </div>
+      <div class="staff-form">
+        <input type="text" id="teacherNameInput" placeholder="اسم المعلم / المعلمة" />
+        <input type="text" id="teacherClassInput" placeholder="الصف - الشعبة" />
+        <input type="text" id="teacherCodeInput" dir="ltr" placeholder="رمز المعلم (اختياري)" style="max-width:170px; font-family:monospace;" />
+        <label class="btn-ghost" style="cursor:pointer;">صورة <input type="file" id="teacherPhotoInput" accept="image/*" hidden /></label>
+        <button type="button" class="btn-navy" id="addTeacherBtn">حفظ في البطاقة</button>
       </div>
 
-      <!-- اليسار: الوظائف الرئيسية -->
-      <div class="panel">
-        <div class="panel-head"><span>الوظائف الرئيسية</span><span>▦</span></div>
-        <div class="panel-body">
-          <div class="menu-list">
-            <button type="button" class="menu-btn"><span>لوحة التحكم</span><span>🏠</span></button>
-            <button type="button" class="menu-btn"><span>إدارة المدرسة</span><span>⚙️</span></button>
-            <button type="button" class="menu-btn"><span>الطلاب</span><span>👥</span></button>
-            <button type="button" class="menu-btn"><span>المعلمين</span><span>🧑‍🏫</span></button>
-            <button type="button" class="menu-btn"><span>الأنشطة والفعاليات</span><span>🏆</span></button>
-            <button type="button" class="menu-btn"><span>الرسائل والإشعارات</span><span>✉️</span></button>
-            <button type="button" class="menu-btn"><span>الإعدادات</span><span>🛠️</span></button>
-          </div>
-        </div>
-      </div>
+      <div class="staff-grid" id="staffGrid"></div>
     </section>
+  </div>
 
-    <!-- 4) الشريط السفلي -->
-    <section class="bottom-grid">
-      <div class="panel">
-        <div class="panel-head"><span>خدمات سريعة</span><span>⚡</span></div>
-        <div class="panel-body">
-          <div class="quick-grid">
-            <button type="button" class="quick-btn" onclick="alert('تم تفعيل زر الإنذار!')">🚨<br/>زر الإنذار</button>
-            <button type="button" class="quick-btn">📍<br/>الخريطة (GPS)</button>
-            <button type="button" class="quick-btn">📊<br/>الملفات والتقارير</button>
-            <button type="button" class="quick-btn">📅<br/>الجدول المدرسي</button>
-          </div>
-        </div>
+  <!-- نافذة دخول المصمم وتسمية المدراء -->
+  <div class="modal-backdrop hidden" id="designerModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="color:var(--navy); font-size:1.1rem;">دخول المصمم — تعيين المدراء</strong>
+        <button type="button" class="btn-ghost" id="closeDesignerModal">إغلاق</button>
       </div>
 
-      <div class="panel">
-        <div class="panel-head"><span>الأنشطة والدروس</span><span>📚</span></div>
-        <div class="panel-body">
-          <div class="menu-list">
-            <div class="menu-btn"><span>الواجبات المدرسية</span><span>📝</span></div>
-            <div class="menu-btn"><span>الدروس اليومية</span><span>📘</span></div>
-            <div class="menu-btn"><span>الأنشطة الرياضية</span><span>⚽</span></div>
-            <div class="menu-btn"><span>الأنشطة الثقافية</span><span>🎨</span></div>
-          </div>
-        </div>
+      <div id="designerAuthStep">
+        <input type="password" id="designerKeyInput" dir="ltr" placeholder="MAK-DESIGNER-99" style="font-family:monospace;" />
+        <button type="button" class="btn-navy" style="width:100%; margin-top:8px;" id="verifyDesignerBtn">دخول</button>
+        <div id="designerAuthErr" style="color:var(--red); font-weight:800; font-size:0.88rem;"></div>
       </div>
 
-      <div class="panel">
-        <div class="panel-head"><span>⚠️ المعاقبون</span></div>
-        <div class="panel-body">
-          <div class="trio-grid">
-            <div class="student-item"><div class="wreath wreath-red">👦</div><div class="name-pill name-pill-red">يزن علي</div></div>
-            <div class="student-item"><div class="wreath wreath-red">👦</div><div class="name-pill name-pill-red">سامي محمد</div></div>
-            <div class="student-item"><div class="wreath wreath-red">👦</div><div class="name-pill name-pill-red">خالد أحمد</div></div>
-          </div>
-        </div>
+      <div class="hidden" id="designerManageStep" style="display:grid; gap:8px;">
+        <select id="assignSchoolSelect">
+          <option value="bara">مدرسة البراء بن عازب</option>
+          <option value="nabaa">مدرسة نبع العلم</option>
+        </select>
+        <input type="text" id="principalNameInput" placeholder="اسم المدير أو المديرة" />
+        <input type="text" id="principalSecretInput" dir="ltr" placeholder="الرمز السري للمدير (اتركه لتوليد تلقائي)" style="font-family:monospace;" />
+        <input type="number" id="schoolStudentsInput" placeholder="عدد الطلاب (اختياري)" />
+        <button type="button" class="btn-navy" id="savePrincipalBtn">حفظ المدير والرمز السري</button>
+        <div id="designerSavedSummary" style="background:#fef9c3; border:1.5px solid var(--gold); border-radius:10px; padding:8px; font-weight:800; color:#713f12;"></div>
       </div>
+    </div>
+  </div>
 
-      <div class="panel">
-        <div class="panel-head"><span>⭐ المتفوقون</span></div>
-        <div class="panel-body">
-          <div class="trio-grid">
-            <div class="student-item"><div class="wreath">👦</div><div class="name-pill">عمر يوسف</div></div>
-            <div class="student-item"><div class="wreath">👦</div><div class="name-pill">محمد علي</div></div>
-            <div class="student-item"><div class="wreath">👦</div><div class="name-pill">أحمد خالد</div></div>
-          </div>
-        </div>
+  <!-- نافذة دخول المدير بالرمز السري -->
+  <div class="modal-backdrop hidden" id="principalLoginModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="color:var(--navy); font-size:1.1rem;" id="principalModalTitle">دخول المدير</strong>
+        <button type="button" class="btn-ghost" id="closePrincipalModal">إغلاق</button>
       </div>
-    </section>
+      <input type="password" id="principalLoginInput" dir="ltr" placeholder="أدخل الرمز السري للمدير" style="font-family:monospace;" />
+      <button type="button" class="btn-navy" id="submitPrincipalLoginBtn">دخول إلى صفحة الكادر</button>
+      <div id="principalLoginErr" style="color:var(--red); font-weight:800; font-size:0.88rem;"></div>
+    </div>
   </div>
 
   <!-- 5) التذييل -->
   <footer class="site-foot">
-    <span>مدرسة البراء بن عازب — مدرسة معتمدة ⭐</span>
+    <span id="footerSchoolName">مدرسة البراء بن عازب — مدرسة معتمدة ⭐</span>
     <span>جميع البيانات محمية وخصوصية عالية 🛡️</span>
     <span>تصميم وإدارة: محمد عبد الكريم</span>
   </footer>
 
   <script>
-    function updateClock() {
-      const now = new Date();
-      document.getElementById('clockTime').textContent = new Intl.DateTimeFormat('en-US', {
-        timeZone: 'Asia/Damascus', hour: '2-digit', minute: '2-digit', hour12: true
-      }).format(now);
-      document.getElementById('clockDate').textContent = new Intl.DateTimeFormat('ar-SY', {
-        timeZone: 'Asia/Damascus', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
-      }).format(now);
-    }
-    updateClock();
-    setInterval(updateClock, 1000);
+    (function () {
+      const DESIGNER_KEY = 'MAK-DESIGNER-99';
+      const STORAGE_KEY = 'batma_medad_principals_v1';
+      const SCHOOL_META = {
+        bara: { name: 'مدرسة البراء بن عازب', defaultCount: 512 },
+        nabaa: { name: 'مدرسة نبع العلم', defaultCount: 428 }
+      };
+
+      const defaultState = {
+        schools: {
+          bara: { principalName: '', principalCode: '', studentsCount: 512, teachers: [] },
+          nabaa: { principalName: '', principalCode: '', studentsCount: 428, teachers: [] }
+        }
+      };
+
+      let state = Object.assign(JSON.parse(JSON.stringify(defaultState)), JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'));
+      let pendingSchool = null;
+      let activePrincipalSchool = null;
+      let stagedPhoto = '';
+
+      function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+      function genCode(prefix) { return prefix + '-' + Math.floor(1000 + Math.random() * 9000); }
+
+      function updateClock() {
+        const now = new Date();
+        document.getElementById('clockTime').textContent = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Damascus', hour: '2-digit', minute: '2-digit', hour12: true
+        }).format(now);
+        document.getElementById('clockDate').textContent = new Intl.DateTimeFormat('ar-SY', {
+          timeZone: 'Asia/Damascus', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+        }).format(now);
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      function renderDashboardMeta() {
+        const bara = state.schools.bara;
+        const nabaa = state.schools.nabaa;
+        document.getElementById('countBara').textContent = bara.studentsCount || 512;
+        document.getElementById('countNabaa').textContent = nabaa.studentsCount || 428;
+        document.getElementById('principalLabelBara').textContent = bara.principalName ? 'المدير: ' + bara.principalName : 'دخول المدير';
+        document.getElementById('principalLabelNabaa').textContent = nabaa.principalName ? 'المدير: ' + nabaa.principalName : 'دخول المدير';
+      }
+
+      window.showMainDashboard = function () {
+        activePrincipalSchool = null;
+        document.getElementById('principalStaffView').classList.add('hidden');
+        document.getElementById('mainDashboard').classList.remove('hidden');
+        document.getElementById('footerSchoolName').textContent = 'مدرسة البراء بن عازب — مدرسة معتمدة ⭐';
+      };
+
+      function openSchoolLogin(schoolKey) {
+        pendingSchool = schoolKey;
+        const s = state.schools[schoolKey];
+        document.getElementById('principalModalTitle').textContent =
+          'دخول مدير ' + SCHOOL_META[schoolKey].name + (s.principalName ? ' (' + s.principalName + ')' : '');
+        document.getElementById('principalLoginInput').value = '';
+        document.getElementById('principalLoginErr').textContent = '';
+        document.getElementById('principalLoginModal').classList.remove('hidden');
+      }
+
+      document.querySelectorAll('[data-open-school]').forEach(el => {
+        el.addEventListener('click', () => openSchoolLogin(el.dataset.openSchool));
+      });
+
+      document.getElementById('openDesignerBtn').addEventListener('click', () => {
+        document.getElementById('designerKeyInput').value = '';
+        document.getElementById('designerAuthErr').textContent = '';
+        document.getElementById('designerAuthStep').classList.remove('hidden');
+        document.getElementById('designerManageStep').classList.add('hidden');
+        document.getElementById('designerModal').classList.remove('hidden');
+      });
+      document.getElementById('closeDesignerModal').addEventListener('click', () => {
+        document.getElementById('designerModal').classList.add('hidden');
+      });
+
+      document.getElementById('verifyDesignerBtn').addEventListener('click', () => {
+        const key = document.getElementById('designerKeyInput').value.trim();
+        if (key !== DESIGNER_KEY) {
+          document.getElementById('designerAuthErr').textContent = 'رمز المصمم غير صحيح.';
+          return;
+        }
+        document.getElementById('designerAuthStep').classList.add('hidden');
+        document.getElementById('designerManageStep').classList.remove('hidden');
+        syncDesignerSchoolFields();
+      });
+
+      function syncDesignerSchoolFields() {
+        const key = document.getElementById('assignSchoolSelect').value;
+        const s = state.schools[key];
+        document.getElementById('principalNameInput').value = s.principalName || '';
+        document.getElementById('principalSecretInput').value = s.principalCode || '';
+        document.getElementById('schoolStudentsInput').value = s.studentsCount || SCHOOL_META[key].defaultCount;
+      }
+      document.getElementById('assignSchoolSelect').addEventListener('change', syncDesignerSchoolFields);
+
+      document.getElementById('savePrincipalBtn').addEventListener('click', () => {
+        const key = document.getElementById('assignSchoolSelect').value;
+        const name = document.getElementById('principalNameInput').value.trim();
+        const code = document.getElementById('principalSecretInput').value.trim() || genCode('DIR-' + key.toUpperCase());
+        const count = Number(document.getElementById('schoolStudentsInput').value) || SCHOOL_META[key].defaultCount;
+        if (!name) {
+          document.getElementById('designerSavedSummary').textContent = 'اكتب اسم المدير أولاً.';
+          return;
+        }
+        state.schools[key].principalName = name;
+        state.schools[key].principalCode = code;
+        state.schools[key].studentsCount = count;
+        saveState();
+        renderDashboardMeta();
+        document.getElementById('designerSavedSummary').innerHTML =
+          `تم حفظ ${SCHOOL_META[key].name} — المدير: <strong>${name}</strong> — الرمز: <span class="code-pill">${code}</span>`;
+      });
+
+      document.getElementById('closePrincipalModal').addEventListener('click', () => {
+        document.getElementById('principalLoginModal').classList.add('hidden');
+      });
+
+      document.getElementById('submitPrincipalLoginBtn').addEventListener('click', () => {
+        if (!pendingSchool) return;
+        const s = state.schools[pendingSchool];
+        const code = document.getElementById('principalLoginInput').value.trim();
+        if (!s.principalCode) {
+          document.getElementById('principalLoginErr').textContent = 'لم يقم المصمم بتعيين رمز سري لهذه المدرسة بعد.';
+          return;
+        }
+        if (code !== s.principalCode) {
+          document.getElementById('principalLoginErr').textContent = 'الرمز السري غير صحيح.';
+          return;
+        }
+        activePrincipalSchool = pendingSchool;
+        document.getElementById('principalLoginModal').classList.add('hidden');
+        openStaffPage(activePrincipalSchool);
+      });
+
+      function openStaffPage(schoolKey) {
+        const s = state.schools[schoolKey];
+        document.getElementById('mainDashboard').classList.add('hidden');
+        document.getElementById('principalStaffView').classList.remove('hidden');
+        document.getElementById('staffSchoolTitle').textContent = SCHOOL_META[schoolKey].name;
+        document.getElementById('staffPrincipalInfo').textContent =
+          `المدير: ${s.principalName || '—'} • معاً .. نحو تعليم أفضل`;
+        document.getElementById('footerSchoolName').textContent = `${SCHOOL_META[schoolKey].name} — مدرسة معتمدة ⭐`;
+        renderStaffGrid();
+      }
+
+      document.getElementById('backToDashBtn').addEventListener('click', showMainDashboard);
+      document.getElementById('principalLogoutBtn').addEventListener('click', showMainDashboard);
+
+      document.getElementById('teacherPhotoInput').addEventListener('change', (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => { stagedPhoto = r.result; };
+        r.readAsDataURL(f);
+      });
+
+      document.getElementById('addTeacherBtn').addEventListener('click', () => {
+        if (!activePrincipalSchool) return;
+        const name = document.getElementById('teacherNameInput').value.trim();
+        const cls = document.getElementById('teacherClassInput').value.trim() || 'الصف - الشعبة';
+        const code = document.getElementById('teacherCodeInput').value.trim() || genCode('TCH');
+        if (!name) return;
+        const list = state.schools[activePrincipalSchool].teachers;
+        if (list.length >= 20) return;
+        list.push({ name, cls, code, photo: stagedPhoto });
+        stagedPhoto = '';
+        document.getElementById('teacherNameInput').value = '';
+        document.getElementById('teacherClassInput').value = '';
+        document.getElementById('teacherCodeInput').value = '';
+        document.getElementById('teacherPhotoInput').value = '';
+        saveState();
+        renderStaffGrid();
+      });
+
+      function renderStaffGrid() {
+        const grid = document.getElementById('staffGrid');
+        const list = state.schools[activePrincipalSchool].teachers || [];
+        grid.innerHTML = '';
+        for (let i = 0; i < 20; i++) {
+          const t = list[i];
+          const slot = document.createElement('div');
+          slot.className = 'staff-slot';
+          slot.innerHTML = `
+            <div class="staff-circle">${t && t.photo ? `<img src="${t.photo}" alt="${t.name}" />` : '🧑‍🏫'}</div>
+            <div class="staff-ribbon">
+              <strong>${t ? t.name : 'اسم المعلم'}</strong>
+              <small>${t ? `${t.cls} • ${t.code}` : 'الصف - الشعبة'}</small>
+            </div>
+          `;
+          grid.appendChild(slot);
+        }
+      }
+
+      renderDashboardMeta();
+    })();
   </script>
 </body>
 </html>
