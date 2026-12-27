@@ -11,7 +11,7 @@
       --navy-2: #123e8f;
       --gold: #d4a024;
       --gold-light: #f4d06f;
-      --bg-sky: linear-gradient(180deg, #dcebff 0%, #eef5ff 45%, #d6e7ff 100%);
+      --bg-sky: linear-gradient(180deg, #b8d8f8 0%, #e7f2fc 35%, #d6e7ff 100%);
       --card: rgba(255, 255, 255, 0.96);
       --green: #16a34a;
       --amber: #f59e0b;
@@ -26,172 +26,252 @@
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       background: var(--bg-sky);
       color: var(--ink);
-      line-height: 1.5;
+      line-height: 1.45;
       min-height: 100vh;
     }
-    .shell { max-width: 1280px; margin: 0 auto; padding: 12px 14px 24px; display: grid; gap: 12px; }
+    .app-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 10px 24px;
+      display: grid;
+      gap: 10px;
+    }
 
     /* الترويسة */
-    .top-header { display: grid; grid-template-columns: 230px 1fr 240px; gap: 12px; align-items: center; }
-    @media (max-width: 900px) { .top-header { grid-template-columns: 1fr; text-align: center; } }
-    .logo-box {
-      background: var(--card); border: 2px solid var(--gold); border-radius: 18px;
-      padding: 10px 14px; display: flex; align-items: center; gap: 10px; justify-content: center;
-      box-shadow: 0 6px 16px rgba(10,42,102,0.12);
+    .hero-head {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 8px;
+      align-items: center;
     }
-    .center-title-wrap { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    @media (max-width: 520px) {
+      .hero-head { grid-template-columns: 1fr; text-align: center; }
+    }
+    .donor-pill {
+      background: linear-gradient(135deg, #0a2a66, #14408f);
+      border: 2px solid var(--gold-light);
+      border-radius: 18px;
+      padding: 6px 10px;
+      color: #fff;
+      text-align: center;
+      font-size: 0.78rem;
+      display: grid;
+      gap: 3px;
+    }
+    .donor-pill small { color: #fde68a; font-weight: 700; }
+    .brand-center { display: grid; justify-items: center; gap: 4px; }
     .title-pill {
       background: linear-gradient(180deg, #0c357d 0%, #072052 100%);
-      border: 3px solid var(--gold-light); color: #fff; border-radius: 24px;
-      padding: 10px 28px; text-align: center; box-shadow: 0 8px 22px rgba(10,42,102,0.25);
+      border: 2.5px solid var(--gold-light);
+      color: #fff;
+      border-radius: 20px;
+      padding: 8px 20px;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(10,42,102,0.22);
     }
-    .title-pill h1 { margin: 0; font-size: 1.6rem; font-weight: 900; }
+    .title-pill h1 { margin: 0; font-size: 1.35rem; font-weight: 900; }
     .ribbon {
-      display: inline-block; margin-top: 4px;
+      display: inline-block;
+      margin-top: 2px;
       background: linear-gradient(90deg, #d4a024, #f7d978, #d4a024);
-      color: #1e293b; padding: 2px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 900;
+      color: #1e293b;
+      padding: 1px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 900;
     }
     .sy-flag {
-      width: 68px; height: 46px; border-radius: 6px; overflow: hidden;
-      border: 2px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-      display: grid; grid-template-rows: 1fr 1fr 1fr; flex-shrink: 0;
+      width: 60px; height: 40px; border-radius: 5px; overflow: hidden;
+      border: 2px solid #fff; box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+      display: grid; grid-template-rows: 1fr 1fr 1fr;
     }
     .sy-g { background: #0f7a3e; }
-    .sy-w { background: #fff; display: flex; align-items: center; justify-content: center; gap: 6px; }
-    .sy-w svg { width: 11px; height: 11px; fill: #dc2626; }
+    .sy-w { background: #fff; display: flex; align-items: center; justify-content: center; gap: 5px; }
+    .sy-w svg { width: 10px; height: 10px; fill: #dc2626; }
     .sy-b { background: #111827; }
-    .donor-box {
-      background: linear-gradient(135deg, #0a2a66, #14408f); border: 2.5px solid var(--gold-light);
-      border-radius: 20px; padding: 8px 14px; color: #fff; text-align: center; display: grid; gap: 4px;
+    .medad-pill {
+      background: var(--card);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 6px 10px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: var(--navy);
     }
-    .donor-box small { color: #fde68a; font-size: 0.76rem; font-weight: 700; }
 
-    /* البطاقات الخمس */
-    .stats-row { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 10px; }
-    @media (max-width: 1020px) { .stats-row { grid-template-columns: repeat(2,1fr); } }
-    @media (max-width: 560px) { .stats-row { grid-template-columns: 1fr; } }
-    .stat-card {
-      background: var(--card); border: 2px solid var(--gold); border-radius: 18px;
-      overflow: hidden; box-shadow: 0 6px 16px rgba(10,42,102,0.1); display: flex; flex-direction: column;
+    /* الصف الأول */
+    .triple-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 520px) { .triple-row { grid-template-columns: 1fr; } }
+    .mini-stat {
+      background: var(--card); border: 2px solid var(--gold); border-radius: 14px;
+      padding: 8px 10px; text-align: center; display: grid; gap: 2px;
+      box-shadow: 0 4px 12px rgba(10,42,102,0.08);
     }
-    .stat-head { background: linear-gradient(90deg, #0a2a66, #164499); color: #fff; padding: 6px 12px; font-weight: 800; font-size: 0.88rem; text-align: center; }
-    .stat-body { padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: 1; }
-    .stat-dark { background: linear-gradient(135deg, #0a2a66, #123e8f); color: #fff; }
-    .big-num { font-size: 1.5rem; font-weight: 900; color: var(--navy); line-height: 1.1; }
-    .stat-dark .big-num { color: #fde68a; }
-    .school-click { cursor: pointer; transition: transform 0.15s; }
-    .school-click:hover { transform: translateY(-2px); }
+    .mini-stat.dark { background: linear-gradient(135deg, #0a2a66, #123e8f); color: #fff; }
+    .mini-stat .val { font-size: 1.25rem; font-weight: 900; color: var(--navy); }
+    .mini-stat.dark .val { color: #fde68a; }
 
-    /* المنطقة الوسطى */
-    .mid-grid { display: grid; grid-template-columns: 270px minmax(0,1fr) 235px; gap: 12px; align-items: start; }
-    @media (max-width: 1060px) { .mid-grid { grid-template-columns: 1fr; } }
-    .panel { background: var(--card); border: 2px solid var(--gold); border-radius: 18px; overflow: hidden; box-shadow: 0 8px 18px rgba(10,42,102,0.1); }
-    .panel-head { background: linear-gradient(90deg, #0a2a66, #164499); color: #fff; padding: 8px 14px; font-weight: 900; font-size: 0.96rem; display: flex; justify-content: space-between; align-items: center; }
-    .panel-body { padding: 12px; }
+    /* صف المدرستين */
+    .schools-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 480px) { .schools-row { grid-template-columns: 1fr; } }
+    .school-card {
+      background: var(--card); border: 2px solid var(--gold); border-radius: 16px;
+      overflow: hidden; cursor: pointer; box-shadow: 0 6px 14px rgba(10,42,102,0.1);
+      transition: transform 0.15s;
+    }
+    .school-card:hover { transform: translateY(-2px); }
+    .card-head {
+      background: linear-gradient(90deg, #0a2a66, #164499);
+      color: #fff; padding: 6px 12px; font-weight: 900; font-size: 0.92rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .school-body { padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; }
+    .count-num { font-size: 1.65rem; font-weight: 900; color: var(--navy); }
 
-    .att-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line); background: #f8fbff; margin-bottom: 8px; font-weight: 800; }
-    .att-row:last-child { margin-bottom: 0; }
-    .att-badge { width: 24px; height: 24px; border-radius: 50%; color: #fff; display: grid; place-items: center; font-size: 0.85rem; }
-    .bg-g { background: var(--green); } .bg-a { background: var(--amber); } .bg-r { background: var(--red); }
+    .box {
+      background: var(--card); border: 2px solid var(--gold); border-radius: 16px;
+      overflow: hidden; box-shadow: 0 6px 14px rgba(10,42,102,0.08);
+    }
+    .box-body { padding: 10px; }
 
-    .msg-box { display: flex; gap: 10px; align-items: center; font-size: 0.88rem; font-weight: 700; }
-    .msg-avatar { width: 56px; height: 56px; border-radius: 50%; background: #dbeafe; border: 2px solid var(--navy); display: grid; place-items: center; font-size: 1.5rem; flex-shrink: 0; }
+    .funcs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .func-btn {
+      border: 1.5px solid var(--line); background: #f8fbff; color: var(--navy);
+      border-radius: 11px; padding: 9px 10px; font-family: inherit; font-weight: 800;
+      font-size: 0.88rem; display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+    }
+    .func-btn:hover { background: var(--navy); color: #fff; }
 
-    .students-grid { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; text-align: center; }
-    @media (max-width: 780px) { .students-grid { grid-template-columns: repeat(2,1fr); } }
-    .student-item { display: grid; justify-items: center; gap: 6px; cursor: pointer; }
+    .students-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; text-align: center; }
+    @media (max-width: 680px) { .students-row { grid-template-columns: repeat(3, 1fr); } }
+    .st-item { display: grid; justify-items: center; gap: 4px; cursor: pointer; }
     .wreath {
-      width: 74px; height: 74px; border-radius: 50%; border: 4px solid var(--gold);
+      width: 64px; height: 64px; border-radius: 50%; border: 3.5px solid var(--gold);
       background: radial-gradient(circle, #fff 55%, #fef3c7 100%);
-      box-shadow: 0 0 0 2px #fff, 0 4px 10px rgba(212,160,36,0.35);
-      display: grid; place-items: center; font-size: 1.85rem;
+      display: grid; place-items: center; font-size: 1.6rem;
     }
     .wreath-red { border-color: var(--red); background: radial-gradient(circle, #fff 55%, #fee2e2 100%); }
-    .name-pill { background: var(--navy); color: #fff; font-size: 0.78rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; width: 100%; }
-    .name-pill-red { background: var(--red); }
-
-    .menu-list { display: grid; gap: 7px; }
-    .menu-btn {
-      width: 100%; border: 1.5px solid var(--line); background: #f8fbff; color: var(--navy);
-      border-radius: 11px; padding: 8px 12px; font-family: inherit; font-weight: 800; font-size: 0.88rem;
-      display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+    .pill-name {
+      background: var(--navy); color: #fff; font-size: 0.72rem;
+      font-weight: 800; padding: 2px 8px; border-radius: 999px; width: 100%;
     }
-    .menu-btn:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .pill-red { background: var(--red); }
 
-    .bottom-grid { display: grid; grid-template-columns: 1fr 1fr 1.1fr 1.1fr; gap: 12px; }
-    @media (max-width: 1060px) { .bottom-grid { grid-template-columns: repeat(2,1fr); } }
-    @media (max-width: 600px) { .bottom-grid { grid-template-columns: 1fr; } }
-    .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .quick-btn { border: 1.5px solid var(--line); background: #f8fbff; border-radius: 12px; padding: 10px 8px; font-family: inherit; font-weight: 800; font-size: 0.82rem; color: var(--navy); cursor: pointer; }
-    .trio-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; text-align: center; }
-
-    /* بوابة المدرسة الفرعية */
-    .sub-stage { background: linear-gradient(180deg, #b8d8f8 0%, #e7f2fc 50%, #cfe3f7 100%); border: 3px solid var(--gold); border-radius: 24px; padding: 18px; display: grid; gap: 14px; }
-    .portal-hero { display: grid; grid-template-columns: 265px minmax(0,1fr) 265px; gap: 14px; align-items: center; }
-    @media (max-width: 1040px) { .portal-hero { grid-template-columns: 1fr; } }
-    .crest-wreath {
-      width: 188px; height: 188px; border-radius: 50%; border: 6px solid var(--gold);
-      background: radial-gradient(circle, #fff 62%, #fef3c7 100%);
-      box-shadow: 0 0 0 4px #fff, 0 12px 26px rgba(212,160,36,0.38);
-      display: grid; place-content: center; text-align: center; margin: 0 auto;
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+    .att-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line);
+      background: #f8fbff; margin-bottom: 6px; font-weight: 800; font-size: 0.88rem;
     }
-    .enter-btn {
-      background: linear-gradient(180deg, #1d5bd6 0%, #0a2a66 100%); border: 3px solid var(--gold-light);
-      color: #fff; border-radius: 999px; padding: 10px 28px; font-family: inherit; font-size: 1rem; font-weight: 900; cursor: pointer;
-    }
+    .att-row:last-child { margin-bottom: 0; }
+    .badge { width: 22px; height: 22px; border-radius: 50%; color: #fff; display: grid; place-items: center; font-size: 0.8rem; }
+    .bg-g { background: var(--green); } .bg-a { background: var(--amber); } .bg-r { background: var(--red); }
 
-    /* ضبط الأذان داخل المدرسة */
-    .adhan-box {
-      background: rgba(255,255,255,0.96); border: 2px solid var(--gold); border-radius: 18px;
-      padding: 14px; display: grid; gap: 10px;
+    .quick-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+    @media (max-width: 520px) { .quick-row { grid-template-columns: repeat(2, 1fr); } }
+    .q-btn {
+      border: 1.5px solid var(--line); background: #f8fbff; color: var(--navy);
+      border-radius: 11px; padding: 9px 6px; font-family: inherit;
+      font-weight: 800; font-size: 0.82rem; cursor: pointer; text-align: center;
     }
-    .adhan-times { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px; }
-    @media (max-width: 760px) { .adhan-times { grid-template-columns: repeat(2,1fr); } }
-    .adhan-field { background: #f8fbff; border: 1px solid var(--line); border-radius: 12px; padding: 8px; display: grid; gap: 4px; font-weight: 800; font-size: 0.85rem; }
-    .adhan-field input { border: 1px solid #94a3b8; border-radius: 8px; padding: 5px 8px; font-family: monospace; }
+    .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
 
-    /* شبكة الكادر (20 بطاقة) + أزرار التعديل والحذف */
-    .staff-grid { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 16px 12px; }
-    @media (max-width: 980px) { .staff-grid { grid-template-columns: repeat(2,1fr); } }
+    /* الصفحات الداخلية */
+    .sub-stage {
+      background: linear-gradient(180deg, #b8d8f8 0%, #e7f2fc 50%, #cfe3f7 100%);
+      border: 2.5px solid var(--gold); border-radius: 20px; padding: 14px; display: grid; gap: 12px;
+    }
+    .portal-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 520px) { .portal-tiles { grid-template-columns: 1fr; } }
+    .portal-tile {
+      background: #fff; border: 2px solid var(--gold); border-radius: 14px;
+      padding: 12px; font-family: inherit; font-weight: 900; font-size: 0.96rem;
+      color: var(--navy); display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer; text-align: right;
+    }
+    .portal-tile:hover { background: #fef9c3; }
+
+    .adhan-times { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+    @media (max-width: 640px) { .adhan-times { grid-template-columns: repeat(2, 1fr); } }
+    .adhan-field {
+      background: #f8fbff; border: 1px solid var(--line); border-radius: 10px;
+      padding: 6px; display: grid; gap: 3px; font-weight: 800; font-size: 0.82rem;
+    }
+    .adhan-field input { border: 1px solid #94a3b8; border-radius: 7px; padding: 4px 6px; font-family: monospace; }
+
+    .staff-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px 8px; }
+    @media (max-width: 720px) { .staff-grid { grid-template-columns: repeat(2, 1fr); } }
     .staff-slot { display: grid; justify-items: center; text-align: center; gap: 4px; }
-    .staff-circle { width: 108px; height: 108px; border-radius: 50%; border: 5px solid var(--gold); background: #fff; overflow: hidden; display: grid; place-items: center; font-size: 2.2rem; }
+    .staff-circle {
+      width: 92px; height: 92px; border-radius: 50%; border: 4px solid var(--gold);
+      background: #fff; overflow: hidden; display: grid; place-items: center; font-size: 2rem;
+    }
     .staff-circle img { width: 100%; height: 100%; object-fit: cover; }
-    .staff-ribbon { margin-top: -10px; background: linear-gradient(180deg, #0c357d, #072052); border: 2.5px solid var(--gold-light); color: #fff; border-radius: 16px; padding: 5px 10px; width: 100%; }
-    .staff-ribbon small { display: block; color: var(--gold-light); font-weight: 700; }
-    .slot-actions { display: flex; gap: 6px; }
-    .mini-btn { border: 0; border-radius: 8px; padding: 4px 10px; font-family: inherit; font-weight: 800; font-size: 0.78rem; cursor: pointer; }
+    .staff-ribbon {
+      margin-top: -10px; background: linear-gradient(180deg, #0c357d, #072052);
+      border: 2px solid var(--gold-light); color: #fff; border-radius: 14px;
+      padding: 4px 8px; width: 100%; font-size: 0.8rem;
+    }
+    .staff-ribbon small { display: block; color: var(--gold-light); font-weight: 700; font-size: 0.72rem; }
+    .slot-actions { display: flex; gap: 5px; }
+    .mini-btn { border: 0; border-radius: 7px; padding: 3px 8px; font-family: inherit; font-weight: 800; font-size: 0.74rem; cursor: pointer; }
 
-    .student-profile { display: grid; grid-template-columns: 220px minmax(0,1fr); gap: 16px; align-items: center; background: rgba(255,255,255,0.95); border: 2.5px solid var(--gold); border-radius: 20px; padding: 16px; }
-    @media (max-width: 760px) { .student-profile { grid-template-columns: 1fr; text-align: center; } }
+    .item-card {
+      background: #fff; border: 1.5px solid var(--line); border-radius: 14px;
+      padding: 10px 12px; display: grid; gap: 6px;
+    }
+    .item-card img { max-width: 240px; max-height: 150px; border-radius: 10px; object-fit: cover; }
+    .status-pending { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; padding: 2px 8px; border-radius: 999px; font-size: 0.76rem; font-weight: 900; }
+    .status-done { background: #dcfce7; color: #166534; border: 1px solid #16a34a; padding: 2px 8px; border-radius: 999px; font-size: 0.76rem; font-weight: 900; }
 
-    .btn-gold { background: linear-gradient(90deg, #d4a024, #f4d06f); color: #0f172a; border: 0; border-radius: 999px; padding: 5px 13px; font-family: inherit; font-weight: 900; font-size: 0.82rem; cursor: pointer; }
-    .btn-navy { background: var(--navy); color: #fff; border: 0; border-radius: 10px; padding: 9px 14px; font-family: inherit; font-weight: 800; cursor: pointer; }
-    .btn-green { background: var(--green); color: #fff; border: 0; border-radius: 10px; padding: 9px 14px; font-family: inherit; font-weight: 800; cursor: pointer; }
-    .btn-ghost { background: #e2e8f0; color: #0f172a; border: 0; border-radius: 10px; padding: 9px 14px; font-family: inherit; font-weight: 800; cursor: pointer; }
-    .btn-red { background: var(--red); color: #fff; border: 0; border-radius: 10px; padding: 9px 14px; font-family: inherit; font-weight: 800; cursor: pointer; }
+    .btn-gold { background: linear-gradient(90deg, #d4a024, #f4d06f); color: #0f172a; border: 0; border-radius: 999px; padding: 4px 12px; font-family: inherit; font-weight: 900; font-size: 0.78rem; cursor: pointer; }
+    .btn-navy { background: var(--navy); color: #fff; border: 0; border-radius: 9px; padding: 8px 13px; font-family: inherit; font-weight: 800; cursor: pointer; }
+    .btn-green { background: var(--green); color: #fff; border: 0; border-radius: 9px; padding: 8px 13px; font-family: inherit; font-weight: 800; cursor: pointer; }
+    .btn-red { background: var(--red); color: #fff; border: 0; border-radius: 9px; padding: 8px 13px; font-family: inherit; font-weight: 800; cursor: pointer; }
+    .btn-ghost { background: #e2e8f0; color: #0f172a; border: 0; border-radius: 9px; padding: 8px 13px; font-family: inherit; font-weight: 800; cursor: pointer; }
+
+    .form-bar {
+      background: #fff; border: 2px solid var(--gold); border-radius: 14px;
+      padding: 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    }
+    .form-bar input, .form-bar textarea {
+      flex: 1; min-width: 130px; border: 1px solid #94a3b8; border-radius: 8px;
+      padding: 7px 9px; font-family: inherit;
+    }
 
     .modal-backdrop { position: fixed; inset: 0; background: rgba(7,32,82,0.65); display: grid; place-items: center; padding: 14px; z-index: 60; }
-    .modal-card { width: 100%; max-width: 490px; background: #fff; border: 3px solid var(--gold); border-radius: 22px; padding: 18px; display: grid; gap: 10px; }
-    .modal-card input, .modal-card select, .staff-form input, .staff-form select { border: 1.5px solid #94a3b8; border-radius: 10px; padding: 9px 12px; font-family: inherit; width: 100%; }
-    .staff-form { background: rgba(255,255,255,0.95); border: 2px solid var(--gold); border-radius: 18px; padding: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .staff-form input, .staff-form select { width: auto; flex: 1; min-width: 145px; }
-    .code-pill { display: inline-block; background: #fef9c3; border: 1.5px solid var(--gold); color: #713f12; padding: 2px 9px; border-radius: 7px; font-family: monospace; font-weight: 900; direction: ltr; }
-    .wa-alert { background: #fef2f2; border: 1.5px solid #fca5a5; color: #991b1b; border-radius: 12px; padding: 10px; font-weight: 800; display: grid; gap: 6px; }
-    .wa-link { display: inline-block; background: #16a34a; color: #fff; text-decoration: none; padding: 7px 12px; border-radius: 9px; font-weight: 800; width: fit-content; }
+    .modal-card { width: 100%; max-width: 460px; background: #fff; border: 3px solid var(--gold); border-radius: 20px; padding: 16px; display: grid; gap: 9px; }
+    .modal-card input, .modal-card select { width: 100%; border: 1.5px solid #94a3b8; border-radius: 9px; padding: 8px 10px; font-family: inherit; }
+    .wa-alert { background: #fef2f2; border: 1.5px solid #fca5a5; color: #991b1b; border-radius: 10px; padding: 9px; font-weight: 800; display: grid; gap: 6px; }
+    .wa-link { display: inline-block; background: #16a34a; color: #fff; text-decoration: none; padding: 6px 12px; border-radius: 8px; font-weight: 800; width: fit-content; }
+    .code-pill { background: #fef9c3; border: 1px solid var(--gold); color: #713f12; padding: 2px 7px; border-radius: 6px; font-family: monospace; font-weight: 900; direction: ltr; display: inline-block; }
 
-    .site-foot { background: linear-gradient(90deg, #072052, #0c357d, #072052); border-top: 3px solid var(--gold); color: #fff; padding: 12px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-weight: 800; font-size: 0.9rem; }
+    footer {
+      background: linear-gradient(90deg, #072052, #0c357d, #072052);
+      border-top: 3px solid var(--gold); color: #fff; padding: 10px 14px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 8px; font-weight: 800; font-size: 0.84rem;
+    }
     .hidden { display: none !important; }
   </style>
 </head>
 <body translate="no">
-  <div class="shell">
-    <header class="top-header">
-      <div class="logo-box">
-        <span style="font-size:1.8rem;">📖</span>
-        <div><strong style="display:block;color:var(--navy);">مداد الوطنية</strong><small style="color:var(--muted);font-weight:700;">نظام الإدارة التعليمية</small></div>
+  <div class="app-wrap">
+    <!-- الترويسة -->
+    <header class="hero-head">
+      <div class="donor-pill">
+        <small>متبرع المدرسة</small>
+        <strong>أبو محمد المحيميد</strong>
+        <button type="button" class="btn-gold" id="openDesignerBtn">دخول المصمم</button>
       </div>
 
-      <div class="center-title-wrap">
+      <div class="brand-center">
+        <div class="title-pill">
+          <h1>مدارس البطمة</h1>
+          <div class="ribbon">معاً .. نصنع مستقبلاً أفضل</div>
+        </div>
         <div class="sy-flag" aria-label="العلم السوري">
           <div class="sy-g"></div>
           <div class="sy-w">
@@ -201,272 +281,313 @@
           </div>
           <div class="sy-b"></div>
         </div>
-        <div class="title-pill">
-          <h1>مدارس البطمة</h1>
-          <div class="ribbon">معاً .. نصنع مستقبلاً أفضل</div>
-        </div>
       </div>
 
-      <div class="donor-box">
-        <small>متبرع المدرسة</small>
-        <strong>أبو محمد المحيميد</strong>
-        <button type="button" class="btn-gold" id="openDesignerBtn">دخول المصمم</button>
+      <div class="medad-pill">
+        <div style="font-size:1.5rem;">📖</div>
+        <div>مداد الوطنية</div>
+        <small style="color:var(--muted);">نظام الإدارة التعليمية</small>
       </div>
     </header>
 
-    <!-- 1) الواجهة الرئيسية -->
-    <div id="viewMain">
-      <section class="stats-row" style="margin-bottom:12px;">
-        <div class="stat-card">
-          <div class="stat-head">الساعة الآن</div>
-          <div class="stat-body stat-dark">
-            <div><div class="big-num" id="clockTime">--:--</div><div style="font-size:0.78rem;color:#dbeafe;" id="clockDate">البطمة — حمص</div></div>
-            <span style="font-size:1.8rem;">🕒</span>
-          </div>
+    <!-- الواجهة الرئيسية -->
+    <main id="viewMain" style="display:grid; gap:10px;">
+      <section class="triple-row">
+        <div class="mini-stat dark">
+          <small style="color:#dbeafe;">الساعة الآن</small>
+          <div class="val" id="clockTime">--:--</div>
+          <small id="clockDate">البطمة — حمص</small>
         </div>
-        <div class="stat-card school-click" data-open-school="bara">
-          <div class="stat-head">مدرسة البراء بن عازب</div>
-          <div class="stat-body"><div><small style="color:var(--muted);font-weight:700;">عدد الطلاب</small><div class="big-num" id="countBara">512</div><small style="color:var(--navy);font-weight:800;" id="lblBara">فتح بوابة المدرسة</small></div><span style="font-size:2rem;">🏫</span></div>
+        <div class="mini-stat">
+          <small style="color:var(--muted); font-weight:800;">الطقس الآن</small>
+          <div class="val">☀️ 24°C</div>
+          <small style="font-weight:800; color:var(--muted);">مشمس</small>
         </div>
-        <div class="stat-card">
-          <div class="stat-head">الطقس الآن</div>
-          <div class="stat-body" style="justify-content:center;text-align:center;"><span style="font-size:2.1rem;">☀️</span><div><div class="big-num">24°C</div><small style="font-weight:800;color:var(--muted);">مشمس</small></div></div>
-        </div>
-        <div class="stat-card school-click" data-open-school="nabaa">
-          <div class="stat-head">مدرسة نبع العلم</div>
-          <div class="stat-body"><div><small style="color:var(--muted);font-weight:700;">عدد الطلاب</small><div class="big-num" id="countNabaa">428</div><small style="color:var(--navy);font-weight:800;" id="lblNabaa">فتح بوابة المدرسة</small></div><span style="font-size:2rem;">🏫</span></div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-head">مواقيت الصلاة — البطمة</div>
-          <div class="stat-body stat-dark"><div><div style="color:#fde68a;font-weight:900;" id="nextPrayerName">العصر</div><div class="big-num" style="font-size:1.25rem;" id="nextPrayerTime">15:24</div></div><span style="font-size:1.9rem;">🕌</span></div>
+        <div class="mini-stat">
+          <small style="color:var(--navy); font-weight:800;">البطمة - حمص</small>
+          <div class="val" id="nextPrayerTime">15:24</div>
+          <small style="font-weight:800; color:var(--muted);">🕌 العصر</small>
         </div>
       </section>
 
-      <section class="mid-grid" style="margin-bottom:12px;">
-        <div style="display:grid;gap:12px;">
-          <div class="panel">
-            <div class="panel-head"><span>الحضور والغياب</span><span>👥</span></div>
-            <div class="panel-body">
-              <div class="att-row"><span><span class="att-badge bg-g">✓</span> حاضر</span><strong style="color:var(--green);">480</strong></div>
-              <div class="att-row"><span><span class="att-badge bg-a">!</span> غياب مبرر</span><strong style="color:var(--amber);">32</strong></div>
-              <div class="att-row"><span><span class="att-badge bg-r">✕</span> غياب غير مبرر</span><strong style="color:var(--red);">24</strong></div>
-            </div>
-          </div>
-          <div class="panel">
-            <div class="panel-head"><span>الرسائل بين ولي الأمر والمعلم</span><span>✉️</span></div>
-            <div class="panel-body">
-              <div class="msg-box"><div class="msg-avatar">👤</div><div><div>أهلاً وسهلاً، نود إعلامكم بأن ابنكم يشارك بفعالية في درس اليوم.</div><small style="color:var(--muted);">أ. محمود العلي</small></div></div>
-              <button type="button" class="btn-gold" style="width:100%;margin-top:10px;" onclick="openStudentCard('سامي أحمد','الصف الخامس','أ','ممتاز')">قراءة الرسالة وبطاقة الطالب</button>
-            </div>
+      <section class="schools-row">
+        <div class="school-card" data-open-school="bara">
+          <div class="card-head"><span>مدرسة البراء بن عازب</span><span>🏫</span></div>
+          <div class="school-body">
+            <div><small style="color:var(--muted); font-weight:700;">عدد الطلاب:</small><div class="count-num" id="countBara">512</div></div>
+            <small id="lblBara" style="color:var(--navy); font-weight:900;">دخول المدرسة ←</small>
           </div>
         </div>
-
-        <div class="panel">
-          <div class="panel-head"><span>🎓 أسماء الطلاب</span><button type="button" class="btn-gold" onclick="openStudentCard('أحمد خالد','الصف الثالث','أ','ممتاز')">عرض الكل ←</button></div>
-          <div class="panel-body">
-            <div class="students-grid" id="homeStudentsGrid"></div>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-head"><span>الوظائف الرئيسية</span><span>▦</span></div>
-          <div class="panel-body">
-            <div class="menu-list">
-              <button type="button" class="menu-btn" onclick="showView('viewMain')"><span>لوحة التحكم</span><span>🏠</span></button>
-              <button type="button" class="menu-btn" data-open-school="bara"><span>إدارة البراء بن عازب</span><span>⚙️</span></button>
-              <button type="button" class="menu-btn" data-open-school="nabaa"><span>إدارة نبع العلم</span><span>⚙️</span></button>
-              <button type="button" class="menu-btn" onclick="openTeacherDuty()"><span>حضور المعلمين</span><span>📍</span></button>
-              <button type="button" class="menu-btn" onclick="openStudentCard('عمر يوسف','الصف الخامس','أ','ممتاز')"><span>بطاقة الطالب</span><span>🎓</span></button>
-            </div>
+        <div class="school-card" data-open-school="nabaa">
+          <div class="card-head"><span>مدرسة نبع العلم</span><span>🏫</span></div>
+          <div class="school-body">
+            <div><small style="color:var(--muted); font-weight:700;">عدد الطلاب:</small><div class="count-num" id="countNabaa">428</div></div>
+            <small id="lblNabaa" style="color:var(--navy); font-weight:900;">دخول المدرسة ←</small>
           </div>
         </div>
       </section>
 
-      <section class="bottom-grid">
-        <div class="panel">
-          <div class="panel-head"><span>خدمات سريعة</span><span>⚡</span></div>
-          <div class="panel-body">
-            <div class="quick-grid">
-              <button type="button" class="quick-btn" onclick="alert('تم إرسال تنبيه فوري إلى مدير المدرسة!')">🚨<br/>زر الإنذار</button>
-              <button type="button" class="quick-btn" onclick="openTeacherDuty()">📍<br/>حضور المعلمين</button>
-              <button type="button" class="quick-btn" onclick="alert('تم فتح التقارير اليومية')">📊<br/>الملفات والتقارير</button>
-              <button type="button" class="quick-btn" onclick="alert('الجدول المدرسي مفعّل')">📅<br/>الجدول المدرسي</button>
-            </div>
-          </div>
-        </div>
-        <div class="panel">
-          <div class="panel-head"><span>الأنشطة والدروس</span><span>📚</span></div>
-          <div class="panel-body">
-            <div class="menu-list">
-              <div class="menu-btn"><span>الواجبات المدرسية</span><span>📝</span></div>
-              <div class="menu-btn"><span>الدروس اليومية</span><span>📘</span></div>
-              <div class="menu-btn"><span>الأنشطة الرياضية</span><span>⚽</span></div>
-              <div class="menu-btn"><span>الأنشطة الثقافية</span><span>🎨</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="panel">
-          <div class="panel-head"><span>⚠️ المعاقبون</span></div>
-          <div class="panel-body"><div class="trio-grid">
-            <div class="student-item"><div class="wreath wreath-red">👦</div><div class="name-pill name-pill-red">يزن علي</div></div>
-            <div class="student-item"><div class="wreath wreath-red">👦</div><div class="name-pill name-pill-red">سامي محمد</div></div>
-            <div class="student-item"><div class="wreath wreath-red">👦</div><div class="name-pill name-pill-red">خالد أحمد</div></div>
-          </div></div>
-        </div>
-        <div class="panel">
-          <div class="panel-head"><span>⭐ المتفوقون</span></div>
-          <div class="panel-body"><div class="trio-grid">
-            <div class="student-item"><div class="wreath">👦</div><div class="name-pill">عمر يوسف</div></div>
-            <div class="student-item"><div class="wreath">👦</div><div class="name-pill">محمد علي</div></div>
-            <div class="student-item"><div class="wreath">👦</div><div class="name-pill">أحمد خالد</div></div>
-          </div></div>
+      <section class="box">
+        <div class="card-head"><span>الوظائف الرئيسية</span><span>▦</span></div>
+        <div class="box-body funcs-grid">
+          <button type="button" class="func-btn" data-open-school="bara"><span>إدارة المدرسة</span><span>⚙️</span></button>
+          <button type="button" class="func-btn" onclick="showView('viewMain')"><span>لوحة التحكم</span><span>🏠</span></button>
+          <button type="button" class="func-btn" onclick="openTeacherDuty()"><span>المعلمين</span><span>🧑‍🏫</span></button>
+          <button type="button" class="func-btn" onclick="openStudentCard('سامي أحمد','الصف الخامس','أ','ممتاز')"><span>الطلاب</span><span>👥</span></button>
+          <button type="button" class="func-btn" onclick="openPortalSection('viewBoards')"><span>اللوحات الإعلانية</span><span>📢</span></button>
+          <button type="button" class="func-btn" onclick="openPortalSection('viewActivities')"><span>الأنشطة والفعاليات</span><span>🏆</span></button>
         </div>
       </section>
-    </div>
 
-    <!-- 2) بوابة المدرسة الفرعية + ضبط الأذان الداخلي -->
+      <section class="box">
+        <div class="card-head">
+          <span>🎓 أبرز الطلاب</span>
+          <button type="button" class="btn-gold" onclick="openStudentCard('أحمد خالد','الصف الثالث','أ','ممتاز')">عرض الكل ←</button>
+        </div>
+        <div class="box-body students-row" id="topStudentsRow"></div>
+      </section>
+
+      <section class="two-col">
+        <div class="box">
+          <div class="card-head"><span>الحضور والغياب اليومي</span><span>👥</span></div>
+          <div class="box-body">
+            <div class="att-row"><span><span class="badge bg-g">✓</span> حاضر</span><strong style="color:var(--green);">480</strong></div>
+            <div class="att-row"><span><span class="badge bg-a">!</span> غياب مبرر</span><strong style="color:var(--amber);">32</strong></div>
+            <div class="att-row"><span><span class="badge bg-r">✕</span> غياب غير مبرر</span><strong style="color:var(--red);">24</strong></div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="card-head"><span>الرسائل</span><span>✉️</span></div>
+          <div class="box-body" style="display:grid; gap:8px; font-weight:700; font-size:0.86rem;">
+            <div>أهلاً وسهلاً، نود إعلامكم بأن ابنكم يشارك بفعالية في درس اليوم. — <small style="color:var(--muted);">أ. محمود العلي</small></div>
+            <button type="button" class="btn-navy" onclick="openStudentCard('سامي أحمد','الصف الخامس','أ','ممتاز')">قراءة الرسالة</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="box">
+        <div class="card-head"><span>خدمات سريعة</span><span>⚡</span></div>
+        <div class="box-body quick-row">
+          <button type="button" class="q-btn" onclick="openPortalSection('viewLibrary')">📚 المكتبة الرقمية</button>
+          <button type="button" class="q-btn" onclick="openPortalSection('viewFriends')">🤝 أصدقاء المدرسة</button>
+          <button type="button" class="q-btn" onclick="openTeacherDuty()">📍 الخريطة (GPS)</button>
+          <button type="button" class="q-btn" style="color:var(--red);" onclick="alert('تم تفعيل زر الإنذار!')">🚨 زر الإنذار</button>
+        </div>
+      </section>
+
+      <section class="two-col">
+        <div class="box">
+          <div class="card-head"><span>⭐ المتفوقون</span></div>
+          <div class="box-body trio">
+            <div class="st-item"><div class="wreath">👦</div><div class="pill-name">عمر يوسف</div></div>
+            <div class="st-item"><div class="wreath">👦</div><div class="pill-name">محمد علي</div></div>
+            <div class="st-item"><div class="wreath">👦</div><div class="pill-name">أحمد خالد</div></div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="card-head"><span>⚠️ المعاقبون</span></div>
+          <div class="box-body trio">
+            <div class="st-item"><div class="wreath wreath-red">👦</div><div class="pill-name pill-red">يزن علي</div></div>
+            <div class="st-item"><div class="wreath wreath-red">👦</div><div class="pill-name pill-red">سامي محمد</div></div>
+            <div class="st-item"><div class="wreath wreath-red">👦</div><div class="pill-name pill-red">خالد أحمد</div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- بوابة المدرسة + الأقسام التفاعلية + ضبط الأذان -->
     <section class="sub-stage hidden" id="viewPortal">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-        <div class="title-pill" style="padding:8px 24px;">
-          <h1 id="portalTitle" style="font-size:1.4rem;">مدرسة البراء بن عازب</h1>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div class="title-pill" style="padding:6px 18px;">
+          <h1 id="portalTitle" style="font-size:1.25rem;">مدرسة البراء بن عازب</h1>
           <div class="ribbon" id="portalSub">معاً .. نصنع مستقبلاً أفضل</div>
         </div>
-        <button type="button" class="btn-ghost" onclick="showView('viewMain')">العودة للرئيسية</button>
-      </div>
-
-      <div class="portal-hero">
-        <div class="panel">
-          <div class="panel-head"><span>نظام مداد الوطني</span><span>⚙️</span></div>
-          <div class="panel-body menu-list">
-            <button type="button" class="menu-btn" onclick="openPrincipalLogin()"><span>إدارة المدرسة</span><span>👤</span></button>
-            <button type="button" class="menu-btn" onclick="openTeacherDuty()"><span>المعلمين وحضورهم</span><span>📍</span></button>
-            <button type="button" class="menu-btn" onclick="openStudentCard('سامي أحمد','الصف الخامس','أ','ممتاز')"><span>الطلاب</span><span>👥</span></button>
-          </div>
-        </div>
-        <div style="text-align:center;display:grid;gap:10px;">
-          <div class="crest-wreath"><div style="font-size:2.4rem;">📖</div><strong style="color:var(--navy);">مداد الوطنية</strong><small style="color:var(--muted);font-weight:800;">نظام الإدارة التعليمية</small></div>
-          <div><button type="button" class="enter-btn" onclick="openPrincipalLogin()">↪ الدخول إلى المدرسة</button></div>
-        </div>
-        <div class="panel">
-          <div class="panel-head"><span>خدمات المدرسة</span><span>▦</span></div>
-          <div class="panel-body menu-list">
-            <div class="menu-btn"><span>الأنشطة والفعاليات</span><span>🏆</span></div>
-            <div class="menu-btn"><span>المكتبة الرقمية</span><span>📚</span></div>
-            <div class="menu-btn"><span>اللوحات الإعلانية</span><span>📢</span></div>
-          </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn-navy" onclick="openPrincipalLogin()">دخول المدير (الكادر)</button>
+          <button type="button" class="btn-ghost" onclick="showView('viewMain')">الرئيسية</button>
         </div>
       </div>
 
-      <!-- ضبط الأذان والمؤذنين داخل المدرسة -->
-      <div class="adhan-box">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
-          <strong style="color:var(--navy);font-size:1rem;">🕌 ضبط الأذان والمؤذنين داخل المدرسة</strong>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-            <select id="muezzinSelect" style="border:1.5px solid #94a3b8;border-radius:9px;padding:6px 10px;font-family:inherit;font-weight:800;"></select>
-            <input type="text" id="newMuezzinName" placeholder="اسم مؤذن جديد" style="border:1.5px solid #94a3b8;border-radius:9px;padding:6px 10px;font-family:inherit;max-width:170px;" />
-            <button type="button" class="btn-navy" style="padding:6px 12px;" id="addMuezzinBtn">+ مؤذن</button>
-            <label class="btn-ghost" style="padding:6px 12px;cursor:pointer;">تحميل صوت المؤذن <input type="file" id="adhanAudioInput" accept="audio/*" hidden /></label>
-            <button type="button" class="btn-green" style="padding:6px 12px;" id="testAdhanBtn">تشغيل الأذان</button>
-            <button type="button" class="btn-red" style="padding:6px 12px;" id="stopAdhanBtn">إيقاف</button>
+      <div class="portal-tiles">
+        <button type="button" class="portal-tile" onclick="openPortalSection('viewActivities')"><span>الأنشطة والفعاليات</span><span>🏆</span></button>
+        <button type="button" class="portal-tile" onclick="openPortalSection('viewLibrary')"><span>المكتبة الرقمية</span><span>📚</span></button>
+        <button type="button" class="portal-tile" onclick="openPortalSection('viewBoards')"><span>اللوحات الإعلانية</span><span>📢</span></button>
+        <button type="button" class="portal-tile" onclick="openPortalSection('viewFriends')"><span>أصدقاء المدرسة (التبرعات)</span><span>🤝</span></button>
+      </div>
+
+      <div class="box">
+        <div class="card-head"><span>🕌 ضبط الأذان والمؤذنين داخل المدرسة</span></div>
+        <div class="box-body" style="display:grid; gap:8px;">
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <select id="muezzinSelect" style="padding:6px 10px; border-radius:8px; border:1px solid #94a3b8; font-weight:800;"></select>
+            <input type="text" id="newMuezzinName" placeholder="اسم مؤذن جديد" style="padding:6px 10px; border-radius:8px; border:1px solid #94a3b8; max-width:160px;" />
+            <button type="button" class="btn-navy" id="addMuezzinBtn">+ مؤذن</button>
+            <label class="btn-ghost" style="cursor:pointer;">رفع صوت الأذان <input type="file" id="adhanAudioInput" accept="audio/*" hidden /></label>
+            <button type="button" class="btn-green" id="testAdhanBtn">تشغيل</button>
+            <button type="button" class="btn-red" id="stopAdhanBtn">إيقاف</button>
           </div>
-        </div>
-
-        <div class="adhan-times">
-          <label class="adhan-field">الفجر <input type="time" id="tFajr" /></label>
-          <label class="adhan-field">الظهر <input type="time" id="tDhuhr" /></label>
-          <label class="adhan-field">العصر <input type="time" id="tAsr" /></label>
-          <label class="adhan-field">المغرب <input type="time" id="tMaghrib" /></label>
-          <label class="adhan-field">العشاء <input type="time" id="tIsha" /></label>
-        </div>
-
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-          <small id="adhanAudioStatus" style="color:var(--muted);font-weight:800;">الصوت الافتراضي مفعّل</small>
-          <button type="button" class="btn-navy" id="saveAdhanBtn">حفظ مواقيت الأذان</button>
+          <div class="adhan-times">
+            <label class="adhan-field">الفجر <input type="time" id="tFajr" /></label>
+            <label class="adhan-field">الظهر <input type="time" id="tDhuhr" /></label>
+            <label class="adhan-field">العصر <input type="time" id="tAsr" /></label>
+            <label class="adhan-field">المغرب <input type="time" id="tMaghrib" /></label>
+            <label class="adhan-field">العشاء <input type="time" id="tIsha" /></label>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <small id="adhanAudioStatus" style="font-weight:800; color:var(--muted);">الصوت الافتراضي مفعّل</small>
+            <button type="button" class="btn-navy" id="saveAdhanBtn">حفظ مواقيت الأذان</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 3) صفحة المدير (الكادر التعليمي — 20 بطاقة + تعديل وحذف) -->
-    <section class="sub-stage hidden" id="viewStaff">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-        <div class="title-pill" style="padding:8px 24px;">
-          <h1 id="staffTitle" style="font-size:1.4rem;">الكادر التعليمي</h1>
-          <div class="ribbon" id="staffSub">المدير</div>
-        </div>
-        <div style="display:flex;gap:8px;">
+    <!-- الأنشطة والفعاليات 🏆 -->
+    <section class="sub-stage hidden" id="viewActivities">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div class="title-pill" style="padding:6px 18px;"><h1 style="font-size:1.2rem;">🏆 الأنشطة والفعاليات</h1></div>
+        <div style="display:flex; gap:6px;">
           <button type="button" class="btn-ghost" onclick="showView('viewPortal')">بوابة المدرسة</button>
           <button type="button" class="btn-navy" onclick="showView('viewMain')">الرئيسية</button>
         </div>
       </div>
-      <div class="staff-form">
+      <div class="form-bar">
+        <input type="text" id="actTitle" placeholder="عنوان النشاط أو الفعالية" />
+        <input type="date" id="actDate" style="max-width:160px;" />
+        <input type="text" id="actDesc" placeholder="وصف مختصر" />
+        <button type="button" class="btn-navy" id="saveActBtn">إضافة نشاط</button>
+      </div>
+      <div id="activitiesList" style="display:grid; gap:8px;"></div>
+    </section>
+
+    <!-- المكتبة الرقمية 📚 -->
+    <section class="sub-stage hidden" id="viewLibrary">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div class="title-pill" style="padding:6px 18px;"><h1 style="font-size:1.2rem;">📚 المكتبة الرقمية</h1></div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn-ghost" onclick="showView('viewPortal')">بوابة المدرسة</button>
+          <button type="button" class="btn-navy" onclick="showView('viewMain')">الرئيسية</button>
+        </div>
+      </div>
+      <div class="form-bar">
+        <input type="text" id="libTitle" placeholder="اسم الكتاب أو المرجع" />
+        <input type="text" id="libSubject" placeholder="المادة / الصف" />
+        <input type="text" id="libLink" dir="ltr" placeholder="رابط أو ملاحظة ملف" />
+        <button type="button" class="btn-navy" id="saveLibBtn">إضافة كتاب</button>
+      </div>
+      <div id="libraryList" style="display:grid; gap:8px;"></div>
+    </section>
+
+    <!-- اللوحات الإعلانية 📢 -->
+    <section class="sub-stage hidden" id="viewBoards">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div class="title-pill" style="padding:6px 18px;"><h1 style="font-size:1.2rem;">📢 اللوحات الإعلانية</h1></div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn-ghost" onclick="showView('viewPortal')">بوابة المدرسة</button>
+          <button type="button" class="btn-navy" onclick="showView('viewMain')">الرئيسية</button>
+        </div>
+      </div>
+      <div class="form-bar">
+        <input type="text" id="boardTitle" placeholder="عنوان الإعلان" />
+        <input type="text" id="boardText" placeholder="نص الإعلان" />
+        <label class="btn-ghost" style="cursor:pointer;">تحميل صورة إعلان <input type="file" id="boardImgInput" accept="image/*" hidden /></label>
+        <button type="button" class="btn-navy" id="saveBoardBtn">نشر الإعلان</button>
+      </div>
+      <div id="boardsList" style="display:grid; gap:8px;"></div>
+    </section>
+
+    <!-- أصدقاء المدرسة (التبرعات واعتماد الإدارة) 🤝 -->
+    <section class="sub-stage hidden" id="viewFriends">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div class="title-pill" style="padding:6px 18px;"><h1 style="font-size:1.2rem;">🤝 أصدقاء المدرسة — سجل التبرعات</h1></div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn-ghost" onclick="showView('viewPortal')">بوابة المدرسة</button>
+          <button type="button" class="btn-navy" onclick="showView('viewMain')">الرئيسية</button>
+        </div>
+      </div>
+      <div class="form-bar">
+        <input type="text" id="donorNameInput" placeholder="اسم المتبرع" />
+        <input type="number" id="donorAmountInput" placeholder="المبلغ" style="max-width:150px;" />
+        <input type="text" id="donorNoteInput" placeholder="ملاحظة (اختياري)" />
+        <button type="button" class="btn-navy" id="addDonorBtn">تسجيل تبرع</button>
+      </div>
+      <div id="friendsList" style="display:grid; gap:8px;"></div>
+    </section>
+
+    <!-- صفحة المدير: الكادر التعليمي (20 بطاقة + تعديل وحذف) -->
+    <section class="sub-stage hidden" id="viewStaff">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div class="title-pill" style="padding:6px 18px;">
+          <h1 id="staffTitle" style="font-size:1.25rem;">الكادر التعليمي</h1>
+          <div class="ribbon" id="staffSub">المدير</div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn-ghost" onclick="showView('viewPortal')">بوابة المدرسة</button>
+          <button type="button" class="btn-navy" onclick="showView('viewMain')">الرئيسية</button>
+        </div>
+      </div>
+
+      <div class="form-bar">
         <input type="text" id="tName" placeholder="اسم المعلم / المعلمة" />
         <input type="text" id="tClass" placeholder="الصف - الشعبة" />
-        <input type="text" id="tCode" dir="ltr" placeholder="رمز المعلم (اختياري)" style="max-width:170px;font-family:monospace;" />
+        <input type="text" id="tCode" dir="ltr" placeholder="رمز المعلم (اختياري)" style="max-width:150px; font-family:monospace;" />
         <label class="btn-ghost" style="cursor:pointer;">صورة <input type="file" id="tPhoto" accept="image/*" hidden /></label>
         <button type="button" class="btn-navy" id="addTeacherBtn">حفظ في البطاقة</button>
-        <button type="button" class="btn-ghost hidden" id="cancelEditTeacherBtn">إلغاء التعديل</button>
+        <button type="button" class="btn-ghost hidden" id="cancelEditTeacherBtn">إلغاء</button>
       </div>
       <div class="staff-grid" id="staffGrid"></div>
     </section>
 
-    <!-- 4) حضور المعلمين داخل الحرم -->
+    <!-- حضور المعلمين -->
     <section class="sub-stage hidden" id="viewDuty">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-        <div class="title-pill" style="padding:8px 24px;"><h1 style="font-size:1.4rem;">حضور المعلمين — داخل حرم المدرسة</h1></div>
-        <button type="button" class="btn-ghost" onclick="showView('viewMain')">العودة للرئيسية</button>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div class="title-pill" style="padding:6px 18px;"><h1 style="font-size:1.2rem;">حضور المعلمين — داخل الحرم</h1></div>
+        <button type="button" class="btn-ghost" onclick="showView('viewMain')">الرئيسية</button>
       </div>
-      <div class="panel">
-        <div class="panel-body" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
-          <div>
-            <strong style="color:var(--navy);font-size:1.1rem;">أ. محمود العلي</strong>
-            <div id="dutyStatus" style="color:var(--green);font-weight:800;">✓ داخل حرم المدرسة — جاهز لتسجيل الدخول</div>
-          </div>
-          <div style="display:flex;gap:8px;">
-            <button type="button" class="btn-green" onclick="setDuty('تسجيل الدخول')">تسجيل الدخول</button>
-            <button type="button" class="btn-red" onclick="setDuty('تسجيل الخروج')">تسجيل الخروج</button>
-          </div>
+      <div class="box"><div class="box-body" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div><strong>أ. محمود العلي</strong><div id="dutyStatus" style="color:var(--green); font-weight:800;">✓ داخل حرم المدرسة</div></div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn-green" onclick="setDuty('تسجيل الدخول')">تسجيل الدخول</button>
+          <button type="button" class="btn-red" onclick="setDuty('تسجيل الخروج')">تسجيل الخروج</button>
         </div>
-      </div>
+      </div></div>
     </section>
 
-    <!-- 5) صفحة الطالب / ولي الأمر -->
+    <!-- بطاقة الطالب -->
     <section class="sub-stage hidden" id="viewStudent">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-        <div class="title-pill" style="padding:8px 24px;"><h1 style="font-size:1.4rem;">بطاقة الطالب وولي الأمر</h1></div>
-        <button type="button" class="btn-ghost" onclick="showView('viewMain')">العودة للرئيسية</button>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div class="title-pill" style="padding:6px 18px;"><h1 style="font-size:1.2rem;">بطاقة الطالب وولي الأمر</h1></div>
+        <button type="button" class="btn-ghost" onclick="showView('viewMain')">الرئيسية</button>
       </div>
-      <div class="student-profile">
-        <div class="wreath" style="width:140px;height:140px;font-size:3.5rem;margin:0 auto;">👦</div>
-        <div style="display:grid;gap:8px;">
-          <h2 id="stName" style="margin:0;color:var(--navy);">اسم الطالب</h2>
-          <div style="font-weight:800;">الوضع الدراسي: <span class="code-pill" id="stStatus">ممتاز</span> • الصف: <span id="stGrade">الصف الخامس</span> • الشعبة: <span id="stSec">أ</span></div>
-          <div style="background:#f8fbff;border:1.5px solid var(--line);border-radius:12px;padding:10px;font-weight:700;">
-            أهلاً وسهلاً بكم .. نود إعلامكم بأن الطالب مُنجز في دروسه ويتميز بحسن السلوك. — المعلم / محمود العلي
-          </div>
+      <div class="box"><div class="box-body" style="display:flex; gap:14px; align-items:center; flex-wrap:wrap;">
+        <div class="wreath" style="width:92px; height:92px; font-size:2.4rem;">👦</div>
+        <div style="display:grid; gap:4px;">
+          <h2 id="stName" style="margin:0; color:var(--navy);">الطالب</h2>
+          <div style="font-weight:800;">الوضع: <span class="code-pill" id="stStatus">ممتاز</span> • <span id="stGrade"></span> — شعبة <span id="stSec"></span></div>
+          <small style="color:var(--muted); font-weight:700;">أهلاً وسهلاً بكم .. الطالب مُنجز في دروسه ويتميز بحسن السلوك. — أ. محمود العلي</small>
         </div>
-      </div>
+      </div></div>
     </section>
   </div>
 
   <!-- نافذة المصمم -->
   <div class="modal-backdrop hidden" id="designerModal">
     <div class="modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
         <strong style="color:var(--navy);">دخول المصمم (محمد المحيميد)</strong>
         <button type="button" class="btn-ghost" id="closeDesignerModal">إغلاق</button>
       </div>
-      <div id="dAuth">
+      <div id="dAuth" style="display:grid; gap:8px;">
         <input type="password" id="dKey" dir="ltr" placeholder="MAK-DESIGNER-99" style="font-family:monospace;" />
-        <button type="button" class="btn-navy" style="width:100%;margin-top:8px;" id="dVerifyBtn">دخول</button>
+        <button type="button" class="btn-navy" id="dVerifyBtn">دخول</button>
         <div id="dWaAlert" class="wa-alert hidden"></div>
       </div>
-      <div class="hidden" id="dManage" style="display:grid;gap:8px;">
+      <div class="hidden" id="dManage" style="display:grid; gap:8px;">
         <select id="dSchool"><option value="bara">مدرسة البراء بن عازب</option><option value="nabaa">مدرسة نبع العلم</option></select>
         <input type="text" id="dPName" placeholder="اسم المدير أو المديرة" />
         <input type="text" id="dPCode" dir="ltr" placeholder="الرمز السري للمدير (اختياري)" style="font-family:monospace;" />
         <input type="number" id="dCount" placeholder="عدد الطلاب" />
         <button type="button" class="btn-navy" id="dSaveBtn">حفظ المدير والرمز السري</button>
-        <div id="dSummary" style="font-weight:800;color:#713f12;"></div>
+        <div id="dSummary" style="font-weight:800; color:#713f12;"></div>
       </div>
     </div>
   </div>
@@ -474,7 +595,7 @@
   <!-- نافذة دخول المدير -->
   <div class="modal-backdrop hidden" id="principalModal">
     <div class="modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
         <strong style="color:var(--navy);" id="pModalTitle">دخول المدير</strong>
         <button type="button" class="btn-ghost" id="closePrincipalModal">إغلاق</button>
       </div>
@@ -484,8 +605,8 @@
     </div>
   </div>
 
-  <footer class="site-foot">
-    <span id="footSchool">مدارس البطمة — مدرسة معتمدة ⭐</span>
+  <footer>
+    <span id="footSchool">مدرسة البراء بن عازب — مدرسة معتمدة ⭐</span>
     <span>جميع البيانات محمية وخصوصية عالية 🛡️</span>
     <span>تصميم وإدارة: محمد المحيميد</span>
   </footer>
@@ -496,344 +617,276 @@
     (function () {
       const DESIGNER_KEY = 'MAK-DESIGNER-99';
       const WA_PHONE = '963993899188';
-      const STORAGE_KEY = 'batma_medad_all_v2';
+      const STORAGE_KEY = 'batma_medad_full_v1';
       const META = { bara: { name: 'مدرسة البراء بن عازب', count: 512 }, nabaa: { name: 'مدرسة نبع العلم', count: 428 } };
-      const NAMES = ['سامي أحمد','ياسين محمد','عمر يوسف','محمد علي','أحمد خالد','زيد أحمد','مازن محمد','عبدالله علي','خالد محمود','طلال حسن'];
+      const TOP_STUDENTS = ['زيد أحمد', 'سامي أحمد', 'ياسين محمد', 'عمر يوسف', 'محمد علي', 'أحمد خالد'];
 
-      function makeSchoolState(count) {
+      function makeSchool(count) {
         return {
-          principalName: '',
-          principalCode: '',
-          studentsCount: count,
-          teachers: [],
+          principalName: '', principalCode: '', studentsCount: count, teachers: [],
+          activities: [], library: [], boards: [], friends: [],
           adhan: {
             times: { fajr: '05:15', dhuhr: '12:05', asr: '15:24', maghrib: '17:02', isha: '18:25' },
-            muezzins: ['المؤذن الأساسي', 'مؤذن المسجد'],
-            activeMuezzin: 'المؤذن الأساسي',
-            audioData: '',
-            audioName: ''
+            muezzins: ['المؤذن الأساسي', 'مؤذن المسجد'], activeMuezzin: 'المؤذن الأساسي',
+            audioData: '', audioName: ''
           }
         };
       }
-
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
       const state = {
         schools: {
-          bara: Object.assign(makeSchoolState(512), (saved.schools && saved.schools.bara) || {}),
-          nabaa: Object.assign(makeSchoolState(428), (saved.schools && saved.schools.nabaa) || {})
+          bara: Object.assign(makeSchool(512), (saved.schools && saved.schools.bara) || {}),
+          nabaa: Object.assign(makeSchool(428), (saved.schools && saved.schools.nabaa) || {})
         }
       };
 
-      let currentSchool = 'bara';
-      let activeStaffSchool = null;
-      let editingTeacherIndex = null;
-      let stagedPhoto = '';
-      let lastTriggeredAdhanKey = '';
-
+      let currentSchool = 'bara', activeStaffSchool = null, editingIdx = null, stagedPhoto = '', stagedBoardImg = '', lastAdhanKey = '';
       function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
       function genCode(p) { return p + '-' + Math.floor(1000 + Math.random() * 9000); }
+      function schoolObj() { return state.schools[currentSchool]; }
 
-      function showWaAlert(elId, section, wrongCode) {
-        const el = document.getElementById(elId);
-        const text = `تنبيه دخول خاطئ — مدارس البطمة\nالقسم: ${section}\nالرمز المدخل: ${wrongCode || 'فارغ'}\nالوقت: ${new Date().toLocaleString('ar-SY')}`;
-        const url = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(text)}`;
+      function showWaAlert(id, sec, wrong) {
+        const el = document.getElementById(id);
+        const msg = `تنبيه دخول خاطئ — مدارس البطمة\nالقسم: ${sec}\nالرمز المدخل: ${wrong || 'فارغ'}\nالوقت: ${new Date().toLocaleString('ar-SY')}`;
         el.classList.remove('hidden');
-        el.innerHTML = `<span>الرمز السري غير صحيح.</span><a class="wa-link" target="_blank" rel="noopener" href="${url}">إرسال تنبيه واتساب إلى +${WA_PHONE}</a>`;
+        el.innerHTML = `<span>الرمز السري غير صحيح.</span><a class="wa-link" target="_blank" rel="noopener" href="https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}">إرسال تنبيه واتساب (+${WA_PHONE})</a>`;
       }
 
-      window.showView = function (id) {
-        ['viewMain','viewPortal','viewStaff','viewDuty','viewStudent'].forEach(v => {
-          document.getElementById(v).classList.toggle('hidden', v !== id);
-        });
+      window.showView = (id) => {
+        ['viewMain','viewPortal','viewStaff','viewDuty','viewStudent','viewActivities','viewLibrary','viewBoards','viewFriends']
+          .forEach(v => document.getElementById(v).classList.toggle('hidden', v !== id));
       };
 
-      function getAdhanPlayerAudio() {
-        const player = document.getElementById('adhanPlayer');
-        const custom = state.schools[currentSchool].adhan.audioData;
-        if (custom) {
-          player.src = custom;
-          return true;
-        }
-        try {
-          const ctx = new (window.AudioContext || window.webkitAudioContext)();
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.value = 440;
-          gain.gain.value = 0.08;
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start();
-          setTimeout(() => { osc.stop(); ctx.close(); }, 1800);
-        } catch (e) {}
-        return false;
-      }
-
-      document.getElementById('testAdhanBtn').onclick = () => {
-        const usedCustom = getAdhanPlayerAudio();
-        if (usedCustom) document.getElementById('adhanPlayer').play().catch(() => {});
-      };
-      document.getElementById('stopAdhanBtn').onclick = () => {
-        const player = document.getElementById('adhanPlayer');
-        player.pause();
-        player.currentTime = 0;
-      };
-
-      document.getElementById('adhanAudioInput').onchange = (e) => {
-        const f = e.target.files && e.target.files[0];
-        if (!f) return;
-        const r = new FileReader();
-        r.onload = () => {
-          state.schools[currentSchool].adhan.audioData = r.result;
-          state.schools[currentSchool].adhan.audioName = f.name;
-          save();
-          renderAdhanUI();
-        };
-        r.readAsDataURL(f);
-      };
-
-      document.getElementById('addMuezzinBtn').onclick = () => {
-        const name = document.getElementById('newMuezzinName').value.trim();
-        if (!name) return;
-        const a = state.schools[currentSchool].adhan;
-        if (!a.muezzins.includes(name)) a.muezzins.push(name);
-        a.activeMuezzin = name;
-        document.getElementById('newMuezzinName').value = '';
-        save();
+      window.openPortalSection = (viewId) => {
         renderAdhanUI();
+        renderActivities();
+        renderLibrary();
+        renderBoards();
+        renderFriends();
+        showView(viewId);
       };
 
-      document.getElementById('muezzinSelect').onchange = (e) => {
-        state.schools[currentSchool].adhan.activeMuezzin = e.target.value;
-        save();
-      };
-
-      document.getElementById('saveAdhanBtn').onclick = () => {
-        const a = state.schools[currentSchool].adhan;
-        a.times = {
-          fajr: document.getElementById('tFajr').value || a.times.fajr,
-          dhuhr: document.getElementById('tDhuhr').value || a.times.dhuhr,
-          asr: document.getElementById('tAsr').value || a.times.asr,
-          maghrib: document.getElementById('tMaghrib').value || a.times.maghrib,
-          isha: document.getElementById('tIsha').value || a.times.isha
-        };
-        save();
-        renderAdhanUI();
-        alert('تم حفظ مواقيت الأذان للمدرسة.');
-      };
-
-      function renderAdhanUI() {
-        const a = state.schools[currentSchool].adhan;
-        const sel = document.getElementById('muezzinSelect');
-        sel.innerHTML = '';
-        (a.muezzins || []).forEach(m => {
-          const opt = document.createElement('option');
-          opt.value = m; opt.textContent = m;
-          if (m === a.activeMuezzin) opt.selected = true;
-          sel.appendChild(opt);
-        });
-        document.getElementById('tFajr').value = a.times.fajr;
-        document.getElementById('tDhuhr').value = a.times.dhuhr;
-        document.getElementById('tAsr').value = a.times.asr;
-        document.getElementById('tMaghrib').value = a.times.maghrib;
-        document.getElementById('tIsha').value = a.times.isha;
-        document.getElementById('adhanAudioStatus').textContent = a.audioName
-          ? `صوت المؤذن المحمّل: ${a.audioName} — المؤذن: ${a.activeMuezzin}`
-          : `الصوت الافتراضي مفعّل — المؤذن: ${a.activeMuezzin}`;
-        document.getElementById('nextPrayerTime').textContent = a.times.asr;
-      }
-
-      function updateClock() {
-        const now = new Date();
-        document.getElementById('clockTime').textContent = new Intl.DateTimeFormat('en-US', { timeZone:'Asia/Damascus', hour:'2-digit', minute:'2-digit', hour12:true }).format(now);
-        document.getElementById('clockDate').textContent = new Intl.DateTimeFormat('ar-SY', { timeZone:'Asia/Damascus', weekday:'long', day:'numeric', month:'long', year:'numeric' }).format(now);
-
-        const hhmm = new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Damascus', hour:'2-digit', minute:'2-digit' }).format(now);
-        const times = state.schools[currentSchool].adhan.times;
-        const prayerMap = [['الفجر', times.fajr], ['الظهر', times.dhuhr], ['العصر', times.asr], ['المغرب', times.maghrib], ['العشاء', times.isha]];
-        const hit = prayerMap.find(([, t]) => t === hhmm);
-        if (hit) {
-          const key = `${currentSchool}-${hit[0]}-${hhmm}`;
-          if (lastTriggeredAdhanKey !== key) {
-            lastTriggeredAdhanKey = key;
-            const usedCustom = getAdhanPlayerAudio();
-            if (usedCustom) document.getElementById('adhanPlayer').play().catch(() => {});
-          }
-        }
-      }
-      updateClock(); setInterval(updateClock, 1000);
-
-      const grid = document.getElementById('homeStudentsGrid');
-      NAMES.forEach((n, i) => {
-        const d = document.createElement('div');
-        d.className = 'student-item';
-        d.innerHTML = `<div class="wreath">👦</div><div class="name-pill">${n}</div>`;
-        d.onclick = () => openStudentCard(n, 'الصف الخامس', i % 2 ? 'ب' : 'أ', 'ممتاز');
-        grid.appendChild(d);
+      const stRow = document.getElementById('topStudentsRow');
+      TOP_STUDENTS.forEach((n, i) => {
+        const el = document.createElement('div');
+        el.className = 'st-item';
+        el.innerHTML = `<div class="wreath">👦</div><div class="pill-name">${n}</div>`;
+        el.onclick = () => openStudentCard(n, 'الصف الخامس', i % 2 ? 'ب' : 'أ', 'ممتاز');
+        stRow.appendChild(el);
       });
 
       function renderMeta() {
         document.getElementById('countBara').textContent = state.schools.bara.studentsCount || 512;
         document.getElementById('countNabaa').textContent = state.schools.nabaa.studentsCount || 428;
-        document.getElementById('lblBara').textContent = state.schools.bara.principalName ? 'المدير: ' + state.schools.bara.principalName : 'فتح بوابة المدرسة';
-        document.getElementById('lblNabaa').textContent = state.schools.nabaa.principalName ? 'المدير: ' + state.schools.nabaa.principalName : 'فتح بوابة المدرسة';
+        document.getElementById('lblBara').textContent = state.schools.bara.principalName ? 'المدير: ' + state.schools.bara.principalName : 'دخول المدرسة ←';
+        document.getElementById('lblNabaa').textContent = state.schools.nabaa.principalName ? 'المدير: ' + state.schools.nabaa.principalName : 'دخول المدرسة ←';
       }
 
       document.querySelectorAll('[data-open-school]').forEach(el => {
         el.addEventListener('click', () => {
           currentSchool = el.dataset.openSchool;
-          const s = state.schools[currentSchool];
+          const s = schoolObj();
           document.getElementById('portalTitle').textContent = META[currentSchool].name;
-          document.getElementById('portalSub').textContent = s.principalName ? `المدير: ${s.principalName} • معاً .. نصنع مستقبلاً أفضل` : 'معاً .. نصنع مستقبلاً أفضل';
+          document.getElementById('portalSub').textContent = s.principalName ? `المدير: ${s.principalName}` : 'معاً .. نصنع مستقبلاً أفضل';
           document.getElementById('footSchool').textContent = `${META[currentSchool].name} — مدرسة معتمدة ⭐`;
-          renderAdhanUI();
-          showView('viewPortal');
+          openPortalSection('viewPortal');
         });
       });
 
-      window.openPrincipalLogin = function () {
-        const s = state.schools[currentSchool];
-        document.getElementById('pModalTitle').textContent = 'دخول مدير ' + META[currentSchool].name + (s.principalName ? ` (${s.principalName})` : '');
-        document.getElementById('pLoginInput').value = '';
-        document.getElementById('pWaAlert').classList.add('hidden');
-        document.getElementById('principalModal').classList.remove('hidden');
+      /* الأنشطة والفعاليات */
+      saveActBtn.onclick = () => {
+        const title = actTitle.value.trim(); if (!title) return;
+        schoolObj().activities.unshift({ title, date: actDate.value || '', desc: actDesc.value.trim() });
+        actTitle.value = ''; actDate.value = ''; actDesc.value = '';
+        save(); renderActivities();
       };
-      document.getElementById('closePrincipalModal').onclick = () => document.getElementById('principalModal').classList.add('hidden');
-
-      document.getElementById('pLoginBtn').onclick = () => {
-        const s = state.schools[currentSchool];
-        const code = document.getElementById('pLoginInput').value.trim();
-        if (!s.principalCode || code !== s.principalCode) {
-          showWaAlert('pWaAlert', `مدير ${META[currentSchool].name}`, code);
-          return;
-        }
-        activeStaffSchool = currentSchool;
-        editingTeacherIndex = null;
-        document.getElementById('principalModal').classList.add('hidden');
-        document.getElementById('staffTitle').textContent = META[currentSchool].name;
-        document.getElementById('staffSub').textContent = `المدير: ${s.principalName} • الكادر التعليمي`;
-        renderStaff();
-        showView('viewStaff');
-      };
-
-      document.getElementById('openDesignerBtn').onclick = () => {
-        document.getElementById('dKey').value = ''; document.getElementById('dWaAlert').classList.add('hidden');
-        document.getElementById('dAuth').classList.remove('hidden'); document.getElementById('dManage').classList.add('hidden');
-        document.getElementById('designerModal').classList.remove('hidden');
-      };
-      document.getElementById('closeDesignerModal').onclick = () => document.getElementById('designerModal').classList.add('hidden');
-
-      document.getElementById('dVerifyBtn').onclick = () => {
-        const val = document.getElementById('dKey').value.trim();
-        if (val !== DESIGNER_KEY) { showWaAlert('dWaAlert', 'المصمم', val); return; }
-        document.getElementById('dAuth').classList.add('hidden'); document.getElementById('dManage').classList.remove('hidden');
-        syncDesigner();
-      };
-      function syncDesigner() {
-        const k = document.getElementById('dSchool').value;
-        const s = state.schools[k];
-        document.getElementById('dPName').value = s.principalName || '';
-        document.getElementById('dPCode').value = s.principalCode || '';
-        document.getElementById('dCount').value = s.studentsCount || META[k].count;
+      window.delAct = (i) => { schoolObj().activities.splice(i, 1); save(); renderActivities(); };
+      function renderActivities() {
+        const list = schoolObj().activities || [];
+        activitiesList.innerHTML = list.length ? list.map((a, i) => `
+          <div class="item-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><strong>${a.title}</strong><small style="color:var(--muted);">${a.date}</small></div>
+            <div>${a.desc || ''}</div>
+            <div><button type="button" class="mini-btn" style="background:#dc2626;color:#fff;" onclick="delAct(${i})">حذف</button></div>
+          </div>
+        `).join('') : '<div class="item-card">لا توجد أنشطة مضافة بعد.</div>';
       }
-      document.getElementById('dSchool').onchange = syncDesigner;
 
-      document.getElementById('dSaveBtn').onclick = () => {
-        const k = document.getElementById('dSchool').value;
-        const name = document.getElementById('dPName').value.trim();
-        const code = document.getElementById('dPCode').value.trim() || genCode('DIR-' + k.toUpperCase());
-        const count = Number(document.getElementById('dCount').value) || META[k].count;
-        if (!name) { document.getElementById('dSummary').textContent = 'اكتب اسم المدير أولاً.'; return; }
-        state.schools[k].principalName = name; state.schools[k].principalCode = code; state.schools[k].studentsCount = count;
-        save(); renderMeta();
-        document.getElementById('dSummary').innerHTML = `تم الحفظ: <strong>${name}</strong> — <span class="code-pill">${code}</span>`;
+      /* المكتبة الرقمية */
+      saveLibBtn.onclick = () => {
+        const title = libTitle.value.trim(); if (!title) return;
+        schoolObj().library.unshift({ title, subject: libSubject.value.trim(), link: libLink.value.trim() });
+        libTitle.value = ''; libSubject.value = ''; libLink.value = '';
+        save(); renderLibrary();
       };
+      window.delLib = (i) => { schoolObj().library.splice(i, 1); save(); renderLibrary(); };
+      function renderLibrary() {
+        const list = schoolObj().library || [];
+        libraryList.innerHTML = list.length ? list.map((b, i) => `
+          <div class="item-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><strong>${b.title}</strong><span class="code-pill">${b.subject || 'عام'}</span></div>
+            <div style="direction:ltr;text-align:left;font-size:0.86rem;">${b.link || ''}</div>
+            <div><button type="button" class="mini-btn" style="background:#dc2626;color:#fff;" onclick="delLib(${i})">حذف</button></div>
+          </div>
+        `).join('') : '<div class="item-card">لا توجد كتب في المكتبة بعد.</div>';
+      }
 
-      document.getElementById('tPhoto').onchange = (e) => {
+      /* اللوحات الإعلانية */
+      boardImgInput.onchange = (e) => {
         const f = e.target.files && e.target.files[0]; if (!f) return;
-        const r = new FileReader(); r.onload = () => { stagedPhoto = r.result; }; r.readAsDataURL(f);
+        const r = new FileReader(); r.onload = () => { stagedBoardImg = r.result; }; r.readAsDataURL(f);
       };
-
-      function resetTeacherForm() {
-        editingTeacherIndex = null;
-        stagedPhoto = '';
-        ['tName','tClass','tCode','tPhoto'].forEach(id => document.getElementById(id).value = '');
-        document.getElementById('addTeacherBtn').textContent = 'حفظ في البطاقة';
-        document.getElementById('cancelEditTeacherBtn').classList.add('hidden');
+      saveBoardBtn.onclick = () => {
+        const title = boardTitle.value.trim(); if (!title) return;
+        schoolObj().boards.unshift({ title, text: boardText.value.trim(), img: stagedBoardImg });
+        stagedBoardImg = ''; boardTitle.value = ''; boardText.value = ''; boardImgInput.value = '';
+        save(); renderBoards();
+      };
+      window.delBoard = (i) => { schoolObj().boards.splice(i, 1); save(); renderBoards(); };
+      function renderBoards() {
+        const list = schoolObj().boards || [];
+        boardsList.innerHTML = list.length ? list.map((n, i) => `
+          <div class="item-card">
+            <strong>${n.title}</strong>
+            <div>${n.text || ''}</div>
+            ${n.img ? `<img src="${n.img}" alt="${n.title}" />` : ''}
+            <div><button type="button" class="mini-btn" style="background:#dc2626;color:#fff;" onclick="delBoard(${i})">حذف</button></div>
+          </div>
+        `).join('') : '<div class="item-card">لا توجد إعلانات منشورة بعد.</div>';
       }
 
-      document.getElementById('cancelEditTeacherBtn').onclick = resetTeacherForm;
+      /* أصدقاء المدرسة والتبرعات */
+      addDonorBtn.onclick = () => {
+        const name = donorNameInput.value.trim(), amount = donorAmountInput.value.trim();
+        if (!name || !amount) return;
+        schoolObj().friends.unshift({ name, amount, note: donorNoteInput.value.trim(), received: false });
+        donorNameInput.value = ''; donorAmountInput.value = ''; donorNoteInput.value = '';
+        save(); renderFriends();
+      };
+      window.confirmDonor = (i) => { schoolObj().friends[i].received = true; save(); renderFriends(); };
+      window.delDonor = (i) => { schoolObj().friends.splice(i, 1); save(); renderFriends(); };
+      function renderFriends() {
+        const list = schoolObj().friends || [];
+        friendsList.innerHTML = list.length ? list.map((d, i) => `
+          <div class="item-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+              <strong>${d.name} — ${d.amount}</strong>
+              <span class="${d.received ? 'status-done' : 'status-pending'}">${d.received ? '✓ تم استلام المبلغ واعتماد الاسم' : 'بانتظار تأكيد الإدارة'}</span>
+            </div>
+            <div>${d.note || ''}</div>
+            <div style="display:flex;gap:6px;">
+              ${!d.received ? `<button type="button" class="mini-btn" style="background:#16a34a;color:#fff;" onclick="confirmDonor(${i})">تأكيد الاستلام</button>` : ''}
+              <button type="button" class="mini-btn" style="background:#dc2626;color:#fff;" onclick="delDonor(${i})">حذف</button>
+            </div>
+          </div>
+        `).join('') : '<div class="item-card">لا توجد تبرعات مسجلة بعد.</div>';
+      }
 
-      document.getElementById('addTeacherBtn').onclick = () => {
+      /* الأذان */
+      function playAdhan() {
+        const a = schoolObj().adhan, p = document.getElementById('adhanPlayer');
+        if (a.audioData) { p.src = a.audioData; p.play().catch(() => {}); return; }
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'triangle'; o.frequency.value = 440; g.gain.value = 0.08;
+          o.connect(g); g.connect(ctx.destination); o.start();
+          setTimeout(() => { o.stop(); ctx.close(); }, 1500);
+        } catch (e) {}
+      }
+      testAdhanBtn.onclick = playAdhan;
+      stopAdhanBtn.onclick = () => { const p = document.getElementById('adhanPlayer'); p.pause(); p.currentTime = 0; };
+      adhanAudioInput.onchange = (e) => {
+        const f = e.target.files && e.target.files[0]; if (!f) return;
+        const r = new FileReader(); r.onload = () => { schoolObj().adhan.audioData = r.result; schoolObj().adhan.audioName = f.name; save(); renderAdhanUI(); }; r.readAsDataURL(f);
+      };
+      addMuezzinBtn.onclick = () => {
+        const n = newMuezzinName.value.trim(); if (!n) return;
+        const a = schoolObj().adhan; if (!a.muezzins.includes(n)) a.muezzins.push(n);
+        a.activeMuezzin = n; newMuezzinName.value = ''; save(); renderAdhanUI();
+      };
+      muezzinSelect.onchange = (e) => { schoolObj().adhan.activeMuezzin = e.target.value; save(); };
+      saveAdhanBtn.onclick = () => {
+        const a = schoolObj().adhan;
+        a.times = { fajr: tFajr.value || a.times.fajr, dhuhr: tDhuhr.value || a.times.dhuhr, asr: tAsr.value || a.times.asr, maghrib: tMaghrib.value || a.times.maghrib, isha: tIsha.value || a.times.isha };
+        save(); renderAdhanUI(); alert('تم حفظ مواقيت الأذان.');
+      };
+      function renderAdhanUI() {
+        const a = schoolObj().adhan, sel = muezzinSelect; sel.innerHTML = '';
+        (a.muezzins || []).forEach(m => { const o = document.createElement('option'); o.value = m; o.textContent = m; if (m === a.activeMuezzin) o.selected = true; sel.appendChild(o); });
+        tFajr.value = a.times.fajr; tDhuhr.value = a.times.dhuhr; tAsr.value = a.times.asr; tMaghrib.value = a.times.maghrib; tIsha.value = a.times.isha;
+        adhanAudioStatus.textContent = a.audioName ? `الصوت: ${a.audioName} — ${a.activeMuezzin}` : `الصوت الافتراضي — ${a.activeMuezzin}`;
+        nextPrayerTime.textContent = a.times.asr;
+      }
+
+      function tick() {
+        const now = new Date();
+        clockTime.textContent = new Intl.DateTimeFormat('en-US', { timeZone:'Asia/Damascus', hour:'2-digit', minute:'2-digit', hour12:true }).format(now);
+        clockDate.textContent = new Intl.DateTimeFormat('ar-SY', { timeZone:'Asia/Damascus', weekday:'long', day:'numeric', month:'long', year:'numeric' }).format(now);
+        const hhmm = new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Damascus', hour:'2-digit', minute:'2-digit' }).format(now);
+        const t = schoolObj().adhan.times;
+        if (Object.values(t).includes(hhmm) && lastAdhanKey !== `${currentSchool}-${hhmm}`) { lastAdhanKey = `${currentSchool}-${hhmm}`; playAdhan(); }
+      }
+      tick(); setInterval(tick, 1000);
+
+      /* المصمم والمدير */
+      openDesignerBtn.onclick = () => { dKey.value=''; dWaAlert.classList.add('hidden'); dAuth.classList.remove('hidden'); dManage.classList.add('hidden'); designerModal.classList.remove('hidden'); };
+      closeDesignerModal.onclick = () => designerModal.classList.add('hidden');
+      dVerifyBtn.onclick = () => {
+        if (dKey.value.trim() !== DESIGNER_KEY) { showWaAlert('dWaAlert', 'المصمم', dKey.value.trim()); return; }
+        dAuth.classList.add('hidden'); dManage.classList.remove('hidden'); syncDesigner();
+      };
+      function syncDesigner() { const k = dSchool.value, s = state.schools[k]; dPName.value = s.principalName || ''; dPCode.value = s.principalCode || ''; dCount.value = s.studentsCount || META[k].count; }
+      dSchool.onchange = syncDesigner;
+      dSaveBtn.onclick = () => {
+        const k = dSchool.value, name = dPName.value.trim(), code = dPCode.value.trim() || genCode('DIR-' + k.toUpperCase()), cnt = Number(dCount.value) || META[k].count;
+        if (!name) return;
+        state.schools[k].principalName = name; state.schools[k].principalCode = code; state.schools[k].studentsCount = cnt;
+        save(); renderMeta(); dSummary.innerHTML = `تم الحفظ: <strong>${name}</strong> — <span class="code-pill">${code}</span>`;
+      };
+
+      window.openPrincipalLogin = () => {
+        const s = schoolObj();
+        pModalTitle.textContent = 'دخول مدير ' + META[currentSchool].name + (s.principalName ? ` (${s.principalName})` : '');
+        pLoginInput.value = ''; pWaAlert.classList.add('hidden'); principalModal.classList.remove('hidden');
+      };
+      closePrincipalModal.onclick = () => principalModal.classList.add('hidden');
+      pLoginBtn.onclick = () => {
+        const s = schoolObj(), c = pLoginInput.value.trim();
+        if (!s.principalCode || c !== s.principalCode) { showWaAlert('pWaAlert', META[currentSchool].name, c); return; }
+        activeStaffSchool = currentSchool; editingIdx = null; principalModal.classList.add('hidden');
+        staffTitle.textContent = META[currentSchool].name; staffSub.textContent = `المدير: ${s.principalName}`;
+        renderStaff(); showView('viewStaff');
+      };
+
+      tPhoto.onchange = (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { stagedPhoto = r.result; }; r.readAsDataURL(f); };
+      function resetForm() { editingIdx = null; stagedPhoto = ''; ['tName','tClass','tCode','tPhoto'].forEach(i => document.getElementById(i).value=''); addTeacherBtn.textContent='حفظ في البطاقة'; cancelEditTeacherBtn.classList.add('hidden'); }
+      cancelEditTeacherBtn.onclick = resetForm;
+      addTeacherBtn.onclick = () => {
         if (!activeStaffSchool) return;
-        const name = document.getElementById('tName').value.trim();
-        const cls = document.getElementById('tClass').value.trim() || 'الصف - الشعبة';
-        const code = document.getElementById('tCode').value.trim() || genCode('TCH');
+        const name = tName.value.trim(), cls = tClass.value.trim() || 'الصف - الشعبة', code = tCode.value.trim() || genCode('TCH');
         if (!name) return;
         const list = state.schools[activeStaffSchool].teachers;
-        if (editingTeacherIndex !== null) {
-          const prev = list[editingTeacherIndex];
-          list[editingTeacherIndex] = { name, cls, code, photo: stagedPhoto || prev.photo || '' };
-        } else {
-          if (list.length >= 20) return;
-          list.push({ name, cls, code, photo: stagedPhoto });
-        }
-        resetTeacherForm();
-        save();
-        renderStaff();
+        if (editingIdx !== null) list[editingIdx] = { name, cls, code, photo: stagedPhoto || list[editingIdx].photo || '' };
+        else if (list.length < 20) list.push({ name, cls, code, photo: stagedPhoto });
+        resetForm(); save(); renderStaff();
       };
-
-      window.editTeacher = function (idx) {
-        const t = state.schools[activeStaffSchool].teachers[idx];
-        if (!t) return;
-        editingTeacherIndex = idx;
-        document.getElementById('tName').value = t.name;
-        document.getElementById('tClass').value = t.cls;
-        document.getElementById('tCode').value = t.code;
-        document.getElementById('addTeacherBtn').textContent = 'تحديث البطاقة';
-        document.getElementById('cancelEditTeacherBtn').classList.remove('hidden');
-      };
-
-      window.deleteTeacher = function (idx) {
-        const list = state.schools[activeStaffSchool].teachers;
-        if (!list[idx]) return;
-        list.splice(idx, 1);
-        if (editingTeacherIndex === idx) resetTeacherForm();
-        save();
-        renderStaff();
-      };
-
+      window.editTeacher = (i) => { const t = state.schools[activeStaffSchool].teachers[i]; if (!t) return; editingIdx = i; tName.value = t.name; tClass.value = t.cls; tCode.value = t.code; addTeacherBtn.textContent='تحديث'; cancelEditTeacherBtn.classList.remove('hidden'); };
+      window.deleteTeacher = (i) => { state.schools[activeStaffSchool].teachers.splice(i, 1); if (editingIdx === i) resetForm(); save(); renderStaff(); };
       function renderStaff() {
-        const grid = document.getElementById('staffGrid');
-        const list = state.schools[activeStaffSchool].teachers || [];
-        grid.innerHTML = '';
+        const list = state.schools[activeStaffSchool].teachers || []; staffGrid.innerHTML = '';
         for (let i = 0; i < 20; i++) {
-          const t = list[i];
-          const slot = document.createElement('div');
-          slot.className = 'staff-slot';
-          slot.innerHTML = `
-            <div class="staff-circle">${t && t.photo ? `<img src="${t.photo}" alt="${t.name}" />` : '🧑‍🏫'}</div>
-            <div class="staff-ribbon"><strong>${t ? t.name : 'اسم المعلم'}</strong><small>${t ? `${t.cls} • ${t.code}` : 'الصف - الشعبة'}</small></div>
-            ${t ? `<div class="slot-actions"><button type="button" class="mini-btn" style="background:#eab308;color:#0f172a;" onclick="editTeacher(${i})">تعديل</button><button type="button" class="mini-btn" style="background:#dc2626;color:#fff;" onclick="deleteTeacher(${i})">حذف</button></div>` : ''}
-          `;
-          grid.appendChild(slot);
+          const t = list[i], el = document.createElement('div'); el.className = 'staff-slot';
+          el.innerHTML = `<div class="staff-circle">${t && t.photo ? `<img src="${t.photo}" alt="${t.name}" />` : '🧑‍🏫'}</div><div class="staff-ribbon"><strong>${t ? t.name : 'اسم المعلم'}</strong><small>${t ? `${t.cls} • ${t.code}` : 'الصف - الشعبة'}</small></div>${t ? `<div class="slot-actions"><button type="button" class="mini-btn" style="background:#eab308;color:#0f172a;" onclick="editTeacher(${i})">تعديل</button><button type="button" class="mini-btn" style="background:#dc2626;color:#fff;" onclick="deleteTeacher(${i})">حذف</button></div>` : ''}`;
+          staffGrid.appendChild(el);
         }
       }
 
       window.openTeacherDuty = () => showView('viewDuty');
-      window.setDuty = (act) => {
-        document.getElementById('dutyStatus').textContent = `✓ تم ${act} بنجاح — ${new Date().toLocaleTimeString('ar-SY')}`;
-      };
-      window.openStudentCard = (name, grade, sec, status) => {
-        document.getElementById('stName').textContent = name;
-        document.getElementById('stGrade').textContent = grade;
-        document.getElementById('stSec').textContent = sec;
-        document.getElementById('stStatus').textContent = status;
-        showView('viewStudent');
-      };
+      window.setDuty = (a) => dutyStatus.textContent = `✓ تم ${a} — ${new Date().toLocaleTimeString('ar-SY')}`;
+      window.openStudentCard = (n, g, s, st) => { stName.textContent = n; stGrade.textContent = g; stSec.textContent = s; stStatus.textContent = st; showView('viewStudent'); };
 
-      renderMeta();
-      renderAdhanUI();
+      renderMeta(); renderAdhanUI();
     })();
   </script>
 </body>
